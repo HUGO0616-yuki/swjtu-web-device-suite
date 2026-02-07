@@ -1,0 +1,15 @@
+[Unit]
+Description=GNSS and Temperature Services
+After=network.target
+
+[Service]
+Type=forking
+User=root
+Group=root
+WorkingDirectory=/home/rock
+ExecStart=/bin/bash /home/rock/start_all_services.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target 

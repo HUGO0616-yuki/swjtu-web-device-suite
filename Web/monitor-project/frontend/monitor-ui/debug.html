@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>调试工具 - 检查用户信息和菜单</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #409eff;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #409eff;
+            margin-top: 0;
+        }
+        .info {
+            background: #f0f9ff;
+            border-left: 4px solid #409eff;
+            padding: 10px 15px;
+            margin: 10px 0;
+        }
+        .warning {
+            background: #fff7e6;
+            border-left: 4px solid #e6a23c;
+            padding: 10px 15px;
+            margin: 10px 0;
+        }
+        .error {
+            background: #fef0f0;
+            border-left: 4px solid #f56c6c;
+            padding: 10px 15px;
+            margin: 10px 0;
+        }
+        .success {
+            background: #f0f9ff;
+            border-left: 4px solid #67c23a;
+            padding: 10px 15px;
+            margin: 10px 0;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        button {
+            background: #409eff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #66b1ff;
+        }
+        .result {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 系统调试工具</h1>
+
+    <div class="card">
+        <h2>1. 检查本地存储</h2>
+        <button onclick="checkLocalStorage()">检查 Token 和用户信息</button>
+        <div id="localStorageResult" class="result"></div>
+    </div>
+
+    <div class="card">
+        <h2>2. 检查用户角色</h2>
+        <button onclick="checkUserRoles()">检查是否有管理员角色</button>
+        <div id="rolesResult" class="result"></div>
+    </div>
+
+    <div class="card">
+        <h2>3. 测试API连接</h2>
+        <button onclick="testDocumentAPI()">测试文档列表API</button>
+        <button onclick="testCategoryAPI()">测试分类列表API</button>
+        <div id="apiResult" class="result"></div>
+    </div>
+
+    <div class="card">
+        <h2>4. 直接测试</h2>
+        <button onclick="window.location.href='/dashboard/documents/categories'">直接访问分类管理页面</button>
+    </div>
+
+    <script>
+        function checkLocalStorage() {
+            const result = document.getElementById('localStorageResult');
+
+            const token = localStorage.getItem('access_token');
+            const userStr = localStorage.getItem('user');
+
+            let html = '<h3>检查结果:</h3>';
+
+            if (!token) {
+                html += '<div class="error">❌ 未找到 Token，请先登录</div>';
+            } else {
+                html += '<div class="success">✅ Token 存在</div>';
+                html += `<pre>Token 前20字符: ${token.substring(0, 20)}...</pre>`;
+            }
+
+            if (!userStr) {
+                html += '<div class="error">❌ 未找到用户信息</div>';
+            } else {
+                try {
+                    const user = JSON.parse(userStr);
+                    html += '<div class="success">✅ 用户信息存在</div>';
+                    html += `<pre>${JSON.stringify(user, null, 2)}</pre>`;
+                } catch (e) {
+                    html += '<div class="error">❌ 用户信息格式错误</div>';
+                    html += `<pre>${userStr}</pre>`;
+                }
+            }
+
+            result.innerHTML = html;
+        }
+
+        function checkUserRoles() {
+            const result = document.getElementById('rolesResult');
+            const userStr = localStorage.getItem('user');
+
+            if (!userStr) {
+                result.innerHTML = '<div class="error">❌ 未找到用户信息，请先登录</div>';
+                return;
+            }
+
+            try {
+                const user = JSON.parse(userStr);
+                const roles = user.roles || [];
+
+                let html = '<h3>角色检查结果:</h3>';
+                html += `<p><strong>用户ID:</strong> ${user.id}</p>`;
+                html += `<p><strong>用户名:</strong> ${user.username}</p>`;
+                html += `<p><strong>昵称:</strong> ${user.nickname || '-'}</p>`;
+                html += `<h4>角色列表 (${roles.length} 个):</h4>`;
+
+                if (roles.length === 0) {
+                    html += '<div class="error">❌ 该用户没有任何角色！</div>';
+                } else {
+                    roles.forEach(role => {
+                        html += `<pre>- ${role.name} (${role.code})</pre>`;
+                    });
+                }
+
+                const isAdmin = roles.some(r => r.code === 'admin' || r.code === 'super_admin');
+                const isDocumentManager = roles.some(r => r.code === 'document_manager');
+
+                html += '<h4>权限检查:</h4>';
+                html += isAdmin ? '<div class="success">✅ 是管理员（应该能看到分类管理菜单）</div>' : '<div class="error">❌ 不是管理员（看不到分类管理菜单）</div>';
+                html += isDocumentManager ? '<div class="success">✅ 是文档员</div>' : '<div class="warning">⚠️ 不是文档员</div>';
+
+                result.innerHTML = html;
+            } catch (e) {
+                result.innerHTML = `<div class="error">❌ 解析用户信息失败: ${e.message}</div>`;
+            }
+        }
+
+        async function testDocumentAPI() {
+            const result = document.getElementById('apiResult');
+            const token = localStorage.getItem('access_token');
+
+            if (!token) {
+                result.innerHTML = '<div class="error">❌ 未找到 Token，请先登录</div>';
+                return;
+            }
+
+            result.innerHTML = '<div class="info">⏳ 正在测试文档列表API...</div>';
+
+            try {
+                const response = await fetch('http://localhost:8000/api/v1/documents/?page=1&page_size=10', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                let html = '<h3>文档列表API测试结果:</h3>';
+                html += `<p><strong>状态码:</strong> ${response.status}</p>`;
+
+                if (response.ok) {
+                    const data = await response.json();
+                    html += '<div class="success">✅ API调用成功</div>';
+                    html += `<h4>响应数据:</h4>`;
+                    html += `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+
+                    // 检查数据格式
+                    if (data && data.items) {
+                        html += '<div class="success">✅ 数据格式正确（包含 items 字段）</div>';
+                    } else if (Array.isArray(data)) {
+                        html += '<div class="warning">⚠️ 数据格式是数组，不是对象</div>';
+                    } else {
+                        html += '<div class="error">❌ 数据格式不正确，缺少 items 字段</div>';
+                    }
+                } else {
+                    const errorText = await response.text();
+                    html += '<div class="error">❌ API调用失败</div>';
+                    html += `<pre>${errorText}</pre>`;
+                }
+
+                result.innerHTML = html;
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ 请求失败: ${error.message}</div>`;
+            }
+        }
+
+        async function testCategoryAPI() {
+            const result = document.getElementById('apiResult');
+            const token = localStorage.getItem('access_token');
+
+            if (!token) {
+                result.innerHTML = '<div class="error">❌ 未找到 Token，请先登录</div>';
+                return;
+            }
+
+            result.innerHTML = '<div class="info">⏳ 正在测试分类列表API...</div>';
+
+            try {
+                const response = await fetch('http://localhost:8000/api/v1/documents/categories/', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                let html = '<h3>分类列表API测试结果:</h3>';
+                html += `<p><strong>状态码:</strong> ${response.status}</p>`;
+
+                if (response.ok) {
+                    const data = await response.json();
+                    html += '<div class="success">✅ API调用成功</div>';
+                    html += `<h4>响应数据:</h4>`;
+                    html += `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                } else {
+                    const errorText = await response.text();
+                    html += '<div class="error">❌ API调用失败</div>';
+                    html += `<pre>${errorText}</pre>`;
+                }
+
+                result.innerHTML = html;
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ 请求失败: ${error.message}</div>`;
+            }
+        }
+
+        // 页面加载时自动检查
+        window.onload = function() {
+            checkLocalStorage();
+            checkUserRoles();
+        };
+    </script>
+</body>
+</html>

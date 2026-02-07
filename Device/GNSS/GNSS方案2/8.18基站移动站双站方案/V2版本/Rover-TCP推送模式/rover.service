@@ -1,0 +1,23 @@
+[Unit]
+Description=Rover GNSS服务
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/cat
+ExecStart=/bin/bash /home/cat/start_all_services.sh
+Restart=always
+RestartSec=30
+StartLimitBurst=5
+StartLimitInterval=300
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=rover
+# 添加环境变量
+Environment="PATH=/root/miniconda3/bin:/root/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="PYTHONPATH=/home/cat"
+
+[Install]
+WantedBy=multi-user.target

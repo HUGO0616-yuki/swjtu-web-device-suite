@@ -1,0 +1,202 @@
+2025-08-23 10:44:53 - BaseStation - INFO - 日志系统初始化完成
+2025-08-23 10:44:53 - BaseStation - INFO - 日志文件: C:\Users\31314\Desktop\GNSS方案2\8.18基站移动站双站方案\Base1\log\base_station_20250823_104453.log
+2025-08-23 10:44:53 - BaseStation - INFO - 开始初始化基站...
+2025-08-23 10:44:53 - BaseStation - INFO - 基站初始化完成
+2025-08-23 10:44:53 - BaseStation - INFO - 开始启动基站服务...
+2025-08-23 10:44:53 - BaseStation - INFO - 连接到MQTT服务器: 47.109.186.34:1883
+2025-08-23 10:44:53 - BaseStation - INFO - 使用MQTT认证: 用户名=Base_CD
+2025-08-23 10:44:53 - BaseStation - INFO - MQTT客户端设置完成
+2025-08-23 10:44:53 - BaseStation - INFO - 开始连接串口，参数: {'port': 'COM10', 'baudrate': 115200, 'timeout': 0.05, 'dsrdtr': False, 'rtscts': False}
+2025-08-23 10:44:53 - BaseStation - INFO - 串口连接成功: COM10
+2025-08-23 10:44:53 - BaseStation - INFO - 配置GPS接收机...
+2025-08-23 10:44:54 - BaseStation - INFO - MQTT连接成功
+2025-08-23 10:44:55 - BaseStation - INFO - GPS接收机已配置为10Hz输出
+2025-08-23 10:44:55 - BaseStation - INFO - 数据处理线程启动
+2025-08-23 10:44:55 - BaseStation - INFO - 线程已启动: DataProcessor
+2025-08-23 10:44:55 - BaseStation - INFO - NMEA处理线程启动
+2025-08-23 10:44:55 - BaseStation - INFO - 线程已启动: NMEAProcessor-0
+2025-08-23 10:44:55 - BaseStation - INFO - NMEA处理线程启动
+2025-08-23 10:44:55 - BaseStation - INFO - 线程已启动: NMEAProcessor-1
+2025-08-23 10:44:55 - BaseStation - INFO - 状态监控线程启动
+2025-08-23 10:44:55 - BaseStation - INFO - 线程已启动: StatusMonitor
+2025-08-23 10:44:55 - BaseStation - INFO - 基站服务启动成功，开始数据处理
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GGA
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:55 - BaseStation - DEBUG - RTCM数据已发布: 145 字节
+2025-08-23 10:44:55 - BaseStation - DEBUG - RTCM数据已发布: 94 字节
+2025-08-23 10:44:55 - BaseStation - DEBUG - MQTT消息已发布，ID: 1
+2025-08-23 10:44:55 - BaseStation - DEBUG - MQTT消息已发布，ID: 2
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GGA
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:56 - BaseStation - DEBUG - RTCM数据已发布: 191 字节
+2025-08-23 10:44:56 - BaseStation - DEBUG - RTCM数据已发布: 94 字节
+2025-08-23 10:44:56 - BaseStation - DEBUG - MQTT消息已发布，ID: 3
+2025-08-23 10:44:56 - BaseStation - DEBUG - MQTT消息已发布，ID: 4
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GGA
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:57 - BaseStation - DEBUG - RTCM数据已发布: 182 字节
+2025-08-23 10:44:57 - BaseStation - DEBUG - RTCM数据已发布: 94 字节
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:58 - BaseStation - DEBUG - RTCM数据已发布: 154 字节
+2025-08-23 10:44:58 - BaseStation - DEBUG - RTCM数据已发布: 94 字节
+2025-08-23 10:44:58 - BaseStation - DEBUG - MQTT消息已发布，ID: 5
+2025-08-23 10:44:58 - BaseStation - DEBUG - MQTT消息已发布，ID: 6
+2025-08-23 10:44:58 - BaseStation - DEBUG - RTCM数据已发布: 154 字节
+2025-08-23 10:44:58 - BaseStation - DEBUG - MQTT消息已发布，ID: 7
+2025-08-23 10:44:58 - BaseStation - DEBUG - MQTT消息已发布，ID: 8
+2025-08-23 10:44:59 - BaseStation - DEBUG - MQTT消息已发布，ID: 9
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: RMC
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:44:59 - BaseStation - DEBUG - RTCM数据已发布: 153 字节
+2025-08-23 10:44:59 - BaseStation - DEBUG - RTCM数据已发布: 188 字节
+2025-08-23 10:44:59 - BaseStation - DEBUG - MQTT消息已发布，ID: 10
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GGA
+2025-08-23 10:45:00 - BaseStation - DEBUG - MQTT消息已发布，ID: 11
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: RMC
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:00 - BaseStation - DEBUG - RTCM数据已发布: 147 字节
+2025-08-23 10:45:00 - BaseStation - DEBUG - RTCM数据已发布: 204 字节
+2025-08-23 10:45:00 - BaseStation - DEBUG - MQTT消息已发布，ID: 12
+2025-08-23 10:45:01 - BaseStation - DEBUG - MQTT消息已发布，ID: 13
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: RMC
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-23 10:45:01 - BaseStation - DEBUG - RTCM数据已发布: 147 字节
+2025-08-23 10:45:01 - BaseStation - DEBUG - RTCM数据已发布: 188 字节
+2025-08-23 10:45:01 - BaseStation - INFO - 收到用户中断，正在退出...
+2025-08-23 10:45:01 - BaseStation - INFO - 正在清理资源...
+2025-08-23 10:45:01 - BaseStation - DEBUG - MQTT消息已发布，ID: 14
+2025-08-23 10:45:02 - BaseStation - DEBUG - MQTT消息已发布，ID: 15
+2025-08-23 10:45:02 - BaseStation - INFO - 线程已退出: DataProcessor
+2025-08-23 10:45:02 - BaseStation - INFO - 线程已退出: NMEAProcessor-0
+2025-08-23 10:45:02 - BaseStation - INFO - 线程已退出: NMEAProcessor-1
+2025-08-23 10:45:02 - BaseStation - INFO - 线程已退出: StatusMonitor
+2025-08-23 10:45:03 - BaseStation - INFO - MQTT正常断开连接
+2025-08-23 10:45:03 - BaseStation - INFO - MQTT客户端已断开连接
+2025-08-23 10:45:03 - BaseStation - INFO - 串口已关闭
+2025-08-23 10:45:03 - BaseStation - INFO - 资源清理完成，程序退出

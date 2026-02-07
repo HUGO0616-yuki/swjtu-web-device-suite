@@ -1,0 +1,14 @@
+[Unit]
+Description=Base Station GNSS Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/radxa
+ExecStart=/bin/bash /home/radxa/start_base_service.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

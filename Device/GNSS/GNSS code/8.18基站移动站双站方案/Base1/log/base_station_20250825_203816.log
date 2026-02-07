@@ -1,0 +1,194 @@
+2025-08-25 20:38:16 - BaseStation - INFO - 日志系统初始化完成
+2025-08-25 20:38:16 - BaseStation - INFO - 日志文件: C:\Users\31314\Desktop\GNSS方案2\8.18基站移动站双站方案\Base1\log\base_station_20250825_203816.log
+2025-08-25 20:38:16 - BaseStation - INFO - 开始初始化基站...
+2025-08-25 20:38:16 - BaseStation - INFO - RTCM处理器已初始化，缓冲区大小: 8192字节，CRC校验级别: 2，严格模式: True
+2025-08-25 20:38:16 - BaseStation - INFO - 基站初始化完成
+2025-08-25 20:38:16 - BaseStation - INFO - 开始启动基站服务...
+2025-08-25 20:38:16 - BaseStation - INFO - 连接到MQTT服务器: 47.109.186.34:1883
+2025-08-25 20:38:16 - BaseStation - INFO - 使用MQTT认证: 用户名=Base_CD
+2025-08-25 20:38:16 - BaseStation - INFO - MQTT客户端设置完成
+2025-08-25 20:38:16 - BaseStation - INFO - 开始连接串口，参数: {'port': 'COM10', 'baudrate': 115200, 'timeout': 0.05, 'dsrdtr': False, 'rtscts': False}
+2025-08-25 20:38:16 - BaseStation - INFO - 串口连接成功: COM10
+2025-08-25 20:38:16 - BaseStation - INFO - 配置GPS接收机...
+2025-08-25 20:38:16 - BaseStation - INFO - MQTT连接成功
+2025-08-25 20:38:17 - BaseStation - INFO - GPS接收机已配置为10Hz输出
+2025-08-25 20:38:17 - BaseStation - INFO - 数据处理线程启动
+2025-08-25 20:38:17 - BaseStation - INFO - 线程已启动: DataProcessor
+2025-08-25 20:38:17 - BaseStation - INFO - NMEA处理线程启动
+2025-08-25 20:38:17 - BaseStation - INFO - 线程已启动: NMEAProcessor-0
+2025-08-25 20:38:17 - BaseStation - INFO - NMEA处理线程启动
+2025-08-25 20:38:17 - BaseStation - INFO - 线程已启动: NMEAProcessor-1
+2025-08-25 20:38:17 - BaseStation - INFO - 状态监控线程启动
+2025-08-25 20:38:17 - BaseStation - INFO - 线程已启动: StatusMonitor
+2025-08-25 20:38:17 - BaseStation - INFO - 基站服务启动成功，开始数据处理
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: RMC
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - CRC校验失败: 计算=16989a, 期望=d2e417
+2025-08-25 20:38:17 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:17 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:17 - BaseStation - DEBUG - CRC校验失败: 计算=994930, 期望=bd8fe0
+2025-08-25 20:38:17 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:17 - BaseStation - DEBUG - CRC校验失败: 计算=994930, 期望=bd8fe0
+2025-08-25 20:38:17 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:17 - BaseStation - DEBUG - CRC校验失败: 计算=0f8cca, 期望=d9d9ee
+2025-08-25 20:38:17 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:17 - BaseStation - DEBUG - CRC校验失败: 计算=ec82a4, 期望=729922
+2025-08-25 20:38:17 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: RMC
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=a4459d, 期望=464000
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=6ed384, 期望=4dda8c
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=40a839, 期望=000000
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=c1e861, 期望=61f6b5
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=59f5a6, 期望=9a0000
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=f06819, 期望=0a2082
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=229831, 期望=9a1313
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=b27e60, 期望=bd3e2b
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=2e0d32, 期望=492a15
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=09795b, 期望=0a0035
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=2d92e7, 期望=539c25
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - CRC校验失败: 计算=adc0a4, 期望=c20020
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:18 - BaseStation - DEBUG - RTCM数据已发布: 76 字节，类型: 28
+2025-08-25 20:38:19 - BaseStation - DEBUG - MQTT消息已发布，ID: 1
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:19 - BaseStation - DEBUG - CRC校验失败: 计算=389c13, 期望=200000
+2025-08-25 20:38:19 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:19 - BaseStation - DEBUG - CRC校验失败: 计算=0ccc63, 期望=200100
+2025-08-25 20:38:19 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:19 - BaseStation - DEBUG - CRC校验失败: 计算=559906, 期望=b3af67
+2025-08-25 20:38:19 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:19 - BaseStation - DEBUG - CRC校验失败: 计算=207482, 期望=dedfa5
+2025-08-25 20:38:19 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:19 - BaseStation - DEBUG - CRC校验失败: 计算=8f5d1f, 期望=12e09d
+2025-08-25 20:38:19 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:19 - BaseStation - DEBUG - CRC校验失败: 计算=8e5534, 期望=2c272a
+2025-08-25 20:38:19 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:19 - BaseStation - DEBUG - CRC校验失败: 计算=8dc4af, 期望=3fe64b
+2025-08-25 20:38:19 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:19 - BaseStation - DEBUG - CRC校验失败: 计算=8ca40d, 期望=36e82a
+2025-08-25 20:38:19 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:19 - BaseStation - DEBUG - CRC校验失败: 计算=76450c, 期望=c84c1d
+2025-08-25 20:38:19 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:19 - BaseStation - DEBUG - RTCM数据已发布: 130 字节，类型: 18
+2025-08-25 20:38:20 - BaseStation - DEBUG - MQTT消息已发布，ID: 2
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GGA
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: RMC
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:20 - BaseStation - DEBUG - CRC校验失败: 计算=1b0ff8, 期望=b7fbcf
+2025-08-25 20:38:20 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:20 - BaseStation - DEBUG - CRC校验失败: 计算=d7f6d8, 期望=81000a
+2025-08-25 20:38:20 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:20 - BaseStation - DEBUG - CRC校验失败: 计算=ca6d3e, 期望=000000
+2025-08-25 20:38:20 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:20 - BaseStation - DEBUG - CRC校验失败: 计算=0f4808, 期望=850509
+2025-08-25 20:38:20 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GGA
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSA
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - 解析NMEA消息: GSV
+2025-08-25 20:38:21 - BaseStation - DEBUG - CRC校验失败: 计算=29ba1e, 期望=138bd4
+2025-08-25 20:38:21 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:21 - BaseStation - DEBUG - CRC校验失败: 计算=09164d, 期望=208000
+2025-08-25 20:38:21 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:21 - BaseStation - DEBUG - CRC校验失败: 计算=3df976, 期望=200101
+2025-08-25 20:38:21 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:21 - BaseStation - DEBUG - CRC校验失败: 计算=f6abd9, 期望=40001f
+2025-08-25 20:38:21 - BaseStation - DEBUG - RTCM消息CRC校验失败，丢弃并继续搜索
+2025-08-25 20:38:21 - BaseStation - INFO - 收到用户中断，正在退出...
+2025-08-25 20:38:21 - BaseStation - INFO - 正在清理资源...
+2025-08-25 20:38:22 - BaseStation - INFO - 线程已退出: DataProcessor
+2025-08-25 20:38:22 - BaseStation - INFO - 线程已退出: NMEAProcessor-0
+2025-08-25 20:38:22 - BaseStation - INFO - 线程已退出: NMEAProcessor-1
+2025-08-25 20:38:22 - BaseStation - INFO - 线程已退出: StatusMonitor
+2025-08-25 20:38:23 - BaseStation - INFO - MQTT正常断开连接
+2025-08-25 20:38:23 - BaseStation - INFO - MQTT客户端已断开连接
+2025-08-25 20:38:23 - BaseStation - INFO - 串口已关闭
+2025-08-25 20:38:23 - BaseStation - INFO - 资源清理完成，程序退出

@@ -1,0 +1,69 @@
+2025-09-26 20:37:12,108 - NTRIP3 - INFO - 确保数据目录存在: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data
+2025-09-26 20:37:12,110 - NTRIP3 - INFO - 多线程文件写入管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-09-26 20:37:12,111 - NTRIP3 - INFO - 数据目录可写: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-09-26 20:37:12,111 - NTRIP3 - INFO - NTRIP订阅者 NTRIP3 初始化完成
+2025-09-26 20:37:12,111 - NTRIP3 - INFO - 使用简单文件写入器，无需启动额外的处理线程
+2025-09-26 20:37:12,112 - NTRIP3 - INFO - 正在连接MQTT服务器 8.137.34.245:1883
+2025-09-26 20:37:12,136 - NTRIP3 - INFO - 订阅者 NTRIP3 已启动
+2025-09-26 20:37:13,239 - NTRIP3 - INFO - 已连接到MQTT服务器，订阅主题: GPS/Ntrip/1
+2025-09-26 20:37:13,632 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:13,633 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:13,633 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:12', 'status': '', 'latitude': 22.713058415, 'longitude': 114.19909339166666, 'altitude': 251.93, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:14,601 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:14,602 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:14,602 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:13', 'status': '', 'latitude': 22.71305837, 'longitude': 114.19909336333333, 'altitude': 251.928, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:15,592 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:15,592 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:15,592 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:14', 'status': '', 'latitude': 22.713058408333332, 'longitude': 114.19909338833334, 'altitude': 251.927, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:16,499 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:16,500 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:16,500 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:15', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909338166667, 'altitude': 251.931, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:17,534 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:17,534 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:17,535 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:16', 'status': '', 'latitude': 22.713058403333335, 'longitude': 114.19909336333333, 'altitude': 251.929, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:18,558 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:18,558 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:18,558 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:17', 'status': '', 'latitude': 22.713058386666667, 'longitude': 114.19909337, 'altitude': 251.928, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:19,520 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:19,521 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:19,521 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:18', 'status': '', 'latitude': 22.713058381666666, 'longitude': 114.19909337833333, 'altitude': 251.925, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:19,746 - NTRIP3 - INFO - 正在停止订阅者 NTRIP3
+2025-09-26 20:37:19,747 - NTRIP3 - WARNING - 与MQTT服务器断开连接，错误码: 0
+2025-09-26 20:37:19,747 - NTRIP3 - INFO - 订阅者 NTRIP3 已停止
+2025-09-26 20:37:29,470 - NTRIP3 - INFO - 确保数据目录存在: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data
+2025-09-26 20:37:29,470 - NTRIP3 - INFO - 多线程文件写入管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-09-26 20:37:29,471 - NTRIP3 - INFO - 数据目录可写: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-09-26 20:37:29,472 - NTRIP3 - INFO - NTRIP订阅者 NTRIP3 初始化完成
+2025-09-26 20:37:29,472 - NTRIP3 - INFO - 使用简单文件写入器，无需启动额外的处理线程
+2025-09-26 20:37:29,472 - NTRIP3 - INFO - 正在连接MQTT服务器 8.137.34.245:1883
+2025-09-26 20:37:29,473 - NTRIP3 - INFO - 订阅者 NTRIP3 已启动
+2025-09-26 20:37:30,189 - NTRIP3 - INFO - 已连接到MQTT服务器，订阅主题: GPS/Ntrip/1
+2025-09-26 20:37:30,544 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:30,544 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:30,544 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:29', 'status': '', 'latitude': 22.713058403333335, 'longitude': 114.19909339, 'altitude': 251.929, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:31,592 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:31,592 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:31,593 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:30', 'status': '', 'latitude': 22.713058416666666, 'longitude': 114.199093345, 'altitude': 251.937, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:32,542 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:32,543 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:32,543 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:31', 'status': '', 'latitude': 22.71305841, 'longitude': 114.19909337, 'altitude': 251.94, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:33,583 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:33,583 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:33,583 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:32', 'status': '', 'latitude': 22.713058406666665, 'longitude': 114.19909337333333, 'altitude': 251.933, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:34,473 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 20:37:34,473 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 20:37:34,474 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-09-26 20:37:33', 'status': '', 'latitude': 22.713058421666666, 'longitude': 114.19909338333333, 'altitude': 251.928, 'num_sat': 57, 'fix_quality': 4}
+2025-09-26 20:37:34,604 - NTRIP3 - INFO - 正在停止订阅者 NTRIP3
+2025-09-26 20:37:34,604 - NTRIP3 - WARNING - 与MQTT服务器断开连接，错误码: 0
+2025-09-26 20:37:34,605 - NTRIP3 - INFO - 订阅者 NTRIP3 已停止
+2025-09-26 20:38:26,628 - NTRIP3 - INFO - 确保数据目录存在: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data
+2025-09-26 20:38:26,629 - NTRIP3 - INFO - 多线程文件写入管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-09-26 20:38:26,630 - NTRIP3 - INFO - 数据目录可写: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-09-26 20:38:26,630 - NTRIP3 - INFO - NTRIP订阅者 NTRIP3 初始化完成
+2025-09-26 20:38:26,630 - NTRIP3 - INFO - 使用简单文件写入器，无需启动额外的处理线程
+2025-09-26 20:38:26,630 - NTRIP3 - INFO - 正在连接MQTT服务器 8.137.34.245:1883
+2025-09-26 20:38:26,643 - NTRIP3 - INFO - 订阅者 NTRIP3 已启动
+2025-09-26 20:38:27,344 - NTRIP3 - INFO - 已连接到MQTT服务器，订阅主题: GPS/Ntrip/3
+2025-09-26 20:39:23,221 - NTRIP3 - INFO - 正在停止订阅者 NTRIP3
+2025-09-26 20:39:23,221 - NTRIP3 - WARNING - 与MQTT服务器断开连接，错误码: 0
+2025-09-26 20:39:23,221 - NTRIP3 - INFO - 订阅者 NTRIP3 已停止

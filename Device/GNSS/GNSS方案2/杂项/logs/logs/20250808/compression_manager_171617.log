@@ -1,0 +1,1036 @@
+2025-08-08 17:16:17,874 - INFO - 压缩工作线程已启动
+2025-08-08 17:16:17,895 - INFO - 压缩工作线程已启动
+2025-08-08 18:01:20,094 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_160000.csv
+2025-08-08 18:01:20,096 - INFO - 延迟压缩 5 分钟
+2025-08-08 18:06:20,107 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_160000.csv.gz
+2025-08-08 18:06:20,109 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_160000.csv -> /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_160000.csv.gz
+2025-08-08 18:06:20,111 - DEBUG - 目录 /home/radxa/Temperature/zip/20250808 权限详情:
+2025-08-08 18:06:20,113 - DEBUG -     - 存在: True
+2025-08-08 18:06:20,114 - DEBUG -     - 是目录: True
+2025-08-08 18:06:20,115 - DEBUG -     - 可读: True
+2025-08-08 18:06:20,116 - DEBUG -     - 可写: True
+2025-08-08 18:06:20,117 - DEBUG -     - 可执行: True
+2025-08-08 18:06:20,157 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_160000.csv.gz, 压缩率: 85.18%
+2025-08-08 18:06:20,160 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_160000.csv
+2025-08-08 18:06:21,162 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_160000.csv
+2025-08-08 18:06:21,165 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_160000.csv
+2025-08-08 18:16:20,656 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_170000.csv
+2025-08-08 18:16:20,658 - INFO - 延迟压缩 5 分钟
+2025-08-08 18:21:20,670 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_170000.csv.gz
+2025-08-08 18:21:20,672 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_170000.csv -> /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_170000.csv.gz
+2025-08-08 18:21:20,673 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_170000.csv
+2025-08-08 18:21:20,675 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_170000.csv
+2025-08-08 20:01:21,695 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_180000.csv
+2025-08-08 20:01:21,697 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_180000.csv.gz
+2025-08-08 20:01:21,699 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_180000.csv -> /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_180000.csv.gz
+2025-08-08 20:01:21,701 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250808 权限详情:
+2025-08-08 20:01:21,702 - DEBUG -     - 存在: True
+2025-08-08 20:01:21,703 - DEBUG -     - 是目录: True
+2025-08-08 20:01:21,704 - DEBUG -     - 可读: True
+2025-08-08 20:01:21,704 - DEBUG -     - 可写: True
+2025-08-08 20:01:21,704 - DEBUG -     - 可执行: True
+2025-08-08 20:01:21,758 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_180000.csv.gz, 压缩率: 85.88%
+2025-08-08 20:01:21,761 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_180000.csv
+2025-08-08 20:01:23,623 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_180000.csv
+2025-08-08 20:01:23,626 - INFO - 延迟压缩 5 分钟
+2025-08-08 20:06:23,639 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_180000.csv.gz
+2025-08-08 20:06:23,641 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_180000.csv -> /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_180000.csv.gz
+2025-08-08 20:06:23,643 - DEBUG - 目录 /home/radxa/Temperature/zip/20250808 权限详情:
+2025-08-08 20:06:23,644 - DEBUG -     - 存在: True
+2025-08-08 20:06:23,646 - DEBUG -     - 是目录: True
+2025-08-08 20:06:23,647 - DEBUG -     - 可读: True
+2025-08-08 20:06:23,649 - DEBUG -     - 可写: True
+2025-08-08 20:06:23,650 - DEBUG -     - 可执行: True
+2025-08-08 20:06:23,679 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_180000.csv.gz, 压缩率: 85.78%
+2025-08-08 20:06:23,682 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_180000.csv
+2025-08-08 20:06:24,686 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_180000.csv
+2025-08-08 20:06:24,689 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_180000.csv
+2025-08-08 21:01:23,095 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_190000.csv
+2025-08-08 21:01:23,097 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_190000.csv.gz
+2025-08-08 21:01:23,098 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_190000.csv -> /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_190000.csv.gz
+2025-08-08 21:01:23,100 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250808 权限详情:
+2025-08-08 21:01:23,101 - DEBUG -     - 存在: True
+2025-08-08 21:01:23,101 - DEBUG -     - 是目录: True
+2025-08-08 21:01:23,102 - DEBUG -     - 可读: True
+2025-08-08 21:01:23,102 - DEBUG -     - 可写: True
+2025-08-08 21:01:23,102 - DEBUG -     - 可执行: True
+2025-08-08 21:01:23,153 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_190000.csv.gz, 压缩率: 85.10%
+2025-08-08 21:01:23,156 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_190000.csv
+2025-08-08 21:01:25,383 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_190000.csv
+2025-08-08 21:01:25,385 - INFO - 延迟压缩 5 分钟
+2025-08-08 21:06:25,396 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_190000.csv.gz
+2025-08-08 21:06:25,399 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_190000.csv -> /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_190000.csv.gz
+2025-08-08 21:06:25,403 - DEBUG - 目录 /home/radxa/Temperature/zip/20250808 权限详情:
+2025-08-08 21:06:25,405 - DEBUG -     - 存在: True
+2025-08-08 21:06:25,408 - DEBUG -     - 是目录: True
+2025-08-08 21:06:25,410 - DEBUG -     - 可读: True
+2025-08-08 21:06:25,412 - DEBUG -     - 可写: True
+2025-08-08 21:06:25,414 - DEBUG -     - 可执行: True
+2025-08-08 21:06:25,474 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_190000.csv.gz, 压缩率: 85.93%
+2025-08-08 21:06:25,477 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_190000.csv
+2025-08-08 21:06:26,480 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_190000.csv
+2025-08-08 21:06:26,482 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_190000.csv
+2025-08-08 22:01:27,160 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_200000.csv
+2025-08-08 22:01:27,162 - INFO - 延迟压缩 5 分钟
+2025-08-08 22:01:27,451 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_200000.csv
+2025-08-08 22:01:27,453 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_200000.csv.gz
+2025-08-08 22:01:27,454 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_200000.csv -> /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_200000.csv.gz
+2025-08-08 22:01:27,456 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250808 权限详情:
+2025-08-08 22:01:27,457 - DEBUG -     - 存在: True
+2025-08-08 22:01:27,458 - DEBUG -     - 是目录: True
+2025-08-08 22:01:27,458 - DEBUG -     - 可读: True
+2025-08-08 22:01:27,459 - DEBUG -     - 可写: True
+2025-08-08 22:01:27,460 - DEBUG -     - 可执行: True
+2025-08-08 22:01:27,510 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_200000.csv.gz, 压缩率: 86.24%
+2025-08-08 22:01:27,513 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_200000.csv
+2025-08-08 22:06:27,175 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_200000.csv.gz
+2025-08-08 22:06:27,178 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_200000.csv -> /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_200000.csv.gz
+2025-08-08 22:06:27,183 - DEBUG - 目录 /home/radxa/Temperature/zip/20250808 权限详情:
+2025-08-08 22:06:27,185 - DEBUG -     - 存在: True
+2025-08-08 22:06:27,188 - DEBUG -     - 是目录: True
+2025-08-08 22:06:27,191 - DEBUG -     - 可读: True
+2025-08-08 22:06:27,193 - DEBUG -     - 可写: True
+2025-08-08 22:06:27,197 - DEBUG -     - 可执行: True
+2025-08-08 22:06:27,301 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_200000.csv.gz, 压缩率: 85.84%
+2025-08-08 22:06:27,307 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_200000.csv
+2025-08-08 22:06:28,311 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_200000.csv
+2025-08-08 22:06:28,313 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_200000.csv
+2025-08-08 23:01:27,827 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_210000.csv
+2025-08-08 23:01:27,829 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_210000.csv.gz
+2025-08-08 23:01:27,830 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_210000.csv -> /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_210000.csv.gz
+2025-08-08 23:01:27,832 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250808 权限详情:
+2025-08-08 23:01:27,834 - DEBUG -     - 存在: True
+2025-08-08 23:01:27,835 - DEBUG -     - 是目录: True
+2025-08-08 23:01:27,835 - DEBUG -     - 可读: True
+2025-08-08 23:01:27,836 - DEBUG -     - 可写: True
+2025-08-08 23:01:27,836 - DEBUG -     - 可执行: True
+2025-08-08 23:01:27,891 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_210000.csv.gz, 压缩率: 85.94%
+2025-08-08 23:01:27,895 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_210000.csv
+2025-08-08 23:01:29,023 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_210000.csv
+2025-08-08 23:01:29,025 - INFO - 延迟压缩 5 分钟
+2025-08-08 23:06:29,035 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_210000.csv.gz
+2025-08-08 23:06:29,036 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_210000.csv -> /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_210000.csv.gz
+2025-08-08 23:06:29,038 - DEBUG - 目录 /home/radxa/Temperature/zip/20250808 权限详情:
+2025-08-08 23:06:29,039 - DEBUG -     - 存在: True
+2025-08-08 23:06:29,040 - DEBUG -     - 是目录: True
+2025-08-08 23:06:29,041 - DEBUG -     - 可读: True
+2025-08-08 23:06:29,041 - DEBUG -     - 可写: True
+2025-08-08 23:06:29,042 - DEBUG -     - 可执行: True
+2025-08-08 23:06:29,066 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_210000.csv.gz, 压缩率: 85.80%
+2025-08-08 23:06:29,069 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_210000.csv
+2025-08-08 23:06:30,071 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_210000.csv
+2025-08-08 23:06:30,074 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_210000.csv
+2025-08-09 00:01:29,126 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_220000.csv
+2025-08-09 00:01:29,128 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_220000.csv.gz
+2025-08-09 00:01:29,130 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_220000.csv -> /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_220000.csv.gz
+2025-08-09 00:01:29,132 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250808 权限详情:
+2025-08-09 00:01:29,133 - DEBUG -     - 存在: True
+2025-08-09 00:01:29,134 - DEBUG -     - 是目录: True
+2025-08-09 00:01:29,134 - DEBUG -     - 可读: True
+2025-08-09 00:01:29,135 - DEBUG -     - 可写: True
+2025-08-09 00:01:29,135 - DEBUG -     - 可执行: True
+2025-08-09 00:01:29,203 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_220000.csv.gz, 压缩率: 84.01%
+2025-08-09 00:01:29,206 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_220000.csv
+2025-08-09 00:01:30,788 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_220000.csv
+2025-08-09 00:01:30,790 - INFO - 延迟压缩 5 分钟
+2025-08-09 00:06:30,802 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_220000.csv.gz
+2025-08-09 00:06:31,739 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_220000.csv -> /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_220000.csv.gz
+2025-08-09 00:06:31,748 - DEBUG - 目录 /home/radxa/Temperature/zip/20250808 权限详情:
+2025-08-09 00:06:31,762 - DEBUG -     - 存在: True
+2025-08-09 00:06:31,765 - DEBUG -     - 是目录: True
+2025-08-09 00:06:31,769 - DEBUG -     - 可读: True
+2025-08-09 00:06:31,772 - DEBUG -     - 可写: True
+2025-08-09 00:06:31,775 - DEBUG -     - 可执行: True
+2025-08-09 00:06:31,819 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_220000.csv.gz, 压缩率: 85.84%
+2025-08-09 00:06:31,822 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_220000.csv
+2025-08-09 01:01:30,534 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_230000.csv
+2025-08-09 01:01:30,537 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_230000.csv.gz
+2025-08-09 01:01:30,540 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_230000.csv -> /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_230000.csv.gz
+2025-08-09 01:01:30,543 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250808 权限详情:
+2025-08-09 01:01:30,544 - DEBUG -     - 存在: True
+2025-08-09 01:01:30,545 - DEBUG -     - 是目录: True
+2025-08-09 01:01:30,546 - DEBUG -     - 可读: True
+2025-08-09 01:01:30,546 - DEBUG -     - 可写: True
+2025-08-09 01:01:30,547 - DEBUG -     - 可执行: True
+2025-08-09 01:01:30,671 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250808/ntrip_10.0Hz_20250808_230000.csv.gz, 压缩率: 84.03%
+2025-08-09 01:01:30,677 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250808/ntrip_10.0Hz_20250808_230000.csv
+2025-08-09 01:01:34,536 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_230000.csv
+2025-08-09 01:01:34,540 - INFO - 延迟压缩 5 分钟
+2025-08-09 01:06:34,551 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_230000.csv.gz
+2025-08-09 01:06:34,553 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_230000.csv -> /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_230000.csv.gz
+2025-08-09 01:06:34,555 - DEBUG - 目录 /home/radxa/Temperature/zip/20250808 权限详情:
+2025-08-09 01:06:34,557 - DEBUG -     - 存在: True
+2025-08-09 01:06:34,559 - DEBUG -     - 是目录: True
+2025-08-09 01:06:34,560 - DEBUG -     - 可读: True
+2025-08-09 01:06:34,562 - DEBUG -     - 可写: True
+2025-08-09 01:06:34,563 - DEBUG -     - 可执行: True
+2025-08-09 01:06:34,591 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250808/temperature_1Hz_20250808_230000.csv.gz, 压缩率: 85.83%
+2025-08-09 01:06:34,595 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_230000.csv
+2025-08-09 01:06:35,598 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_230000.csv
+2025-08-09 01:06:35,600 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250808/temperature_1Hz_20250808_230000.csv
+2025-08-09 02:01:31,890 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_000000.csv
+2025-08-09 02:01:31,893 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_000000.csv.gz
+2025-08-09 02:01:31,895 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_000000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_000000.csv.gz
+2025-08-09 02:01:31,914 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 02:01:32,088 - DEBUG -     - 存在: True
+2025-08-09 02:01:32,089 - DEBUG -     - 是目录: True
+2025-08-09 02:01:32,090 - DEBUG -     - 可读: True
+2025-08-09 02:01:32,091 - DEBUG -     - 可写: True
+2025-08-09 02:01:32,092 - DEBUG -     - 可执行: True
+2025-08-09 02:01:32,147 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_000000.csv.gz, 压缩率: 85.52%
+2025-08-09 02:01:32,150 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_000000.csv
+2025-08-09 02:01:36,298 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_000000.csv
+2025-08-09 02:01:36,302 - INFO - 延迟压缩 5 分钟
+2025-08-09 02:06:36,316 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_000000.csv.gz
+2025-08-09 02:06:36,323 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_000000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_000000.csv.gz
+2025-08-09 02:06:36,325 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 02:06:36,327 - DEBUG -     - 存在: True
+2025-08-09 02:06:36,328 - DEBUG -     - 是目录: True
+2025-08-09 02:06:36,330 - DEBUG -     - 可读: True
+2025-08-09 02:06:36,331 - DEBUG -     - 可写: True
+2025-08-09 02:06:36,332 - DEBUG -     - 可执行: True
+2025-08-09 02:06:36,363 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_000000.csv.gz, 压缩率: 85.89%
+2025-08-09 02:06:36,366 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_000000.csv
+2025-08-09 02:06:37,369 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_000000.csv
+2025-08-09 02:06:37,371 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_000000.csv
+2025-08-09 03:01:32,485 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_010000.csv
+2025-08-09 03:01:32,488 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_010000.csv.gz
+2025-08-09 03:01:32,490 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_010000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_010000.csv.gz
+2025-08-09 03:01:32,493 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 03:01:32,494 - DEBUG -     - 存在: True
+2025-08-09 03:01:32,495 - DEBUG -     - 是目录: True
+2025-08-09 03:01:32,496 - DEBUG -     - 可读: True
+2025-08-09 03:01:32,497 - DEBUG -     - 可写: True
+2025-08-09 03:01:32,498 - DEBUG -     - 可执行: True
+2025-08-09 03:01:32,614 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_010000.csv.gz, 压缩率: 85.76%
+2025-08-09 03:01:32,622 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_010000.csv
+2025-08-09 03:01:38,097 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_010000.csv
+2025-08-09 03:01:38,101 - INFO - 延迟压缩 5 分钟
+2025-08-09 03:06:38,113 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_010000.csv.gz
+2025-08-09 03:06:38,115 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_010000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_010000.csv.gz
+2025-08-09 03:06:38,117 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 03:06:38,119 - DEBUG -     - 存在: True
+2025-08-09 03:06:38,121 - DEBUG -     - 是目录: True
+2025-08-09 03:06:38,122 - DEBUG -     - 可读: True
+2025-08-09 03:06:38,124 - DEBUG -     - 可写: True
+2025-08-09 03:06:38,125 - DEBUG -     - 可执行: True
+2025-08-09 03:06:38,142 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_010000.csv.gz, 压缩率: 83.37%
+2025-08-09 03:06:38,145 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_010000.csv
+2025-08-09 03:06:39,148 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_010000.csv
+2025-08-09 03:06:39,150 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_010000.csv
+2025-08-09 04:01:33,882 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_020000.csv
+2025-08-09 04:01:33,885 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_020000.csv.gz
+2025-08-09 04:01:33,886 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_020000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_020000.csv.gz
+2025-08-09 04:01:33,888 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 04:01:33,889 - DEBUG -     - 存在: True
+2025-08-09 04:01:33,890 - DEBUG -     - 是目录: True
+2025-08-09 04:01:33,890 - DEBUG -     - 可读: True
+2025-08-09 04:01:33,890 - DEBUG -     - 可写: True
+2025-08-09 04:01:33,891 - DEBUG -     - 可执行: True
+2025-08-09 04:01:33,942 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_020000.csv.gz, 压缩率: 86.45%
+2025-08-09 04:01:33,945 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_020000.csv
+2025-08-09 04:01:39,847 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_020000.csv
+2025-08-09 04:01:39,849 - INFO - 延迟压缩 5 分钟
+2025-08-09 04:06:39,861 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_020000.csv.gz
+2025-08-09 04:06:39,863 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_020000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_020000.csv.gz
+2025-08-09 04:06:39,864 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 04:06:39,866 - DEBUG -     - 存在: True
+2025-08-09 04:06:39,867 - DEBUG -     - 是目录: True
+2025-08-09 04:06:39,868 - DEBUG -     - 可读: True
+2025-08-09 04:06:39,869 - DEBUG -     - 可写: True
+2025-08-09 04:06:39,870 - DEBUG -     - 可执行: True
+2025-08-09 04:06:39,897 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_020000.csv.gz, 压缩率: 86.23%
+2025-08-09 04:06:39,900 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_020000.csv
+2025-08-09 04:06:40,904 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_020000.csv
+2025-08-09 04:06:40,908 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_020000.csv
+2025-08-09 05:01:37,323 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_030000.csv
+2025-08-09 05:01:37,327 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_030000.csv.gz
+2025-08-09 05:01:37,329 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_030000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_030000.csv.gz
+2025-08-09 05:01:37,332 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 05:01:37,334 - DEBUG -     - 存在: True
+2025-08-09 05:01:37,336 - DEBUG -     - 是目录: True
+2025-08-09 05:01:37,337 - DEBUG -     - 可读: True
+2025-08-09 05:01:37,338 - DEBUG -     - 可写: True
+2025-08-09 05:01:37,339 - DEBUG -     - 可执行: True
+2025-08-09 05:01:37,486 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_030000.csv.gz, 压缩率: 86.70%
+2025-08-09 05:01:37,489 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_030000.csv
+2025-08-09 05:01:46,555 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_030000.csv
+2025-08-09 05:01:46,558 - INFO - 延迟压缩 5 分钟
+2025-08-09 05:06:46,569 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_030000.csv.gz
+2025-08-09 05:06:46,571 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_030000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_030000.csv.gz
+2025-08-09 05:06:46,573 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 05:06:46,575 - DEBUG -     - 存在: True
+2025-08-09 05:06:46,576 - DEBUG -     - 是目录: True
+2025-08-09 05:06:46,578 - DEBUG -     - 可读: True
+2025-08-09 05:06:46,579 - DEBUG -     - 可写: True
+2025-08-09 05:06:46,580 - DEBUG -     - 可执行: True
+2025-08-09 05:06:46,609 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_030000.csv.gz, 压缩率: 85.91%
+2025-08-09 05:06:46,612 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_030000.csv
+2025-08-09 05:06:47,615 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_030000.csv
+2025-08-09 05:06:47,618 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_030000.csv
+2025-08-09 06:01:38,752 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_040000.csv
+2025-08-09 06:01:38,754 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_040000.csv.gz
+2025-08-09 06:01:38,755 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_040000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_040000.csv.gz
+2025-08-09 06:01:38,756 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 06:01:38,758 - DEBUG -     - 存在: True
+2025-08-09 06:01:38,758 - DEBUG -     - 是目录: True
+2025-08-09 06:01:38,759 - DEBUG -     - 可读: True
+2025-08-09 06:01:38,759 - DEBUG -     - 可写: True
+2025-08-09 06:01:38,759 - DEBUG -     - 可执行: True
+2025-08-09 06:01:38,808 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_040000.csv.gz, 压缩率: 86.94%
+2025-08-09 06:01:38,811 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_040000.csv
+2025-08-09 06:01:48,301 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_040000.csv
+2025-08-09 06:01:48,303 - INFO - 延迟压缩 5 分钟
+2025-08-09 06:06:48,315 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_040000.csv.gz
+2025-08-09 06:06:48,317 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_040000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_040000.csv.gz
+2025-08-09 06:06:48,319 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 06:06:48,320 - DEBUG -     - 存在: True
+2025-08-09 06:06:48,322 - DEBUG -     - 是目录: True
+2025-08-09 06:06:48,323 - DEBUG -     - 可读: True
+2025-08-09 06:06:48,324 - DEBUG -     - 可写: True
+2025-08-09 06:06:48,325 - DEBUG -     - 可执行: True
+2025-08-09 06:06:48,342 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_040000.csv.gz, 压缩率: 83.55%
+2025-08-09 06:06:48,345 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_040000.csv
+2025-08-09 06:06:49,349 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_040000.csv
+2025-08-09 06:06:49,351 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_040000.csv
+2025-08-09 07:01:40,115 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_050000.csv
+2025-08-09 07:01:40,117 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_050000.csv.gz
+2025-08-09 07:01:40,119 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_050000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_050000.csv.gz
+2025-08-09 07:01:40,122 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 07:01:40,123 - DEBUG -     - 存在: True
+2025-08-09 07:01:40,124 - DEBUG -     - 是目录: True
+2025-08-09 07:01:40,125 - DEBUG -     - 可读: True
+2025-08-09 07:01:40,126 - DEBUG -     - 可写: True
+2025-08-09 07:01:40,127 - DEBUG -     - 可执行: True
+2025-08-09 07:01:40,237 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_050000.csv.gz, 压缩率: 83.90%
+2025-08-09 07:01:40,240 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_050000.csv
+2025-08-09 07:01:49,983 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_050000.csv
+2025-08-09 07:01:49,985 - INFO - 延迟压缩 5 分钟
+2025-08-09 07:06:49,995 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_050000.csv.gz
+2025-08-09 07:06:49,998 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_050000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_050000.csv.gz
+2025-08-09 07:06:49,999 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 07:06:50,001 - DEBUG -     - 存在: True
+2025-08-09 07:06:50,003 - DEBUG -     - 是目录: True
+2025-08-09 07:06:50,004 - DEBUG -     - 可读: True
+2025-08-09 07:06:50,005 - DEBUG -     - 可写: True
+2025-08-09 07:06:50,006 - DEBUG -     - 可执行: True
+2025-08-09 07:06:50,033 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_050000.csv.gz, 压缩率: 86.00%
+2025-08-09 07:06:50,037 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_050000.csv
+2025-08-09 07:06:51,040 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_050000.csv
+2025-08-09 07:06:51,042 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_050000.csv
+2025-08-09 08:01:40,481 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_060000.csv
+2025-08-09 08:01:40,485 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_060000.csv.gz
+2025-08-09 08:01:40,487 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_060000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_060000.csv.gz
+2025-08-09 08:01:40,491 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 08:01:40,492 - DEBUG -     - 存在: True
+2025-08-09 08:01:40,494 - DEBUG -     - 是目录: True
+2025-08-09 08:01:40,495 - DEBUG -     - 可读: True
+2025-08-09 08:01:40,497 - DEBUG -     - 可写: True
+2025-08-09 08:01:40,498 - DEBUG -     - 可执行: True
+2025-08-09 08:01:40,621 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_060000.csv.gz, 压缩率: 86.75%
+2025-08-09 08:01:40,626 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_060000.csv
+2025-08-09 08:01:51,695 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_060000.csv
+2025-08-09 08:01:51,697 - INFO - 延迟压缩 5 分钟
+2025-08-09 08:06:51,708 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_060000.csv.gz
+2025-08-09 08:06:51,711 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_060000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_060000.csv.gz
+2025-08-09 08:06:51,714 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 08:06:51,716 - DEBUG -     - 存在: True
+2025-08-09 08:06:51,718 - DEBUG -     - 是目录: True
+2025-08-09 08:06:51,720 - DEBUG -     - 可读: True
+2025-08-09 08:06:51,722 - DEBUG -     - 可写: True
+2025-08-09 08:06:51,723 - DEBUG -     - 可执行: True
+2025-08-09 08:06:51,753 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_060000.csv.gz, 压缩率: 85.99%
+2025-08-09 08:06:51,756 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_060000.csv
+2025-08-09 08:06:52,760 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_060000.csv
+2025-08-09 08:06:52,764 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_060000.csv
+2025-08-09 09:01:41,944 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_070000.csv
+2025-08-09 09:01:41,946 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_070000.csv.gz
+2025-08-09 09:01:41,948 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_070000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_070000.csv.gz
+2025-08-09 09:01:41,949 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 09:01:41,950 - DEBUG -     - 存在: True
+2025-08-09 09:01:41,951 - DEBUG -     - 是目录: True
+2025-08-09 09:01:41,952 - DEBUG -     - 可读: True
+2025-08-09 09:01:41,952 - DEBUG -     - 可写: True
+2025-08-09 09:01:41,953 - DEBUG -     - 可执行: True
+2025-08-09 09:01:42,002 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_070000.csv.gz, 压缩率: 87.02%
+2025-08-09 09:01:42,006 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_070000.csv
+2025-08-09 09:01:57,434 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_070000.csv
+2025-08-09 09:01:57,437 - INFO - 延迟压缩 5 分钟
+2025-08-09 09:06:57,448 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_070000.csv.gz
+2025-08-09 09:06:57,450 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_070000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_070000.csv.gz
+2025-08-09 09:06:57,454 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 09:06:57,457 - DEBUG -     - 存在: True
+2025-08-09 09:06:57,463 - DEBUG -     - 是目录: True
+2025-08-09 09:06:57,469 - DEBUG -     - 可读: True
+2025-08-09 09:06:57,474 - DEBUG -     - 可写: True
+2025-08-09 09:06:57,478 - DEBUG -     - 可执行: True
+2025-08-09 09:06:57,535 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_070000.csv.gz, 压缩率: 86.00%
+2025-08-09 09:06:57,541 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_070000.csv
+2025-08-09 09:06:58,546 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_070000.csv
+2025-08-09 09:06:58,553 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_070000.csv
+2025-08-09 10:01:42,271 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_080000.csv
+2025-08-09 10:01:42,274 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_080000.csv.gz
+2025-08-09 10:01:42,276 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_080000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_080000.csv.gz
+2025-08-09 10:01:42,279 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 10:01:42,281 - DEBUG -     - 存在: True
+2025-08-09 10:01:42,282 - DEBUG -     - 是目录: True
+2025-08-09 10:01:42,282 - DEBUG -     - 可读: True
+2025-08-09 10:01:42,283 - DEBUG -     - 可写: True
+2025-08-09 10:01:42,284 - DEBUG -     - 可执行: True
+2025-08-09 10:01:42,362 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_080000.csv.gz, 压缩率: 86.96%
+2025-08-09 10:01:42,365 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_080000.csv
+2025-08-09 10:02:00,230 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_080000.csv
+2025-08-09 10:02:00,231 - INFO - 延迟压缩 5 分钟
+2025-08-09 10:07:00,242 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_080000.csv.gz
+2025-08-09 10:07:00,245 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_080000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_080000.csv.gz
+2025-08-09 10:07:00,247 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 10:07:00,249 - DEBUG -     - 存在: True
+2025-08-09 10:07:00,250 - DEBUG -     - 是目录: True
+2025-08-09 10:07:00,252 - DEBUG -     - 可读: True
+2025-08-09 10:07:00,254 - DEBUG -     - 可写: True
+2025-08-09 10:07:00,255 - DEBUG -     - 可执行: True
+2025-08-09 10:07:00,285 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_080000.csv.gz, 压缩率: 86.05%
+2025-08-09 10:07:00,288 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_080000.csv
+2025-08-09 10:07:01,291 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_080000.csv
+2025-08-09 10:07:01,292 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_080000.csv
+2025-08-09 11:01:43,652 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_090000.csv
+2025-08-09 11:01:43,654 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_090000.csv.gz
+2025-08-09 11:01:43,655 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_090000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_090000.csv.gz
+2025-08-09 11:01:43,657 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 11:01:43,658 - DEBUG -     - 存在: True
+2025-08-09 11:01:43,659 - DEBUG -     - 是目录: True
+2025-08-09 11:01:43,660 - DEBUG -     - 可读: True
+2025-08-09 11:01:43,660 - DEBUG -     - 可写: True
+2025-08-09 11:01:43,660 - DEBUG -     - 可执行: True
+2025-08-09 11:01:43,710 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_090000.csv.gz, 压缩率: 86.70%
+2025-08-09 11:01:43,714 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_090000.csv
+2025-08-09 11:02:02,003 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_090000.csv
+2025-08-09 11:02:02,006 - INFO - 延迟压缩 5 分钟
+2025-08-09 11:07:02,018 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_090000.csv.gz
+2025-08-09 11:07:02,021 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_090000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_090000.csv.gz
+2025-08-09 11:07:02,025 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 11:07:02,027 - DEBUG -     - 存在: True
+2025-08-09 11:07:02,029 - DEBUG -     - 是目录: True
+2025-08-09 11:07:02,031 - DEBUG -     - 可读: True
+2025-08-09 11:07:02,034 - DEBUG -     - 可写: True
+2025-08-09 11:07:02,036 - DEBUG -     - 可执行: True
+2025-08-09 11:07:02,097 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_090000.csv.gz, 压缩率: 85.64%
+2025-08-09 11:07:02,102 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_090000.csv
+2025-08-09 11:07:03,106 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_090000.csv
+2025-08-09 11:07:03,108 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_090000.csv
+2025-08-09 12:01:45,019 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_100000.csv
+2025-08-09 12:01:45,021 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_100000.csv.gz
+2025-08-09 12:01:45,022 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_100000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_100000.csv.gz
+2025-08-09 12:01:45,024 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 12:01:45,025 - DEBUG -     - 存在: True
+2025-08-09 12:01:45,026 - DEBUG -     - 是目录: True
+2025-08-09 12:01:45,026 - DEBUG -     - 可读: True
+2025-08-09 12:01:45,027 - DEBUG -     - 可写: True
+2025-08-09 12:01:45,027 - DEBUG -     - 可执行: True
+2025-08-09 12:01:45,077 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_100000.csv.gz, 压缩率: 85.95%
+2025-08-09 12:01:45,081 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_100000.csv
+2025-08-09 12:02:03,803 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_100000.csv
+2025-08-09 12:02:03,805 - INFO - 延迟压缩 5 分钟
+2025-08-09 12:07:03,817 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_100000.csv.gz
+2025-08-09 12:07:03,819 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_100000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_100000.csv.gz
+2025-08-09 12:07:03,821 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 12:07:03,823 - DEBUG -     - 存在: True
+2025-08-09 12:07:03,824 - DEBUG -     - 是目录: True
+2025-08-09 12:07:03,826 - DEBUG -     - 可读: True
+2025-08-09 12:07:03,827 - DEBUG -     - 可写: True
+2025-08-09 12:07:03,828 - DEBUG -     - 可执行: True
+2025-08-09 12:07:03,857 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_100000.csv.gz, 压缩率: 85.71%
+2025-08-09 12:07:03,861 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_100000.csv
+2025-08-09 12:07:04,864 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_100000.csv
+2025-08-09 12:07:04,866 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_100000.csv
+2025-08-09 13:01:45,407 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_110000.csv
+2025-08-09 13:01:45,409 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_110000.csv.gz
+2025-08-09 13:01:45,410 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_110000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_110000.csv.gz
+2025-08-09 13:01:45,412 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 13:01:45,413 - DEBUG -     - 存在: True
+2025-08-09 13:01:45,413 - DEBUG -     - 是目录: True
+2025-08-09 13:01:45,414 - DEBUG -     - 可读: True
+2025-08-09 13:01:45,414 - DEBUG -     - 可写: True
+2025-08-09 13:01:45,415 - DEBUG -     - 可执行: True
+2025-08-09 13:01:45,465 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_110000.csv.gz, 压缩率: 86.43%
+2025-08-09 13:01:45,468 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_110000.csv
+2025-08-09 13:02:05,592 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_110000.csv
+2025-08-09 13:02:05,595 - INFO - 延迟压缩 5 分钟
+2025-08-09 13:07:05,606 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_110000.csv.gz
+2025-08-09 13:07:05,607 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_110000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_110000.csv.gz
+2025-08-09 13:07:05,609 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 13:07:05,611 - DEBUG -     - 存在: True
+2025-08-09 13:07:05,612 - DEBUG -     - 是目录: True
+2025-08-09 13:07:05,613 - DEBUG -     - 可读: True
+2025-08-09 13:07:05,614 - DEBUG -     - 可写: True
+2025-08-09 13:07:05,616 - DEBUG -     - 可执行: True
+2025-08-09 13:07:05,643 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_110000.csv.gz, 压缩率: 85.28%
+2025-08-09 13:07:05,646 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_110000.csv
+2025-08-09 13:07:06,649 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_110000.csv
+2025-08-09 13:07:06,651 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_110000.csv
+2025-08-09 14:01:46,765 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_120000.csv
+2025-08-09 14:01:46,769 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_120000.csv.gz
+2025-08-09 14:01:46,772 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_120000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_120000.csv.gz
+2025-08-09 14:01:46,775 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 14:01:46,777 - DEBUG -     - 存在: True
+2025-08-09 14:01:46,778 - DEBUG -     - 是目录: True
+2025-08-09 14:01:46,780 - DEBUG -     - 可读: True
+2025-08-09 14:01:46,781 - DEBUG -     - 可写: True
+2025-08-09 14:01:46,782 - DEBUG -     - 可执行: True
+2025-08-09 14:01:46,881 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_120000.csv.gz, 压缩率: 86.38%
+2025-08-09 14:01:46,884 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_120000.csv
+2025-08-09 14:02:07,349 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_120000.csv
+2025-08-09 14:02:07,351 - INFO - 延迟压缩 5 分钟
+2025-08-09 14:07:07,361 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_120000.csv.gz
+2025-08-09 14:07:07,363 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_120000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_120000.csv.gz
+2025-08-09 14:07:07,365 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 14:07:07,367 - DEBUG -     - 存在: True
+2025-08-09 14:07:07,368 - DEBUG -     - 是目录: True
+2025-08-09 14:07:07,369 - DEBUG -     - 可读: True
+2025-08-09 14:07:07,371 - DEBUG -     - 可写: True
+2025-08-09 14:07:07,378 - DEBUG -     - 可执行: True
+2025-08-09 14:07:07,410 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_120000.csv.gz, 压缩率: 85.91%
+2025-08-09 14:07:07,413 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_120000.csv
+2025-08-09 14:07:08,416 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_120000.csv
+2025-08-09 14:07:08,418 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_120000.csv
+2025-08-09 15:01:48,100 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_130000.csv
+2025-08-09 15:01:48,103 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_130000.csv.gz
+2025-08-09 15:01:48,104 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_130000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_130000.csv.gz
+2025-08-09 15:01:48,106 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 15:01:48,107 - DEBUG -     - 存在: True
+2025-08-09 15:01:48,108 - DEBUG -     - 是目录: True
+2025-08-09 15:01:48,108 - DEBUG -     - 可读: True
+2025-08-09 15:01:48,108 - DEBUG -     - 可写: True
+2025-08-09 15:01:48,109 - DEBUG -     - 可执行: True
+2025-08-09 15:01:48,189 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_130000.csv.gz, 压缩率: 84.02%
+2025-08-09 15:01:48,195 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_130000.csv
+2025-08-09 15:02:09,129 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_130000.csv
+2025-08-09 15:02:09,132 - INFO - 延迟压缩 5 分钟
+2025-08-09 15:07:09,144 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_130000.csv.gz
+2025-08-09 15:07:09,147 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_130000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_130000.csv.gz
+2025-08-09 15:07:09,150 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 15:07:09,153 - DEBUG -     - 存在: True
+2025-08-09 15:07:09,155 - DEBUG -     - 是目录: True
+2025-08-09 15:07:09,157 - DEBUG -     - 可读: True
+2025-08-09 15:07:09,159 - DEBUG -     - 可写: True
+2025-08-09 15:07:09,161 - DEBUG -     - 可执行: True
+2025-08-09 15:07:09,201 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_130000.csv.gz, 压缩率: 82.95%
+2025-08-09 15:07:09,206 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_130000.csv
+2025-08-09 15:07:10,211 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_130000.csv
+2025-08-09 15:07:10,212 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_130000.csv
+2025-08-09 16:01:56,467 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_140000.csv
+2025-08-09 16:01:56,471 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_140000.csv.gz
+2025-08-09 16:01:56,474 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_140000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_140000.csv.gz
+2025-08-09 16:01:56,476 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 16:01:56,478 - DEBUG -     - 存在: True
+2025-08-09 16:01:56,480 - DEBUG -     - 是目录: True
+2025-08-09 16:01:56,481 - DEBUG -     - 可读: True
+2025-08-09 16:01:56,483 - DEBUG -     - 可写: True
+2025-08-09 16:01:56,485 - DEBUG -     - 可执行: True
+2025-08-09 16:01:56,566 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_140000.csv.gz, 压缩率: 84.83%
+2025-08-09 16:01:56,570 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_140000.csv
+2025-08-09 16:02:10,924 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_140000.csv
+2025-08-09 16:02:10,926 - INFO - 延迟压缩 5 分钟
+2025-08-09 16:07:10,937 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_140000.csv.gz
+2025-08-09 16:07:10,939 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_140000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_140000.csv.gz
+2025-08-09 16:07:10,942 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 16:07:10,943 - DEBUG -     - 存在: True
+2025-08-09 16:07:10,945 - DEBUG -     - 是目录: True
+2025-08-09 16:07:10,946 - DEBUG -     - 可读: True
+2025-08-09 16:07:10,947 - DEBUG -     - 可写: True
+2025-08-09 16:07:10,948 - DEBUG -     - 可执行: True
+2025-08-09 16:07:10,979 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_140000.csv.gz, 压缩率: 85.51%
+2025-08-09 16:07:10,983 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_140000.csv
+2025-08-09 16:07:11,986 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_140000.csv
+2025-08-09 16:07:11,988 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_140000.csv
+2025-08-09 17:01:57,857 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_150000.csv
+2025-08-09 17:01:57,859 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_150000.csv.gz
+2025-08-09 17:01:57,860 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_150000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_150000.csv.gz
+2025-08-09 17:01:57,862 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 17:01:57,863 - DEBUG -     - 存在: True
+2025-08-09 17:01:57,864 - DEBUG -     - 是目录: True
+2025-08-09 17:01:57,865 - DEBUG -     - 可读: True
+2025-08-09 17:01:57,865 - DEBUG -     - 可写: True
+2025-08-09 17:01:57,865 - DEBUG -     - 可执行: True
+2025-08-09 17:01:57,925 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_150000.csv.gz, 压缩率: 84.34%
+2025-08-09 17:01:57,929 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_150000.csv
+2025-08-09 17:02:20,685 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_150000.csv
+2025-08-09 17:02:20,687 - INFO - 延迟压缩 5 分钟
+2025-08-09 17:07:20,698 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_150000.csv.gz
+2025-08-09 17:07:20,700 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_150000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_150000.csv.gz
+2025-08-09 17:07:20,702 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 17:07:20,704 - DEBUG -     - 存在: True
+2025-08-09 17:07:20,705 - DEBUG -     - 是目录: True
+2025-08-09 17:07:20,707 - DEBUG -     - 可读: True
+2025-08-09 17:07:20,708 - DEBUG -     - 可写: True
+2025-08-09 17:07:20,709 - DEBUG -     - 可执行: True
+2025-08-09 17:07:20,750 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_150000.csv.gz, 压缩率: 85.48%
+2025-08-09 17:07:20,755 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_150000.csv
+2025-08-09 18:01:59,122 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_160000.csv
+2025-08-09 18:01:59,124 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_160000.csv.gz
+2025-08-09 18:01:59,126 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_160000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_160000.csv.gz
+2025-08-09 18:01:59,129 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 18:01:59,130 - DEBUG -     - 存在: True
+2025-08-09 18:01:59,131 - DEBUG -     - 是目录: True
+2025-08-09 18:01:59,132 - DEBUG -     - 可读: True
+2025-08-09 18:01:59,133 - DEBUG -     - 可写: True
+2025-08-09 18:01:59,134 - DEBUG -     - 可执行: True
+2025-08-09 18:01:59,214 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_160000.csv.gz, 压缩率: 85.93%
+2025-08-09 18:01:59,217 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_160000.csv
+2025-08-09 18:02:22,446 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_160000.csv
+2025-08-09 18:02:22,450 - INFO - 延迟压缩 5 分钟
+2025-08-09 18:07:22,463 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_160000.csv.gz
+2025-08-09 18:07:22,468 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_160000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_160000.csv.gz
+2025-08-09 18:07:22,474 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 18:07:22,476 - DEBUG -     - 存在: True
+2025-08-09 18:07:22,479 - DEBUG -     - 是目录: True
+2025-08-09 18:07:22,482 - DEBUG -     - 可读: True
+2025-08-09 18:07:22,484 - DEBUG -     - 可写: True
+2025-08-09 18:07:22,487 - DEBUG -     - 可执行: True
+2025-08-09 18:07:22,528 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_160000.csv.gz, 压缩率: 85.69%
+2025-08-09 18:07:22,534 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_160000.csv
+2025-08-09 18:07:23,537 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_160000.csv
+2025-08-09 18:07:23,539 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_160000.csv
+2025-08-09 19:01:59,448 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_170000.csv
+2025-08-09 19:01:59,450 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_170000.csv.gz
+2025-08-09 19:01:59,451 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_170000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_170000.csv.gz
+2025-08-09 19:01:59,453 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 19:01:59,454 - DEBUG -     - 存在: True
+2025-08-09 19:01:59,455 - DEBUG -     - 是目录: True
+2025-08-09 19:01:59,456 - DEBUG -     - 可读: True
+2025-08-09 19:01:59,457 - DEBUG -     - 可写: True
+2025-08-09 19:01:59,457 - DEBUG -     - 可执行: True
+2025-08-09 19:01:59,507 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_170000.csv.gz, 压缩率: 86.46%
+2025-08-09 19:01:59,511 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_170000.csv
+2025-08-09 19:02:26,242 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_170000.csv
+2025-08-09 19:02:26,244 - INFO - 延迟压缩 5 分钟
+2025-08-09 19:07:26,256 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_170000.csv.gz
+2025-08-09 19:07:26,259 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_170000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_170000.csv.gz
+2025-08-09 19:07:26,265 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 19:07:26,268 - DEBUG -     - 存在: True
+2025-08-09 19:07:26,270 - DEBUG -     - 是目录: True
+2025-08-09 19:07:26,273 - DEBUG -     - 可读: True
+2025-08-09 19:07:26,274 - DEBUG -     - 可写: True
+2025-08-09 19:07:26,277 - DEBUG -     - 可执行: True
+2025-08-09 19:07:26,330 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_170000.csv.gz, 压缩率: 85.87%
+2025-08-09 19:07:26,334 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_170000.csv
+2025-08-09 19:07:27,338 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_170000.csv
+2025-08-09 19:07:27,340 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_170000.csv
+2025-08-09 20:02:00,771 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_180000.csv
+2025-08-09 20:02:00,774 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_180000.csv.gz
+2025-08-09 20:02:00,775 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_180000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_180000.csv.gz
+2025-08-09 20:02:00,777 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 20:02:00,778 - DEBUG -     - 存在: True
+2025-08-09 20:02:00,779 - DEBUG -     - 是目录: True
+2025-08-09 20:02:00,781 - DEBUG -     - 可读: True
+2025-08-09 20:02:00,782 - DEBUG -     - 可写: True
+2025-08-09 20:02:00,783 - DEBUG -     - 可执行: True
+2025-08-09 20:02:00,834 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_180000.csv.gz, 压缩率: 86.46%
+2025-08-09 20:02:00,837 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_180000.csv
+2025-08-09 20:02:28,050 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_180000.csv
+2025-08-09 20:02:28,053 - INFO - 延迟压缩 5 分钟
+2025-08-09 20:07:28,063 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_180000.csv.gz
+2025-08-09 20:07:28,066 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_180000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_180000.csv.gz
+2025-08-09 20:07:28,070 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 20:07:28,072 - DEBUG -     - 存在: True
+2025-08-09 20:07:28,075 - DEBUG -     - 是目录: True
+2025-08-09 20:07:28,077 - DEBUG -     - 可读: True
+2025-08-09 20:07:28,079 - DEBUG -     - 可写: True
+2025-08-09 20:07:28,081 - DEBUG -     - 可执行: True
+2025-08-09 20:07:28,115 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_180000.csv.gz, 压缩率: 83.42%
+2025-08-09 20:07:28,118 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_180000.csv
+2025-08-09 20:07:29,122 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_180000.csv
+2025-08-09 20:07:29,124 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_180000.csv
+2025-08-09 21:02:02,100 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_190000.csv
+2025-08-09 21:02:02,102 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_190000.csv.gz
+2025-08-09 21:02:02,104 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_190000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_190000.csv.gz
+2025-08-09 21:02:02,106 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 21:02:02,107 - DEBUG -     - 存在: True
+2025-08-09 21:02:02,108 - DEBUG -     - 是目录: True
+2025-08-09 21:02:02,108 - DEBUG -     - 可读: True
+2025-08-09 21:02:02,108 - DEBUG -     - 可写: True
+2025-08-09 21:02:02,109 - DEBUG -     - 可执行: True
+2025-08-09 21:02:02,156 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_190000.csv.gz, 压缩率: 86.90%
+2025-08-09 21:02:02,160 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_190000.csv
+2025-08-09 21:02:29,826 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_190000.csv
+2025-08-09 21:02:29,828 - INFO - 延迟压缩 5 分钟
+2025-08-09 21:07:29,839 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_190000.csv.gz
+2025-08-09 21:07:29,841 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_190000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_190000.csv.gz
+2025-08-09 21:07:29,843 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 21:07:29,844 - DEBUG -     - 存在: True
+2025-08-09 21:07:29,846 - DEBUG -     - 是目录: True
+2025-08-09 21:07:29,847 - DEBUG -     - 可读: True
+2025-08-09 21:07:29,848 - DEBUG -     - 可写: True
+2025-08-09 21:07:29,849 - DEBUG -     - 可执行: True
+2025-08-09 21:07:29,879 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_190000.csv.gz, 压缩率: 85.89%
+2025-08-09 21:07:29,882 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_190000.csv
+2025-08-09 21:07:30,885 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_190000.csv
+2025-08-09 21:07:30,888 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_190000.csv
+2025-08-09 22:02:02,385 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_200000.csv
+2025-08-09 22:02:02,387 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_200000.csv.gz
+2025-08-09 22:02:02,388 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_200000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_200000.csv.gz
+2025-08-09 22:02:02,390 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 22:02:02,391 - DEBUG -     - 存在: True
+2025-08-09 22:02:02,391 - DEBUG -     - 是目录: True
+2025-08-09 22:02:02,392 - DEBUG -     - 可读: True
+2025-08-09 22:02:02,392 - DEBUG -     - 可写: True
+2025-08-09 22:02:02,393 - DEBUG -     - 可执行: True
+2025-08-09 22:02:02,442 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_200000.csv.gz, 压缩率: 86.40%
+2025-08-09 22:02:02,446 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_200000.csv
+2025-08-09 22:02:31,570 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_200000.csv
+2025-08-09 22:02:31,572 - INFO - 延迟压缩 5 分钟
+2025-08-09 22:07:31,583 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_200000.csv.gz
+2025-08-09 22:07:31,585 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_200000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_200000.csv.gz
+2025-08-09 22:07:31,587 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 22:07:31,589 - DEBUG -     - 存在: True
+2025-08-09 22:07:31,590 - DEBUG -     - 是目录: True
+2025-08-09 22:07:31,592 - DEBUG -     - 可读: True
+2025-08-09 22:07:31,593 - DEBUG -     - 可写: True
+2025-08-09 22:07:31,594 - DEBUG -     - 可执行: True
+2025-08-09 22:07:31,622 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_200000.csv.gz, 压缩率: 86.07%
+2025-08-09 22:07:31,625 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_200000.csv
+2025-08-09 23:02:03,665 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_210000.csv
+2025-08-09 23:02:03,666 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_210000.csv.gz
+2025-08-09 23:02:03,668 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_210000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_210000.csv.gz
+2025-08-09 23:02:03,671 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-09 23:02:03,672 - DEBUG -     - 存在: True
+2025-08-09 23:02:03,672 - DEBUG -     - 是目录: True
+2025-08-09 23:02:03,673 - DEBUG -     - 可读: True
+2025-08-09 23:02:03,673 - DEBUG -     - 可写: True
+2025-08-09 23:02:03,673 - DEBUG -     - 可执行: True
+2025-08-09 23:02:03,724 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_210000.csv.gz, 压缩率: 85.75%
+2025-08-09 23:02:03,728 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_210000.csv
+2025-08-09 23:02:37,314 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_210000.csv
+2025-08-09 23:02:37,316 - INFO - 延迟压缩 5 分钟
+2025-08-09 23:07:37,326 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_210000.csv.gz
+2025-08-09 23:07:37,331 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_210000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_210000.csv.gz
+2025-08-09 23:07:37,333 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-09 23:07:37,335 - DEBUG -     - 存在: True
+2025-08-09 23:07:37,336 - DEBUG -     - 是目录: True
+2025-08-09 23:07:37,337 - DEBUG -     - 可读: True
+2025-08-09 23:07:37,339 - DEBUG -     - 可写: True
+2025-08-09 23:07:37,340 - DEBUG -     - 可执行: True
+2025-08-09 23:07:37,368 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_210000.csv.gz, 压缩率: 85.82%
+2025-08-09 23:07:37,371 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_210000.csv
+2025-08-09 23:07:38,375 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_210000.csv
+2025-08-09 23:07:38,379 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_210000.csv
+2025-08-10 00:02:04,019 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_220000.csv
+2025-08-10 00:02:04,023 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_220000.csv.gz
+2025-08-10 00:02:04,027 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_220000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_220000.csv.gz
+2025-08-10 00:02:04,038 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-10 00:02:04,041 - DEBUG -     - 存在: True
+2025-08-10 00:02:04,042 - DEBUG -     - 是目录: True
+2025-08-10 00:02:04,044 - DEBUG -     - 可读: True
+2025-08-10 00:02:04,046 - DEBUG -     - 可写: True
+2025-08-10 00:02:04,047 - DEBUG -     - 可执行: True
+2025-08-10 00:02:04,191 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_220000.csv.gz, 压缩率: 85.92%
+2025-08-10 00:02:04,196 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_220000.csv
+2025-08-10 00:02:44,074 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_220000.csv
+2025-08-10 00:02:44,076 - INFO - 延迟压缩 5 分钟
+2025-08-10 00:07:44,088 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_220000.csv.gz
+2025-08-10 00:07:44,091 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_220000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_220000.csv.gz
+2025-08-10 00:07:44,094 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-10 00:07:44,097 - DEBUG -     - 存在: True
+2025-08-10 00:07:44,099 - DEBUG -     - 是目录: True
+2025-08-10 00:07:44,102 - DEBUG -     - 可读: True
+2025-08-10 00:07:44,104 - DEBUG -     - 可写: True
+2025-08-10 00:07:44,106 - DEBUG -     - 可执行: True
+2025-08-10 00:07:44,138 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_220000.csv.gz, 压缩率: 86.00%
+2025-08-10 00:07:44,141 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_220000.csv
+2025-08-10 00:07:45,144 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_220000.csv
+2025-08-10 00:07:45,146 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_220000.csv
+2025-08-10 01:02:05,531 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_230000.csv
+2025-08-10 01:02:05,533 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_230000.csv.gz
+2025-08-10 01:02:05,534 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_230000.csv -> /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_230000.csv.gz
+2025-08-10 01:02:05,536 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250809 权限详情:
+2025-08-10 01:02:05,536 - DEBUG -     - 存在: True
+2025-08-10 01:02:05,537 - DEBUG -     - 是目录: True
+2025-08-10 01:02:05,537 - DEBUG -     - 可读: True
+2025-08-10 01:02:05,538 - DEBUG -     - 可写: True
+2025-08-10 01:02:05,538 - DEBUG -     - 可执行: True
+2025-08-10 01:02:05,597 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250809/ntrip_10.0Hz_20250809_230000.csv.gz, 压缩率: 85.51%
+2025-08-10 01:02:05,600 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250809/ntrip_10.0Hz_20250809_230000.csv
+2025-08-10 01:02:45,870 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_230000.csv
+2025-08-10 01:02:45,872 - INFO - 延迟压缩 5 分钟
+2025-08-10 01:07:45,883 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_230000.csv.gz
+2025-08-10 01:07:45,885 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_230000.csv -> /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_230000.csv.gz
+2025-08-10 01:07:45,887 - DEBUG - 目录 /home/radxa/Temperature/zip/20250809 权限详情:
+2025-08-10 01:07:45,889 - DEBUG -     - 存在: True
+2025-08-10 01:07:45,890 - DEBUG -     - 是目录: True
+2025-08-10 01:07:45,892 - DEBUG -     - 可读: True
+2025-08-10 01:07:45,893 - DEBUG -     - 可写: True
+2025-08-10 01:07:45,895 - DEBUG -     - 可执行: True
+2025-08-10 01:07:45,922 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250809/temperature_1Hz_20250809_230000.csv.gz, 压缩率: 85.92%
+2025-08-10 01:07:45,926 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_230000.csv
+2025-08-10 01:07:46,929 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_230000.csv
+2025-08-10 01:07:46,933 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250809/temperature_1Hz_20250809_230000.csv
+2025-08-10 02:02:06,839 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_000000.csv
+2025-08-10 02:02:06,841 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_000000.csv.gz
+2025-08-10 02:02:06,842 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_000000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_000000.csv.gz
+2025-08-10 02:02:06,844 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 02:02:06,845 - DEBUG -     - 存在: True
+2025-08-10 02:02:06,845 - DEBUG -     - 是目录: True
+2025-08-10 02:02:06,846 - DEBUG -     - 可读: True
+2025-08-10 02:02:06,846 - DEBUG -     - 可写: True
+2025-08-10 02:02:06,847 - DEBUG -     - 可执行: True
+2025-08-10 02:02:06,897 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_000000.csv.gz, 压缩率: 87.08%
+2025-08-10 02:02:06,900 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_000000.csv
+2025-08-10 02:02:46,637 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_000000.csv
+2025-08-10 02:02:46,638 - INFO - 延迟压缩 5 分钟
+2025-08-10 02:07:46,648 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_000000.csv.gz
+2025-08-10 02:07:46,653 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_000000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_000000.csv.gz
+2025-08-10 02:07:46,659 - DEBUG - 目录 /home/radxa/Temperature/zip/20250810 权限详情:
+2025-08-10 02:07:46,662 - DEBUG -     - 存在: True
+2025-08-10 02:07:46,663 - DEBUG -     - 是目录: True
+2025-08-10 02:07:46,667 - DEBUG -     - 可读: True
+2025-08-10 02:07:46,669 - DEBUG -     - 可写: True
+2025-08-10 02:07:46,671 - DEBUG -     - 可执行: True
+2025-08-10 02:07:46,711 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_000000.csv.gz, 压缩率: 85.96%
+2025-08-10 02:07:46,714 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_000000.csv
+2025-08-10 02:07:47,717 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_000000.csv
+2025-08-10 02:07:47,719 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_000000.csv
+2025-08-10 03:02:07,243 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_010000.csv
+2025-08-10 03:02:07,245 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_010000.csv.gz
+2025-08-10 03:02:07,247 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_010000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_010000.csv.gz
+2025-08-10 03:02:07,250 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 03:02:07,251 - DEBUG -     - 存在: True
+2025-08-10 03:02:07,252 - DEBUG -     - 是目录: True
+2025-08-10 03:02:07,252 - DEBUG -     - 可读: True
+2025-08-10 03:02:07,252 - DEBUG -     - 可写: True
+2025-08-10 03:02:07,253 - DEBUG -     - 可执行: True
+2025-08-10 03:02:07,310 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_010000.csv.gz, 压缩率: 85.25%
+2025-08-10 03:02:07,313 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_010000.csv
+2025-08-10 03:02:49,446 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_010000.csv
+2025-08-10 03:02:49,448 - INFO - 延迟压缩 5 分钟
+2025-08-10 03:07:49,460 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_010000.csv.gz
+2025-08-10 03:07:49,462 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_010000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_010000.csv.gz
+2025-08-10 03:07:49,465 - DEBUG - 目录 /home/radxa/Temperature/zip/20250810 权限详情:
+2025-08-10 03:07:49,466 - DEBUG -     - 存在: True
+2025-08-10 03:07:49,468 - DEBUG -     - 是目录: True
+2025-08-10 03:07:49,469 - DEBUG -     - 可读: True
+2025-08-10 03:07:49,470 - DEBUG -     - 可写: True
+2025-08-10 03:07:49,471 - DEBUG -     - 可执行: True
+2025-08-10 03:07:49,498 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_010000.csv.gz, 压缩率: 86.00%
+2025-08-10 03:07:49,501 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_010000.csv
+2025-08-10 03:07:50,508 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_010000.csv
+2025-08-10 03:07:50,510 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_010000.csv
+2025-08-10 05:02:09,955 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_030000.csv
+2025-08-10 05:02:09,957 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_030000.csv.gz
+2025-08-10 05:02:09,958 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_030000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_030000.csv.gz
+2025-08-10 05:02:09,960 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 05:02:09,961 - DEBUG -     - 存在: True
+2025-08-10 05:02:09,962 - DEBUG -     - 是目录: True
+2025-08-10 05:02:09,962 - DEBUG -     - 可读: True
+2025-08-10 05:02:09,963 - DEBUG -     - 可写: True
+2025-08-10 05:02:09,963 - DEBUG -     - 可执行: True
+2025-08-10 05:02:10,017 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_030000.csv.gz, 压缩率: 86.33%
+2025-08-10 05:02:10,020 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_030000.csv
+2025-08-10 05:02:53,118 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_030000.csv
+2025-08-10 05:02:53,120 - INFO - 延迟压缩 5 分钟
+2025-08-10 05:07:53,131 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_030000.csv.gz
+2025-08-10 05:07:53,133 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_030000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_030000.csv.gz
+2025-08-10 05:07:53,135 - DEBUG - 目录 /home/radxa/Temperature/zip/20250810 权限详情:
+2025-08-10 05:07:53,137 - DEBUG -     - 存在: True
+2025-08-10 05:07:53,138 - DEBUG -     - 是目录: True
+2025-08-10 05:07:53,139 - DEBUG -     - 可读: True
+2025-08-10 05:07:53,140 - DEBUG -     - 可写: True
+2025-08-10 05:07:53,141 - DEBUG -     - 可执行: True
+2025-08-10 05:07:53,169 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_030000.csv.gz, 压缩率: 86.15%
+2025-08-10 05:07:53,173 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_030000.csv
+2025-08-10 05:07:54,176 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_030000.csv
+2025-08-10 05:07:54,178 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_030000.csv
+2025-08-10 06:02:10,346 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_040000.csv
+2025-08-10 06:02:10,348 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_040000.csv.gz
+2025-08-10 06:02:10,349 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_040000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_040000.csv.gz
+2025-08-10 06:02:10,351 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 06:02:10,351 - DEBUG -     - 存在: True
+2025-08-10 06:02:10,353 - DEBUG -     - 是目录: True
+2025-08-10 06:02:10,353 - DEBUG -     - 可读: True
+2025-08-10 06:02:10,353 - DEBUG -     - 可写: True
+2025-08-10 06:02:10,354 - DEBUG -     - 可执行: True
+2025-08-10 06:02:10,403 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_040000.csv.gz, 压缩率: 87.20%
+2025-08-10 06:02:10,406 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_040000.csv
+2025-08-10 06:02:54,907 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_040000.csv
+2025-08-10 06:02:54,909 - INFO - 延迟压缩 5 分钟
+2025-08-10 06:07:54,920 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_040000.csv.gz
+2025-08-10 06:07:54,923 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_040000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_040000.csv.gz
+2025-08-10 06:07:54,929 - DEBUG - 目录 /home/radxa/Temperature/zip/20250810 权限详情:
+2025-08-10 06:07:54,932 - DEBUG -     - 存在: True
+2025-08-10 06:07:54,936 - DEBUG -     - 是目录: True
+2025-08-10 06:07:54,940 - DEBUG -     - 可读: True
+2025-08-10 06:07:54,943 - DEBUG -     - 可写: True
+2025-08-10 06:07:54,947 - DEBUG -     - 可执行: True
+2025-08-10 06:07:54,992 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_040000.csv.gz, 压缩率: 85.91%
+2025-08-10 06:07:54,996 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_040000.csv
+2025-08-10 06:07:55,998 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_040000.csv
+2025-08-10 06:07:56,000 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_040000.csv
+2025-08-10 07:02:11,642 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_050000.csv
+2025-08-10 07:02:11,644 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_050000.csv.gz
+2025-08-10 07:02:11,646 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_050000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_050000.csv.gz
+2025-08-10 07:02:11,647 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 07:02:11,648 - DEBUG -     - 存在: True
+2025-08-10 07:02:11,649 - DEBUG -     - 是目录: True
+2025-08-10 07:02:11,650 - DEBUG -     - 可读: True
+2025-08-10 07:02:11,650 - DEBUG -     - 可写: True
+2025-08-10 07:02:11,650 - DEBUG -     - 可执行: True
+2025-08-10 07:02:11,700 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_050000.csv.gz, 压缩率: 85.72%
+2025-08-10 07:02:11,703 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_050000.csv
+2025-08-10 07:02:55,695 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_050000.csv
+2025-08-10 07:02:55,697 - INFO - 延迟压缩 5 分钟
+2025-08-10 07:07:55,709 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_050000.csv.gz
+2025-08-10 07:07:55,710 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_050000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_050000.csv.gz
+2025-08-10 07:07:55,712 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_050000.csv
+2025-08-10 07:07:55,713 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_050000.csv
+2025-08-10 08:02:12,922 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_060000.csv
+2025-08-10 08:02:12,924 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_060000.csv.gz
+2025-08-10 08:02:12,925 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_060000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_060000.csv.gz
+2025-08-10 08:02:12,927 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 08:02:12,928 - DEBUG -     - 存在: True
+2025-08-10 08:02:12,929 - DEBUG -     - 是目录: True
+2025-08-10 08:02:12,929 - DEBUG -     - 可读: True
+2025-08-10 08:02:12,929 - DEBUG -     - 可写: True
+2025-08-10 08:02:12,930 - DEBUG -     - 可执行: True
+2025-08-10 08:02:12,978 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_060000.csv.gz, 压缩率: 87.32%
+2025-08-10 08:02:12,982 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_060000.csv
+2025-08-10 08:02:57,420 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_060000.csv
+2025-08-10 08:02:57,422 - INFO - 延迟压缩 5 分钟
+2025-08-10 08:07:57,435 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_060000.csv.gz
+2025-08-10 08:07:57,928 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_060000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_060000.csv.gz
+2025-08-10 08:07:57,939 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_060000.csv
+2025-08-10 08:07:57,943 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_060000.csv
+2025-08-10 09:02:14,269 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_070000.csv
+2025-08-10 09:02:14,271 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_070000.csv.gz
+2025-08-10 09:02:14,273 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_070000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_070000.csv.gz
+2025-08-10 09:02:14,275 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 09:02:14,277 - DEBUG -     - 存在: True
+2025-08-10 09:02:14,278 - DEBUG -     - 是目录: True
+2025-08-10 09:02:14,278 - DEBUG -     - 可读: True
+2025-08-10 09:02:14,278 - DEBUG -     - 可写: True
+2025-08-10 09:02:14,279 - DEBUG -     - 可执行: True
+2025-08-10 09:02:14,329 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_070000.csv.gz, 压缩率: 86.92%
+2025-08-10 09:02:14,332 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_070000.csv
+2025-08-10 09:02:59,609 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_070000.csv
+2025-08-10 09:02:59,615 - INFO - 延迟压缩 5 分钟
+2025-08-10 09:07:59,628 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_070000.csv.gz
+2025-08-10 09:07:59,629 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_070000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_070000.csv.gz
+2025-08-10 09:07:59,631 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_070000.csv
+2025-08-10 09:07:59,633 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_070000.csv
+2025-08-10 10:02:14,567 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_080000.csv
+2025-08-10 10:02:14,569 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_080000.csv.gz
+2025-08-10 10:02:14,570 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_080000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_080000.csv.gz
+2025-08-10 10:02:14,572 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 10:02:14,573 - DEBUG -     - 存在: True
+2025-08-10 10:02:14,574 - DEBUG -     - 是目录: True
+2025-08-10 10:02:14,576 - DEBUG -     - 可读: True
+2025-08-10 10:02:14,576 - DEBUG -     - 可写: True
+2025-08-10 10:02:14,577 - DEBUG -     - 可执行: True
+2025-08-10 10:02:14,626 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_080000.csv.gz, 压缩率: 87.09%
+2025-08-10 10:02:14,630 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_080000.csv
+2025-08-10 10:03:19,318 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_080000.csv
+2025-08-10 10:03:19,321 - INFO - 延迟压缩 5 分钟
+2025-08-10 10:08:19,332 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_080000.csv.gz
+2025-08-10 10:08:19,334 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_080000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_080000.csv.gz
+2025-08-10 10:08:19,335 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_080000.csv
+2025-08-10 10:08:19,337 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_080000.csv
+2025-08-10 11:02:15,921 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_090000.csv
+2025-08-10 11:02:15,924 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_090000.csv.gz
+2025-08-10 11:02:15,926 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_090000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_090000.csv.gz
+2025-08-10 11:02:15,930 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 11:02:15,931 - DEBUG -     - 存在: True
+2025-08-10 11:02:15,933 - DEBUG -     - 是目录: True
+2025-08-10 11:02:15,934 - DEBUG -     - 可读: True
+2025-08-10 11:02:15,936 - DEBUG -     - 可写: True
+2025-08-10 11:02:15,937 - DEBUG -     - 可执行: True
+2025-08-10 11:02:16,030 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_090000.csv.gz, 压缩率: 86.61%
+2025-08-10 11:02:16,033 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_090000.csv
+2025-08-10 11:03:23,047 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_090000.csv
+2025-08-10 11:03:23,050 - INFO - 延迟压缩 5 分钟
+2025-08-10 11:08:23,061 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_090000.csv.gz
+2025-08-10 11:08:23,064 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_090000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_090000.csv.gz
+2025-08-10 11:08:23,066 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_090000.csv
+2025-08-10 11:08:23,069 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_090000.csv
+2025-08-10 12:02:17,329 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_100000.csv
+2025-08-10 12:02:17,332 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_100000.csv.gz
+2025-08-10 12:02:17,335 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_100000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_100000.csv.gz
+2025-08-10 12:02:17,338 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 12:02:17,340 - DEBUG -     - 存在: True
+2025-08-10 12:02:17,341 - DEBUG -     - 是目录: True
+2025-08-10 12:02:17,342 - DEBUG -     - 可读: True
+2025-08-10 12:02:17,344 - DEBUG -     - 可写: True
+2025-08-10 12:02:17,345 - DEBUG -     - 可执行: True
+2025-08-10 12:02:17,451 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_100000.csv.gz, 压缩率: 85.10%
+2025-08-10 12:02:17,455 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_100000.csv
+2025-08-10 12:03:25,805 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_100000.csv
+2025-08-10 12:03:25,808 - INFO - 延迟压缩 5 分钟
+2025-08-10 12:08:25,825 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_100000.csv.gz
+2025-08-10 12:08:25,833 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_100000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_100000.csv.gz
+2025-08-10 12:08:25,840 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_100000.csv
+2025-08-10 12:08:25,845 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_100000.csv
+2025-08-10 13:02:17,779 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_110000.csv
+2025-08-10 13:02:17,781 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_110000.csv.gz
+2025-08-10 13:02:17,783 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_110000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_110000.csv.gz
+2025-08-10 13:02:17,785 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 13:02:17,786 - DEBUG -     - 存在: True
+2025-08-10 13:02:17,786 - DEBUG -     - 是目录: True
+2025-08-10 13:02:17,787 - DEBUG -     - 可读: True
+2025-08-10 13:02:17,787 - DEBUG -     - 可写: True
+2025-08-10 13:02:17,788 - DEBUG -     - 可执行: True
+2025-08-10 13:02:17,836 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_110000.csv.gz, 压缩率: 86.85%
+2025-08-10 13:02:17,840 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_110000.csv
+2025-08-10 13:03:27,547 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_110000.csv
+2025-08-10 13:03:27,548 - INFO - 延迟压缩 5 分钟
+2025-08-10 13:08:27,559 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_110000.csv.gz
+2025-08-10 13:08:27,561 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_110000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_110000.csv.gz
+2025-08-10 13:08:27,562 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_110000.csv
+2025-08-10 13:08:27,564 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_110000.csv
+2025-08-10 14:02:19,161 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_120000.csv
+2025-08-10 14:02:19,163 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_120000.csv.gz
+2025-08-10 14:02:19,165 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_120000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_120000.csv.gz
+2025-08-10 14:02:19,168 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 14:02:19,169 - DEBUG -     - 存在: True
+2025-08-10 14:02:19,170 - DEBUG -     - 是目录: True
+2025-08-10 14:02:19,171 - DEBUG -     - 可读: True
+2025-08-10 14:02:19,172 - DEBUG -     - 可写: True
+2025-08-10 14:02:19,173 - DEBUG -     - 可执行: True
+2025-08-10 14:02:19,240 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_120000.csv.gz, 压缩率: 86.21%
+2025-08-10 14:02:19,243 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_120000.csv
+2025-08-10 14:03:29,307 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_120000.csv
+2025-08-10 14:03:29,308 - INFO - 延迟压缩 5 分钟
+2025-08-10 14:08:29,318 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_120000.csv.gz
+2025-08-10 14:08:29,322 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_120000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_120000.csv.gz
+2025-08-10 14:08:29,324 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_120000.csv
+2025-08-10 14:08:29,325 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_120000.csv
+2025-08-10 15:02:19,594 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_130000.csv
+2025-08-10 15:02:19,596 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_130000.csv.gz
+2025-08-10 15:02:19,597 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_130000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_130000.csv.gz
+2025-08-10 15:02:19,598 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 15:02:19,599 - DEBUG -     - 存在: True
+2025-08-10 15:02:19,600 - DEBUG -     - 是目录: True
+2025-08-10 15:02:19,600 - DEBUG -     - 可读: True
+2025-08-10 15:02:19,600 - DEBUG -     - 可写: True
+2025-08-10 15:02:19,601 - DEBUG -     - 可执行: True
+2025-08-10 15:02:19,651 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_130000.csv.gz, 压缩率: 86.73%
+2025-08-10 15:02:19,654 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_130000.csv
+2025-08-10 15:03:32,052 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_130000.csv
+2025-08-10 15:03:32,054 - INFO - 延迟压缩 5 分钟
+2025-08-10 15:08:32,064 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_130000.csv.gz
+2025-08-10 15:08:32,066 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_130000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_130000.csv.gz
+2025-08-10 15:08:32,069 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_130000.csv
+2025-08-10 15:08:32,071 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_130000.csv
+2025-08-10 16:02:20,912 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_140000.csv
+2025-08-10 16:02:20,914 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_140000.csv.gz
+2025-08-10 16:02:20,915 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_140000.csv -> /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_140000.csv.gz
+2025-08-10 16:02:20,917 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250810 权限详情:
+2025-08-10 16:02:20,918 - DEBUG -     - 存在: True
+2025-08-10 16:02:20,919 - DEBUG -     - 是目录: True
+2025-08-10 16:02:20,919 - DEBUG -     - 可读: True
+2025-08-10 16:02:20,920 - DEBUG -     - 可写: True
+2025-08-10 16:02:20,920 - DEBUG -     - 可执行: True
+2025-08-10 16:02:20,972 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250810/ntrip_10.0Hz_20250810_140000.csv.gz, 压缩率: 86.25%
+2025-08-10 16:02:20,975 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250810/ntrip_10.0Hz_20250810_140000.csv
+2025-08-10 16:03:41,768 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_140000.csv
+2025-08-10 16:03:41,771 - INFO - 延迟压缩 5 分钟
+2025-08-10 16:08:41,783 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_140000.csv.gz
+2025-08-10 16:08:41,784 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_140000.csv -> /home/radxa/Temperature/zip/20250810/temperature_1Hz_20250810_140000.csv.gz
+2025-08-10 16:08:41,786 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_140000.csv
+2025-08-10 16:08:41,788 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250810/temperature_1Hz_20250810_140000.csv

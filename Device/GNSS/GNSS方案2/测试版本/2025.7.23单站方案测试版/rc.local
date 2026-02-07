@@ -1,0 +1,28 @@
+#!/bin/sh -e
+#
+# rc.local
+#
+# 此脚本在系统引导时执行一次
+# 请把您想要在系统启动时执行的命令放在这里
+#
+
+# 设置项目路径（替换为实际路径）
+PROJECT_DIR="/home/用户名/2025.7.23单移动站方案"
+
+# 切换到项目目录
+cd $PROJECT_DIR
+
+# 确保日志目录存在
+mkdir -p /var/log/ec20_ntrip
+
+# 启动EC20和Ntrip服务并记录日志
+/bin/bash $PROJECT_DIR/start_ec20_ntrip.sh > /var/log/ec20_ntrip/startup.log 2>&1 &
+
+# 添加执行权限（第一次运行时需要）
+chmod +x $PROJECT_DIR/start_ec20_ntrip.sh
+chmod +x $PROJECT_DIR/stop_ec20_ntrip.sh
+chmod +x $PROJECT_DIR/status_ec20_ntrip.sh
+
+echo "$(date '+%Y-%m-%d %H:%M:%S') - EC20和Ntrip服务启动完成" >> /var/log/ec20_ntrip/startup.log
+
+exit 0 

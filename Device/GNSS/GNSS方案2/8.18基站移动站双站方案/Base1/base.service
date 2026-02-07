@@ -1,0 +1,17 @@
+[Unit]
+Description=Base Station GNSS Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/path/to/base/directory
+ExecStart=/bin/bash /path/to/base/directory/start_base_service.sh
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=base-station
+
+[Install]
+WantedBy=multi-user.target

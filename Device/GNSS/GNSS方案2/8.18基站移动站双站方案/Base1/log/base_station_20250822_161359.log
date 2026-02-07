@@ -1,0 +1,36 @@
+2025-08-22 16:13:59 - BaseStation - INFO - 日志系统初始化完成
+2025-08-22 16:13:59 - BaseStation - INFO - 日志文件: C:\Users\31314\Desktop\GNSS方案2\8.18基站移动站双站方案\Base1\log\base_station_20250822_161359.log
+2025-08-22 16:13:59 - BaseStation - INFO - 开始初始化基站...
+2025-08-22 16:13:59 - BaseStation - INFO - 基站初始化完成
+2025-08-22 16:13:59 - BaseStation - INFO - 开始启动基站服务...
+2025-08-22 16:13:59 - BaseStation - INFO - 连接到MQTT服务器: 47.109.186.34:1883
+2025-08-22 16:13:59 - BaseStation - INFO - 使用MQTT认证: 用户名=Base_CD
+2025-08-22 16:13:59 - BaseStation - INFO - MQTT客户端设置完成
+2025-08-22 16:13:59 - BaseStation - INFO - 开始连接串口，参数: {'port': 'COM10', 'baudrate': 115200, 'timeout': 0.05, 'dsrdtr': False, 'rtscts': False}
+2025-08-22 16:13:59 - BaseStation - INFO - 串口连接成功: COM10
+2025-08-22 16:13:59 - BaseStation - INFO - 配置GPS接收机...
+2025-08-22 16:13:59 - BaseStation - INFO - MQTT连接成功
+2025-08-22 16:14:00 - BaseStation - INFO - GPS接收机已配置为10Hz输出
+2025-08-22 16:14:00 - BaseStation - INFO - 数据处理线程启动
+2025-08-22 16:14:00 - BaseStation - INFO - 线程已启动: DataProcessor
+2025-08-22 16:14:00 - BaseStation - INFO - NMEA处理线程启动
+2025-08-22 16:14:00 - BaseStation - INFO - 线程已启动: NMEAProcessor-0
+2025-08-22 16:14:00 - BaseStation - INFO - NMEA处理线程启动
+2025-08-22 16:14:00 - BaseStation - INFO - 线程已启动: NMEAProcessor-1
+2025-08-22 16:14:00 - BaseStation - INFO - 状态监控线程启动
+2025-08-22 16:14:00 - BaseStation - INFO - 线程已启动: StatusMonitor
+2025-08-22 16:14:00 - BaseStation - INFO - 基站服务启动成功，开始数据处理
+2025-08-22 16:14:24 - BaseStation - DEBUG - RTCM数据已发布: 457 字节
+2025-08-22 16:14:25 - BaseStation - DEBUG - MQTT消息已发布，ID: 1
+2025-08-22 16:14:31 - BaseStation - DEBUG - RTCM数据已发布: 207 字节
+2025-08-22 16:14:32 - BaseStation - DEBUG - MQTT消息已发布，ID: 2
+2025-08-22 16:14:45 - BaseStation - INFO - 收到用户中断，正在退出...
+2025-08-22 16:14:45 - BaseStation - INFO - 正在清理资源...
+2025-08-22 16:14:46 - BaseStation - INFO - 线程已退出: DataProcessor
+2025-08-22 16:14:46 - BaseStation - INFO - 线程已退出: NMEAProcessor-0
+2025-08-22 16:14:46 - BaseStation - INFO - 线程已退出: NMEAProcessor-1
+2025-08-22 16:14:46 - BaseStation - INFO - 线程已退出: StatusMonitor
+2025-08-22 16:14:46 - BaseStation - INFO - MQTT正常断开连接
+2025-08-22 16:14:46 - BaseStation - INFO - MQTT客户端已断开连接
+2025-08-22 16:14:46 - BaseStation - INFO - 串口已关闭
+2025-08-22 16:14:46 - BaseStation - INFO - 资源清理完成，程序退出

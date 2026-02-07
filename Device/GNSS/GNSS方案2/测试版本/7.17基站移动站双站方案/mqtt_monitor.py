@@ -1,0 +1,215 @@
+"""
+MQTT监控工具
+监控MQTT连接状态和消息流
+"""
+import sys
+import time
+import json
+import argparse
+import paho.mqtt.client as mqtt
+from datetime import datetime
+from Config_RTK import MQTT_CONFIG, BASE_MQTT_AUTH, ROVER_MQTT_AUTH
+
+# 统计数据
+stats = {
+    "start_time": time.time(),
+    "received_messages": 0,
+    "received_bytes": 0,
+    "rtcm_messages": 0,
+    "gpgga_messages": 0,
+    "last_base_time": 0,
+    "last_rover_time": 0,
+    "base_rate": 0,  # 消息/秒
+    "rover_rate": 0,  # 消息/秒
+    "base_count": 0,
+    "rover_count": 0,
+    "base_bytes": 0,
+    "rover_bytes": 0,
+    "connected": False,
+    "connect_time": 0,
+    "error_count": 0
+}
+
+# 计算速率的窗口大小
+RATE_WINDOW = 60  # 60秒内的消息计数
+
+# 保存基站和移动站消息时间戳
+base_timestamps = []
+rover_timestamps = []
+
+# 处理控制台颜色
+class Colors:
+    RESET = '\033[0m'
+    RED = '\033[91m'
+    GREEN = '\033[92m'
+    YELLOW = '\033[93m'
+    BLUE = '\033[94m'
+    PURPLE = '\033[95m'
+    CYAN = '\033[96m'
+
+
+def on_connect(client, userdata, flags, rc):
+    """连接回调"""
+    if rc == 0:
+        stats["connected"] = True
+        stats["connect_time"] = time.time()
+        print(f"{Colors.GREEN}成功连接到MQTT服务器{Colors.RESET}")
+        
+        # 订阅主题
+        client.subscribe(MQTT_CONFIG["base_topic"])
+        client.subscribe(MQTT_CONFIG["rover_topic"])
+        print(f"已订阅主题: {MQTT_CONFIG['base_topic']}, {MQTT_CONFIG['rover_topic']}")
+    else:
+        stats["connected"] = False
+        stats["error_count"] += 1
+        print(f"{Colors.RED}连接失败，返回码: {rc}{Colors.RESET}")
+
+
+def on_message(client, userdata, msg):
+    """消息回调"""
+    current_time = time.time()
+    message_size = len(msg.payload)
+    
+    stats["received_messages"] += 1
+    stats["received_bytes"] += message_size
+    
+    if msg.topic == MQTT_CONFIG["base_topic"]:
+        stats["rtcm_messages"] += 1
+        stats["base_count"] += 1
+        stats["base_bytes"] += message_size
+        stats["last_base_time"] = current_time
+        base_timestamps.append(current_time)
+        
+        # 删除窗口外的时间戳
+        while base_timestamps and current_time - base_timestamps[0] > RATE_WINDOW:
+            base_timestamps.pop(0)
+        
+        # 计算速率
+        if len(base_timestamps) > 1:
+            stats["base_rate"] = len(base_timestamps) / (current_time - base_timestamps[0])
+        
+        # 简单分析RTCM数据
+        try:
+            if len(msg.payload) > 3:
+                frame_len = (msg.payload[1] << 8) + msg.payload[2]
+                msg_type = ((msg.payload[3] & 0xFC) >> 2) | ((msg.payload[4] & 0xF0) >> 4)
+                print(f"{Colors.BLUE}RTCM: 类型={msg_type}, 长度={frame_len}字节{Colors.RESET}")
+        except:
+            print(f"{Colors.YELLOW}无法解析RTCM数据，大小: {message_size}字节{Colors.RESET}")
+        
+    elif msg.topic == MQTT_CONFIG["rover_topic"]:
+        stats["gpgga_messages"] += 1
+        stats["rover_count"] += 1
+        stats["rover_bytes"] += message_size
+        stats["last_rover_time"] = current_time
+        rover_timestamps.append(current_time)
+        
+        # 删除窗口外的时间戳
+        while rover_timestamps and current_time - rover_timestamps[0] > RATE_WINDOW:
+            rover_timestamps.pop(0)
+        
+        # 计算速率
+        if len(rover_timestamps) > 1:
+            stats["rover_rate"] = len(rover_timestamps) / (current_time - rover_timestamps[0])
+        
+        # 解析NMEA数据
+        try:
+            nmea_text = msg.payload.decode('ascii', errors='ignore').strip()
+            print(f"{Colors.CYAN}NMEA: {nmea_text}{Colors.RESET}")
+        except:
+            print(f"{Colors.YELLOW}无法解析NMEA数据，大小: {message_size}字节{Colors.RESET}")
+
+
+def on_disconnect(client, userdata, rc):
+    """断开连接回调"""
+    stats["connected"] = False
+    if rc != 0:
+        stats["error_count"] += 1
+        print(f"{Colors.RED}意外断开连接，返回码: {rc}{Colors.RESET}")
+    else:
+        print(f"{Colors.YELLOW}已断开与MQTT服务器的连接{Colors.RESET}")
+
+
+def print_stats():
+    """打印统计信息"""
+    current_time = time.time()
+    uptime = current_time - stats["start_time"]
+    hours, remainder = divmod(uptime, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    
+    base_delay = current_time - stats["last_base_time"] if stats["last_base_time"] > 0 else float('inf')
+    rover_delay = current_time - stats["last_rover_time"] if stats["last_rover_time"] > 0 else float('inf')
+    
+    print("\n" + "="*50)
+    print(f"MQTT监控统计 - 运行时间: {int(hours):02d}:{int(minutes):02d}:{int(seconds):02d}")
+    print(f"连接状态: {'已连接' if stats['connected'] else '未连接'}, 错误计数: {stats['error_count']}")
+    print(f"总接收: {stats['received_messages']}条消息, {stats['received_bytes']/1024:.1f}KB")
+    print("-"*50)
+    print(f"基站 RTCM数据:")
+    print(f"  总计: {stats['base_count']}条消息, {stats['base_bytes']/1024:.1f}KB")
+    print(f"  速率: {stats['base_rate']:.2f}消息/秒")
+    print(f"  最后接收: {'%.2f秒前' % base_delay if base_delay != float('inf') else 'N/A'}")
+    print("-"*50)
+    print(f"移动站 NMEA数据:")
+    print(f"  总计: {stats['rover_count']}条消息, {stats['rover_bytes']/1024:.1f}KB")
+    print(f"  速率: {stats['rover_rate']:.2f}消息/秒")
+    print(f"  最后接收: {'%.2f秒前' % rover_delay if rover_delay != float('inf') else 'N/A'}")
+    print("="*50)
+
+
+def main():
+    """主函数"""
+    parser = argparse.ArgumentParser(description="MQTT监控工具")
+    parser.add_argument("--host", default=MQTT_CONFIG["broker"], help="MQTT服务器地址")
+    parser.add_argument("--port", type=int, default=MQTT_CONFIG["port"], help="MQTT服务器端口")
+    parser.add_argument("--username", default=BASE_MQTT_AUTH["username"], help="MQTT用户名")
+    parser.add_argument("--password", default=BASE_MQTT_AUTH["password"], help="MQTT密码")
+    parser.add_argument("--interval", type=int, default=10, help="统计信息打印间隔（秒）")
+    parser.add_argument("--verbose", action="store_true", help="显示详细信息")
+    args = parser.parse_args()
+
+    # 创建MQTT客户端
+    client_id = f"monitor_{int(time.time())}"
+    client = mqtt.Client(client_id)
+    client.username_pw_set(args.username, args.password)
+    
+    # 设置回调
+    client.on_connect = on_connect
+    client.on_message = on_message
+    client.on_disconnect = on_disconnect
+    
+    try:
+        # 连接MQTT服务器
+        print(f"正在连接MQTT服务器 {args.host}:{args.port}...")
+        client.connect(args.host, args.port, 60)
+        
+        # 开始网络循环
+        client.loop_start()
+        
+        # 打印初始信息
+        print(f"监控已启动，每{args.interval}秒打印统计信息")
+        print(f"按Ctrl+C停止监控")
+        
+        # 主循环
+        last_stats_time = time.time()
+        while True:
+            current_time = time.time()
+            if current_time - last_stats_time >= args.interval:
+                print_stats()
+                last_stats_time = current_time
+            
+            time.sleep(1)
+            
+    except KeyboardInterrupt:
+        print("\n用户中断，正在停止监控...")
+    except Exception as e:
+        print(f"\n{Colors.RED}错误: {str(e)}{Colors.RESET}")
+    finally:
+        # 停止网络循环并断开连接
+        client.loop_stop()
+        client.disconnect()
+        print("已停止监控")
+
+
+if __name__ == "__main__":
+    main() 

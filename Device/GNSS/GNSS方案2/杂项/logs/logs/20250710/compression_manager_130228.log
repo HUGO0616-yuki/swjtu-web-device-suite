@@ -1,0 +1,47 @@
+2025-07-10 13:02:28,385 - INFO - 压缩工作线程已启动
+2025-07-10 13:02:29,387 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_165651.csv
+2025-07-10 13:02:29,389 - INFO - 创建压缩目录: /home/radxa/Ntrip/zip/20250709
+2025-07-10 13:02:29,391 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250709/ntrip_10.0Hz_20250709_165651.csv.gz
+2025-07-10 13:02:29,392 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_165651.csv -> /home/radxa/Ntrip/zip/20250709/ntrip_10.0Hz_20250709_165651.csv.gz
+2025-07-10 13:02:29,394 - INFO - 检查目录权限: /home/radxa/Ntrip/zip/20250709
+2025-07-10 13:02:29,395 - INFO - 目录 /home/radxa/Ntrip/zip/20250709 权限详情:
+2025-07-10 13:02:29,397 - INFO -     - 存在: True
+2025-07-10 13:02:29,398 - INFO -     - 是目录: True
+2025-07-10 13:02:29,399 - INFO -     - 可读: True
+2025-07-10 13:02:29,400 - INFO -     - 可写: True
+2025-07-10 13:02:29,401 - INFO -     - 可执行: True
+2025-07-10 13:02:29,403 - INFO - 目录 /home/radxa/Ntrip/zip/20250709 权限检查通过
+2025-07-10 13:02:29,451 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250709/ntrip_10.0Hz_20250709_165651.csv.gz, 压缩率: 81.57%
+2025-07-10 13:02:29,455 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_165651.csv
+2025-07-10 13:02:30,458 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_192058.csv
+2025-07-10 13:02:30,460 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250709/ntrip_10.0Hz_20250709_192058.csv.gz
+2025-07-10 13:02:30,462 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_192058.csv -> /home/radxa/Ntrip/zip/20250709/ntrip_10.0Hz_20250709_192058.csv.gz
+2025-07-10 13:02:30,463 - INFO - 检查目录权限: /home/radxa/Ntrip/zip/20250709
+2025-07-10 13:02:30,464 - INFO - 目录 /home/radxa/Ntrip/zip/20250709 权限详情:
+2025-07-10 13:02:30,466 - INFO -     - 存在: True
+2025-07-10 13:02:30,467 - INFO -     - 是目录: True
+2025-07-10 13:02:30,468 - INFO -     - 可读: True
+2025-07-10 13:02:30,469 - INFO -     - 可写: True
+2025-07-10 13:02:30,470 - INFO -     - 可执行: True
+2025-07-10 13:02:30,471 - INFO - 目录 /home/radxa/Ntrip/zip/20250709 权限检查通过
+2025-07-10 13:02:30,478 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250709/ntrip_10.0Hz_20250709_192058.csv.gz, 压缩率: 76.81%
+2025-07-10 13:02:30,481 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_192058.csv
+2025-07-10 13:02:31,484 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_192058.csv
+2025-07-10 13:02:31,486 - WARNING - 文件不存在，跳过压缩: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_192058.csv
+2025-07-10 13:02:32,490 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_202820.csv
+2025-07-10 13:02:32,492 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250709/ntrip_10.0Hz_20250709_202820.csv.gz
+2025-07-10 13:02:32,493 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_202820.csv -> /home/radxa/Ntrip/zip/20250709/ntrip_10.0Hz_20250709_202820.csv.gz
+2025-07-10 13:02:32,495 - INFO - 检查目录权限: /home/radxa/Ntrip/zip/20250709
+2025-07-10 13:02:32,497 - INFO - 目录 /home/radxa/Ntrip/zip/20250709 权限详情:
+2025-07-10 13:02:32,498 - INFO -     - 存在: True
+2025-07-10 13:02:32,500 - INFO -     - 是目录: True
+2025-07-10 13:02:32,501 - INFO -     - 可读: True
+2025-07-10 13:02:32,503 - INFO -     - 可写: True
+2025-07-10 13:02:32,504 - INFO -     - 可执行: True
+2025-07-10 13:02:32,506 - INFO - 目录 /home/radxa/Ntrip/zip/20250709 权限检查通过
+2025-07-10 13:02:32,596 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250709/ntrip_10.0Hz_20250709_202820.csv.gz, 压缩率: 80.74%
+2025-07-10 13:02:32,599 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_202820.csv
+2025-07-10 13:02:33,601 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_202820.csv
+2025-07-10 13:02:33,603 - WARNING - 文件不存在，跳过压缩: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_202820.csv
+2025-07-10 13:02:34,606 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_165651.csv
+2025-07-10 13:02:34,609 - WARNING - 文件不存在，跳过压缩: /home/radxa/Ntrip/csv/20250709/ntrip_10.0Hz_20250709_165651.csv

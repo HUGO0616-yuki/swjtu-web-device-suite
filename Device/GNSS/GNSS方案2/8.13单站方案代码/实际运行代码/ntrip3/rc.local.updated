@@ -1,0 +1,51 @@
+#!/bin/sh -e
+#
+# rc.local
+#
+# 此脚本在系统启动时由/etc/rc.local调用
+# 在所有系统服务启动之后执行
+#
+# 请注意此脚本必须以'exit 0'结尾
+
+# 设置工作目录路径
+PROJECT_DIR="/home/rock"
+LOG_FILE="/tmp/gnss_startup.log"
+RESTART_LOG="/tmp/monitor_restart.log"
+
+# 减少等待时间
+sleep 10
+
+# 切换到项目目录
+cd $PROJECT_DIR
+
+# 清空之前的日志
+> $LOG_FILE
+
+# 记录启动信息到日志文件
+echo "=========================================" >> $LOG_FILE
+echo "GNSS服务启动 - $(date '+%Y-%m-%d %H:%M:%S')" >> $LOG_FILE
+
+# 启动监控脚本 - 后台执行
+(/bin/bash $PROJECT_DIR/monitor_ntrip.sh > /dev/null 2>&1) &
+echo "监控脚本已启动" >> $LOG_FILE
+
+# 减少等待时间
+sleep 1
+
+# 启动Ntrip主程序 - 后台执行
+(/root/env_rover/bin/python3 $PROJECT_DIR/Ntrip.py > /dev/null 2>&1) &
+echo "Ntrip主程序已启动" >> $LOG_FILE
+
+# 启动温度监控程序 - 后台执行
+(/root/env_rover/bin/python3 $PROJECT_DIR/Temperature_MQTT.py > /dev/null 2>&1) &
+echo "温度监控程序已启动" >> $LOG_FILE
+
+# 记录启动完成信息
+echo "所有GNSS服务已启动完成 - $(date '+%Y-%m-%d %H:%M:%S')" >> $LOG_FILE
+echo "=========================================" >> $LOG_FILE
+
+# 将启动日志写入一个固定位置，方便后续查看
+echo "rc.local执行完成，日志位于 $LOG_FILE" >> /tmp/rc.local.done
+echo "Monitor重启日志位于 $RESTART_LOG" >> /tmp/rc.local.done
+
+exit 0 

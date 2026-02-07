@@ -1,0 +1,336 @@
+2025-08-20 16:25:50,417 - NTRIP3 - INFO - 确保数据目录存在: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data
+2025-08-20 16:25:50,417 - NTRIP3 - INFO - 多线程文件写入管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-08-20 16:25:50,420 - NTRIP3 - INFO - 数据目录可写: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-08-20 16:25:50,420 - NTRIP3 - INFO - NTRIP订阅者 NTRIP3 初始化完成
+2025-08-20 16:25:50,421 - NTRIP3 - INFO - 使用简单文件写入器，无需启动额外的处理线程
+2025-08-20 16:25:50,421 - NTRIP3 - INFO - 正在连接MQTT服务器 8.137.34.245:1883
+2025-08-20 16:25:50,422 - NTRIP3 - INFO - 订阅者 NTRIP3 已启动
+2025-08-20 16:25:51,010 - NTRIP3 - INFO - 已连接到MQTT服务器，订阅主题: GPS/Ntrip/1
+2025-08-20 16:25:51,497 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:51,497 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:51,498 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:50', 'status': '', 'latitude': 22.71305857666667, 'longitude': 114.19909371833333, 'altitude': 247.463, 'num_sat': 54, 'fix_quality': 4}
+2025-08-20 16:25:51,619 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:51,620 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:51,621 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:50', 'status': '', 'latitude': 22.713287351666665, 'longitude': 114.19909508, 'altitude': 244.226, 'num_sat': 45, 'fix_quality': 4}
+2025-08-20 16:25:52,564 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:52,565 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:52,565 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:51', 'status': '', 'latitude': 22.713287328333333, 'longitude': 114.19909508, 'altitude': 244.226, 'num_sat': 45, 'fix_quality': 4}
+2025-08-20 16:25:52,588 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:52,588 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:52,589 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:51', 'status': '', 'latitude': 22.71305858, 'longitude': 114.199093745, 'altitude': 247.462, 'num_sat': 54, 'fix_quality': 4}
+2025-08-20 16:25:53,538 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:53,538 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:53,538 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:52', 'status': '', 'latitude': 22.713287335, 'longitude': 114.19909511166667, 'altitude': 244.219, 'num_sat': 45, 'fix_quality': 4}
+2025-08-20 16:25:53,544 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:53,546 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:53,546 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:52', 'status': '', 'latitude': 22.713058595, 'longitude': 114.199093735, 'altitude': 247.456, 'num_sat': 54, 'fix_quality': 4}
+2025-08-20 16:25:54,586 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:54,587 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:54,587 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:53', 'status': '', 'latitude': 22.713287346666668, 'longitude': 114.19909507333334, 'altitude': 244.221, 'num_sat': 45, 'fix_quality': 4}
+2025-08-20 16:25:54,590 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:54,590 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:54,590 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:53', 'status': '', 'latitude': 22.713058583333332, 'longitude': 114.199093735, 'altitude': 247.458, 'num_sat': 54, 'fix_quality': 4}
+2025-08-20 16:25:55,510 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:55,511 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:55,511 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:54', 'status': '', 'latitude': 22.713287401666665, 'longitude': 114.19909512166667, 'altitude': 244.234, 'num_sat': 45, 'fix_quality': 4}
+2025-08-20 16:25:55,606 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:55,607 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:55,609 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:54', 'status': '', 'latitude': 22.713058588333332, 'longitude': 114.19909373666667, 'altitude': 247.454, 'num_sat': 54, 'fix_quality': 4}
+2025-08-20 16:25:55,610 - NTRIP3 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3\20250820\NTRIP3_20250820_162551.csv
+2025-08-20 16:25:55,611 - NTRIP3 - INFO - 写入统计: 成功=10, 失败=0
+2025-08-20 16:25:56,489 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:56,490 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:56,490 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:55', 'status': '', 'latitude': 22.713058598333333, 'longitude': 114.19909373666667, 'altitude': 247.456, 'num_sat': 54, 'fix_quality': 4}
+2025-08-20 16:25:56,495 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:56,496 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:56,497 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:55', 'status': '', 'latitude': 22.713287403333332, 'longitude': 114.1990951, 'altitude': 244.23, 'num_sat': 45, 'fix_quality': 4}
+2025-08-20 16:25:57,539 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:57,539 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:57,539 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:56', 'status': '', 'latitude': 22.713287381666667, 'longitude': 114.19909510666666, 'altitude': 244.232, 'num_sat': 44, 'fix_quality': 4}
+2025-08-20 16:25:57,597 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:57,598 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:57,598 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:56', 'status': '', 'latitude': 22.713058596666666, 'longitude': 114.19909373666667, 'altitude': 247.461, 'num_sat': 54, 'fix_quality': 4}
+2025-08-20 16:25:58,558 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:58,558 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:58,558 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:57', 'status': '', 'latitude': 22.713058571666668, 'longitude': 114.19909373333333, 'altitude': 247.459, 'num_sat': 54, 'fix_quality': 4}
+2025-08-20 16:25:58,626 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:58,627 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:58,628 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:57', 'status': '', 'latitude': 22.71328744, 'longitude': 114.19909510166667, 'altitude': 244.233, 'num_sat': 44, 'fix_quality': 4}
+2025-08-20 16:25:59,527 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:59,528 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:59,528 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:58', 'status': '', 'latitude': 22.713287553333334, 'longitude': 114.199095185, 'altitude': 244.24, 'num_sat': 44, 'fix_quality': 4}
+2025-08-20 16:25:59,581 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:25:59,582 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:25:59,582 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:58', 'status': '', 'latitude': 22.713058586666666, 'longitude': 114.19909371, 'altitude': 247.454, 'num_sat': 54, 'fix_quality': 4}
+2025-08-20 16:26:00,486 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:26:00,487 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:26:00,487 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:59', 'status': '', 'latitude': 22.713058601666667, 'longitude': 114.199093745, 'altitude': 247.45, 'num_sat': 54, 'fix_quality': 4}
+2025-08-20 16:26:00,526 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:26:00,526 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:26:00,527 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:25:59', 'status': '', 'latitude': 22.713287481666665, 'longitude': 114.19909512166667, 'altitude': 244.229, 'num_sat': 44, 'fix_quality': 4}
+2025-08-20 16:26:00,528 - NTRIP3 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3\20250820\NTRIP3_20250820_162551.csv
+2025-08-20 16:26:00,528 - NTRIP3 - INFO - 写入统计: 成功=20, 失败=0
+2025-08-20 16:26:01,291 - NTRIP3 - INFO - 正在停止订阅者 NTRIP3
+2025-08-20 16:26:01,292 - NTRIP3 - WARNING - 与MQTT服务器断开连接，错误码: 0
+2025-08-20 16:26:01,292 - NTRIP3 - INFO - 订阅者 NTRIP3 已停止
+2025-08-20 16:30:59,708 - NTRIP3 - INFO - 确保数据目录存在: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data
+2025-08-20 16:30:59,709 - NTRIP3 - INFO - 多线程文件写入管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-08-20 16:30:59,709 - NTRIP3 - ERROR - 数据目录写入测试失败: [Errno 2] No such file or directory: 'C:\\Users\\31314\\Desktop\\GNSS方案2\\测试版本\\7.16云服务器订阅代码\\data\\NTRIP3\\test_write.tmp'
+2025-08-20 16:30:59,710 - NTRIP3 - INFO - NTRIP订阅者 NTRIP3 初始化完成
+2025-08-20 16:30:59,710 - NTRIP3 - INFO - 使用简单文件写入器，无需启动额外的处理线程
+2025-08-20 16:30:59,710 - NTRIP3 - INFO - 正在连接MQTT服务器 8.137.34.245:1883
+2025-08-20 16:30:59,734 - NTRIP3 - INFO - 订阅者 NTRIP3 已启动
+2025-08-20 16:31:00,279 - NTRIP3 - INFO - 已连接到MQTT服务器，订阅主题: GPS/Ntrip/1
+2025-08-20 16:31:01,509 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:01,510 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:01,510 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:00', 'status': '', 'latitude': 22.713287405, 'longitude': 114.199095075, 'altitude': 244.217, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:01,511 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:00', 'status': '', 'latitude': 22.713287405, 'longitude': 114.199095075, 'altitude': 244.217, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:01,582 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:01,582 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:01,582 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:00', 'status': '', 'latitude': 22.713058476666667, 'longitude': 114.19909376166666, 'altitude': 247.443, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:01,582 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:00', 'status': '', 'latitude': 22.713058476666667, 'longitude': 114.19909376166666, 'altitude': 247.443, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:02,568 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:02,568 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:02,568 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:01', 'status': '', 'latitude': 22.71328744, 'longitude': 114.19909507333334, 'altitude': 244.216, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:02,568 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:01', 'status': '', 'latitude': 22.71328744, 'longitude': 114.19909507333334, 'altitude': 244.216, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:02,597 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:02,598 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:02,598 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:01', 'status': '', 'latitude': 22.713058471666667, 'longitude': 114.19909376833333, 'altitude': 247.447, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:02,599 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:01', 'status': '', 'latitude': 22.713058471666667, 'longitude': 114.19909376833333, 'altitude': 247.447, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:03,542 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:03,542 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:03,542 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:02', 'status': '', 'latitude': 22.713287426666668, 'longitude': 114.19909506333333, 'altitude': 244.21, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:03,543 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:02', 'status': '', 'latitude': 22.713287426666668, 'longitude': 114.19909506333333, 'altitude': 244.21, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:03,578 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:03,578 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:03,579 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:02', 'status': '', 'latitude': 22.713058473333334, 'longitude': 114.19909374833334, 'altitude': 247.444, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:03,580 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:02', 'status': '', 'latitude': 22.713058473333334, 'longitude': 114.19909374833334, 'altitude': 247.444, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:04,581 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:04,581 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:04,582 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:03', 'status': '', 'latitude': 22.713287433333335, 'longitude': 114.19909506, 'altitude': 244.21, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:04,583 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:03', 'status': '', 'latitude': 22.713287433333335, 'longitude': 114.19909506, 'altitude': 244.21, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:04,667 - NTRIP3 - INFO - 正在停止订阅者 NTRIP3
+2025-08-20 16:31:04,668 - NTRIP3 - WARNING - 与MQTT服务器断开连接，错误码: 0
+2025-08-20 16:31:04,669 - NTRIP3 - INFO - 订阅者 NTRIP3 已停止
+2025-08-20 16:31:20,111 - NTRIP3 - INFO - 确保数据目录存在: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data
+2025-08-20 16:31:20,112 - NTRIP3 - INFO - 多线程文件写入管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-08-20 16:31:20,112 - NTRIP3 - ERROR - 数据目录写入测试失败: [Errno 2] No such file or directory: 'C:\\Users\\31314\\Desktop\\GNSS方案2\\测试版本\\7.16云服务器订阅代码\\data\\NTRIP3\\test_write.tmp'
+2025-08-20 16:31:20,112 - NTRIP3 - INFO - NTRIP订阅者 NTRIP3 初始化完成
+2025-08-20 16:31:20,112 - NTRIP3 - INFO - 使用简单文件写入器，无需启动额外的处理线程
+2025-08-20 16:31:20,113 - NTRIP3 - INFO - 正在连接MQTT服务器 8.137.34.245:1883
+2025-08-20 16:31:20,139 - NTRIP3 - INFO - 订阅者 NTRIP3 已启动
+2025-08-20 16:31:20,696 - NTRIP3 - INFO - 已连接到MQTT服务器，订阅主题: GPS/Ntrip/1
+2025-08-20 16:31:21,538 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:21,538 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:21,538 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:20', 'status': '', 'latitude': 22.713287371666667, 'longitude': 114.19909506333333, 'altitude': 244.215, 'num_sat': 44, 'fix_quality': 4}
+2025-08-20 16:31:21,538 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:20', 'status': '', 'latitude': 22.713287371666667, 'longitude': 114.19909506333333, 'altitude': 244.215, 'num_sat': 44, 'fix_quality': 4}
+2025-08-20 16:31:21,562 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:21,563 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:21,563 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:20', 'status': '', 'latitude': 22.713058435, 'longitude': 114.19909372, 'altitude': 247.45, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:21,563 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:20', 'status': '', 'latitude': 22.713058435, 'longitude': 114.19909372, 'altitude': 247.45, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:22,549 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:22,549 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:22,549 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:21', 'status': '', 'latitude': 22.713058458333332, 'longitude': 114.19909373, 'altitude': 247.44, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:22,550 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:21', 'status': '', 'latitude': 22.713058458333332, 'longitude': 114.19909373, 'altitude': 247.44, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:22,610 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:22,610 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:22,610 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:21', 'status': '', 'latitude': 22.713287398333332, 'longitude': 114.19909503333334, 'altitude': 244.219, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:22,611 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:21', 'status': '', 'latitude': 22.713287398333332, 'longitude': 114.19909503333334, 'altitude': 244.219, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:23,513 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:23,514 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:23,514 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:22', 'status': '', 'latitude': 22.713287331666667, 'longitude': 114.19909505, 'altitude': 244.212, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:23,515 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:22', 'status': '', 'latitude': 22.713287331666667, 'longitude': 114.19909505, 'altitude': 244.212, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:23,590 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:23,590 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:23,591 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:22', 'status': '', 'latitude': 22.713058451666665, 'longitude': 114.19909372833334, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:23,592 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:22', 'status': '', 'latitude': 22.713058451666665, 'longitude': 114.19909372833334, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:24,548 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:24,548 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:24,548 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:23', 'status': '', 'latitude': 22.713287421666667, 'longitude': 114.199095085, 'altitude': 244.214, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:24,550 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:23', 'status': '', 'latitude': 22.713287421666667, 'longitude': 114.199095085, 'altitude': 244.214, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:24,589 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:24,590 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:24,590 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:23', 'status': '', 'latitude': 22.713058468333333, 'longitude': 114.19909373166666, 'altitude': 247.443, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:24,591 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:23', 'status': '', 'latitude': 22.713058468333333, 'longitude': 114.19909373166666, 'altitude': 247.443, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:25,533 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:25,533 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:25,534 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:24', 'status': '', 'latitude': 22.713287465, 'longitude': 114.199095055, 'altitude': 244.21, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:25,535 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:24', 'status': '', 'latitude': 22.713287465, 'longitude': 114.199095055, 'altitude': 244.21, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:25,550 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:25,551 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:25,552 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:24', 'status': '', 'latitude': 22.713058438333334, 'longitude': 114.19909373666667, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:25,552 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:24', 'status': '', 'latitude': 22.713058438333334, 'longitude': 114.19909373666667, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:26,528 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:26,529 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:26,531 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:25', 'status': '', 'latitude': 22.713287381666667, 'longitude': 114.19909503333334, 'altitude': 244.219, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:26,532 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:25', 'status': '', 'latitude': 22.713287381666667, 'longitude': 114.19909503333334, 'altitude': 244.219, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:26,630 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:26,631 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:26,631 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:25', 'status': '', 'latitude': 22.713058471666667, 'longitude': 114.19909371166666, 'altitude': 247.449, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:26,632 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:25', 'status': '', 'latitude': 22.713058471666667, 'longitude': 114.19909371166666, 'altitude': 247.449, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:27,583 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:27,584 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:27,584 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:26', 'status': '', 'latitude': 22.713287428333334, 'longitude': 114.19909508833334, 'altitude': 244.217, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:27,586 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:26', 'status': '', 'latitude': 22.713287428333334, 'longitude': 114.19909508833334, 'altitude': 244.217, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:27,607 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:27,607 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:27,607 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:26', 'status': '', 'latitude': 22.71305845, 'longitude': 114.199093715, 'altitude': 247.448, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:27,608 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:26', 'status': '', 'latitude': 22.71305845, 'longitude': 114.199093715, 'altitude': 247.448, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:28,557 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:28,557 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:28,557 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:27', 'status': '', 'latitude': 22.713058481666668, 'longitude': 114.19909374166667, 'altitude': 247.441, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:28,557 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:27', 'status': '', 'latitude': 22.713058481666668, 'longitude': 114.19909374166667, 'altitude': 247.441, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:28,575 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:28,577 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:28,577 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:27', 'status': '', 'latitude': 22.713287385, 'longitude': 114.199095065, 'altitude': 244.209, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:28,578 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:27', 'status': '', 'latitude': 22.713287385, 'longitude': 114.199095065, 'altitude': 244.209, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:29,552 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:29,552 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:29,553 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:28', 'status': '', 'latitude': 22.71328741, 'longitude': 114.19909507, 'altitude': 244.211, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:29,554 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:28', 'status': '', 'latitude': 22.71328741, 'longitude': 114.19909507, 'altitude': 244.211, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:29,644 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:29,645 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:29,645 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:28', 'status': '', 'latitude': 22.713058438333334, 'longitude': 114.19909374166667, 'altitude': 247.448, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:29,646 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:28', 'status': '', 'latitude': 22.713058438333334, 'longitude': 114.19909374166667, 'altitude': 247.448, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:30,558 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:30,559 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:30,559 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:29', 'status': '', 'latitude': 22.713287396666665, 'longitude': 114.199095045, 'altitude': 244.21, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:30,560 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:29', 'status': '', 'latitude': 22.713287396666665, 'longitude': 114.199095045, 'altitude': 244.21, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:30,636 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:30,637 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:30,637 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:29', 'status': '', 'latitude': 22.713058455, 'longitude': 114.19909371166666, 'altitude': 247.443, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:30,638 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:29', 'status': '', 'latitude': 22.713058455, 'longitude': 114.19909371166666, 'altitude': 247.443, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:31,552 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:31,553 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:31,553 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:30', 'status': '', 'latitude': 22.71305846, 'longitude': 114.19909372166667, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:31,554 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:30', 'status': '', 'latitude': 22.71305846, 'longitude': 114.19909372166667, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:31,586 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:31,587 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:31,588 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:30', 'status': '', 'latitude': 22.71328742, 'longitude': 114.1990951, 'altitude': 244.219, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:31,589 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:30', 'status': '', 'latitude': 22.71328742, 'longitude': 114.1990951, 'altitude': 244.219, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:32,538 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:32,538 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:32,538 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:31', 'status': '', 'latitude': 22.71328744, 'longitude': 114.19909508, 'altitude': 244.217, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:32,538 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:31', 'status': '', 'latitude': 22.71328744, 'longitude': 114.19909508, 'altitude': 244.217, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:32,569 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:32,569 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:32,569 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:31', 'status': '', 'latitude': 22.713058466666666, 'longitude': 114.19909372833334, 'altitude': 247.452, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:32,570 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:31', 'status': '', 'latitude': 22.713058466666666, 'longitude': 114.19909372833334, 'altitude': 247.452, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:33,502 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:33,503 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:33,503 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:32', 'status': '', 'latitude': 22.713287471666668, 'longitude': 114.19909510166667, 'altitude': 244.218, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:33,504 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:32', 'status': '', 'latitude': 22.713287471666668, 'longitude': 114.19909510166667, 'altitude': 244.218, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:33,548 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:33,549 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:33,549 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:32', 'status': '', 'latitude': 22.713058481666668, 'longitude': 114.19909373666667, 'altitude': 247.445, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:33,550 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:32', 'status': '', 'latitude': 22.713058481666668, 'longitude': 114.19909373666667, 'altitude': 247.445, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:34,546 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:34,546 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:34,546 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:33', 'status': '', 'latitude': 22.713287481666665, 'longitude': 114.19909507833333, 'altitude': 244.216, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:34,548 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:33', 'status': '', 'latitude': 22.713287481666665, 'longitude': 114.19909507833333, 'altitude': 244.216, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:34,647 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:34,647 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:34,647 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:33', 'status': '', 'latitude': 22.713058473333334, 'longitude': 114.19909372333333, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:34,648 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:33', 'status': '', 'latitude': 22.713058473333334, 'longitude': 114.19909372333333, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:35,593 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:35,594 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:35,595 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:34', 'status': '', 'latitude': 22.713287488333332, 'longitude': 114.19909509, 'altitude': 244.215, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:35,597 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:34', 'status': '', 'latitude': 22.713287488333332, 'longitude': 114.19909509, 'altitude': 244.215, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:35,599 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:35,600 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:35,601 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:34', 'status': '', 'latitude': 22.713058488333335, 'longitude': 114.19909373333333, 'altitude': 247.439, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:35,603 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:34', 'status': '', 'latitude': 22.713058488333335, 'longitude': 114.19909373333333, 'altitude': 247.439, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:36,546 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:36,546 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:36,546 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:35', 'status': '', 'latitude': 22.71328743666667, 'longitude': 114.19909504833333, 'altitude': 244.205, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:36,546 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:35', 'status': '', 'latitude': 22.71328743666667, 'longitude': 114.19909504833333, 'altitude': 244.205, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:36,592 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:36,593 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:36,593 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:35', 'status': '', 'latitude': 22.713058476666667, 'longitude': 114.19909370666667, 'altitude': 247.437, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:36,594 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:35', 'status': '', 'latitude': 22.713058476666667, 'longitude': 114.19909370666667, 'altitude': 247.437, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:37,588 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:37,589 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:37,589 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:36', 'status': '', 'latitude': 22.713058471666667, 'longitude': 114.19909373833333, 'altitude': 247.448, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:37,590 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:36', 'status': '', 'latitude': 22.713058471666667, 'longitude': 114.19909373833333, 'altitude': 247.448, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:37,661 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:37,662 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:37,662 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:36', 'status': '', 'latitude': 22.713287465, 'longitude': 114.19909509333333, 'altitude': 244.213, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:37,662 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:36', 'status': '', 'latitude': 22.713287465, 'longitude': 114.19909509333333, 'altitude': 244.213, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:38,574 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:38,574 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:38,574 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:37', 'status': '', 'latitude': 22.71328743666667, 'longitude': 114.199095085, 'altitude': 244.211, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:38,575 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:37', 'status': '', 'latitude': 22.71328743666667, 'longitude': 114.199095085, 'altitude': 244.211, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:38,671 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:38,672 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:38,672 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:37', 'status': '', 'latitude': 22.713058451666665, 'longitude': 114.19909372833334, 'altitude': 247.444, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:38,672 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:37', 'status': '', 'latitude': 22.713058451666665, 'longitude': 114.19909372833334, 'altitude': 247.444, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:39,524 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:39,524 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:39,524 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:38', 'status': '', 'latitude': 22.713287376666667, 'longitude': 114.19909504333333, 'altitude': 244.208, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:39,524 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:38', 'status': '', 'latitude': 22.713287376666667, 'longitude': 114.19909504333333, 'altitude': 244.208, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:31:39,597 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:31:39,597 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:31:39,598 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:31:38', 'status': '', 'latitude': 22.713058465, 'longitude': 114.19909372833334, 'altitude': 247.441, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:39,599 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:31:38', 'status': '', 'latitude': 22.713058465, 'longitude': 114.19909372833334, 'altitude': 247.441, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:31:40,501 - NTRIP3 - INFO - 正在停止订阅者 NTRIP3
+2025-08-20 16:31:40,501 - NTRIP3 - WARNING - 与MQTT服务器断开连接，错误码: 0
+2025-08-20 16:31:40,502 - NTRIP3 - INFO - 订阅者 NTRIP3 已停止
+2025-08-20 16:33:34,086 - NTRIP3 - INFO - 确保数据目录存在: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data
+2025-08-20 16:33:34,086 - NTRIP3 - INFO - 多线程文件写入管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP3
+2025-08-20 16:33:34,086 - NTRIP3 - ERROR - 数据目录写入测试失败: [Errno 2] No such file or directory: 'C:\\Users\\31314\\Desktop\\GNSS方案2\\测试版本\\7.16云服务器订阅代码\\data\\NTRIP3\\test_write.tmp'
+2025-08-20 16:33:34,087 - NTRIP3 - INFO - NTRIP订阅者 NTRIP3 初始化完成
+2025-08-20 16:33:34,087 - NTRIP3 - INFO - 使用简单文件写入器，无需启动额外的处理线程
+2025-08-20 16:33:34,087 - NTRIP3 - INFO - 正在连接MQTT服务器 8.137.34.245:1883
+2025-08-20 16:33:34,102 - NTRIP3 - INFO - 订阅者 NTRIP3 已启动
+2025-08-20 16:33:34,700 - NTRIP3 - INFO - 已连接到MQTT服务器，订阅主题: GPS/Ntrip/1
+2025-08-20 16:33:35,547 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:35,548 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:35,548 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:34', 'status': '', 'latitude': 22.713287453333333, 'longitude': 114.19909506166667, 'altitude': 244.203, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:35,549 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:34', 'status': '', 'latitude': 22.713287453333333, 'longitude': 114.19909506166667, 'altitude': 244.203, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:35,557 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:35,558 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:35,558 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:34', 'status': '', 'latitude': 22.71305853, 'longitude': 114.19909368666667, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:35,559 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:34', 'status': '', 'latitude': 22.71305853, 'longitude': 114.19909368666667, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:36,487 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:36,487 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:36,487 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:35', 'status': '', 'latitude': 22.713287495, 'longitude': 114.19909509333333, 'altitude': 244.213, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:36,488 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:35', 'status': '', 'latitude': 22.713287495, 'longitude': 114.19909509333333, 'altitude': 244.213, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:36,521 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:36,521 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:36,521 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:35', 'status': '', 'latitude': 22.713058518333334, 'longitude': 114.19909369333334, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:36,522 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:35', 'status': '', 'latitude': 22.713058518333334, 'longitude': 114.19909369333334, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:37,583 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:37,583 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:37,583 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:36', 'status': '', 'latitude': 22.713287486666665, 'longitude': 114.19909508, 'altitude': 244.213, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:37,584 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:36', 'status': '', 'latitude': 22.713287486666665, 'longitude': 114.19909508, 'altitude': 244.213, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:37,681 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:37,681 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:37,682 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:36', 'status': '', 'latitude': 22.713058516666667, 'longitude': 114.19909368, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:37,683 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:36', 'status': '', 'latitude': 22.713058516666667, 'longitude': 114.19909368, 'altitude': 247.446, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:38,525 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:38,525 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:38,526 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:37', 'status': '', 'latitude': 22.713058521666667, 'longitude': 114.199093665, 'altitude': 247.445, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:38,526 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:37', 'status': '', 'latitude': 22.713058521666667, 'longitude': 114.199093665, 'altitude': 247.445, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:38,559 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:38,559 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:38,560 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:37', 'status': '', 'latitude': 22.71328747, 'longitude': 114.199095075, 'altitude': 244.216, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:38,560 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:37', 'status': '', 'latitude': 22.71328747, 'longitude': 114.199095075, 'altitude': 244.216, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:39,478 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:39,478 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:39,478 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:38', 'status': '', 'latitude': 22.713287516666668, 'longitude': 114.19909504333333, 'altitude': 244.217, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:39,479 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:38', 'status': '', 'latitude': 22.713287516666668, 'longitude': 114.19909504333333, 'altitude': 244.217, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:39,605 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:39,606 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:39,606 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:38', 'status': '', 'latitude': 22.713058533333335, 'longitude': 114.19909366333333, 'altitude': 247.45, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:39,606 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:38', 'status': '', 'latitude': 22.713058533333335, 'longitude': 114.19909366333333, 'altitude': 247.45, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:40,548 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:40,548 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:40,548 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:39', 'status': '', 'latitude': 22.71328752, 'longitude': 114.19909508666667, 'altitude': 244.213, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:40,548 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:39', 'status': '', 'latitude': 22.71328752, 'longitude': 114.19909508666667, 'altitude': 244.213, 'num_sat': 43, 'fix_quality': 4}
+2025-08-20 16:33:40,591 - NTRIP3 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-08-20 16:33:40,591 - NTRIP3 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-08-20 16:33:40,592 - NTRIP3 - INFO - 映射后的数据: {'timestamp': '2025-08-20 16:33:39', 'status': '', 'latitude': 22.713058525, 'longitude': 114.19909367833333, 'altitude': 247.45, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:40,592 - NTRIP3 - WARNING - 写入数据失败: {'timestamp': '2025-08-20 16:33:39', 'status': '', 'latitude': 22.713058525, 'longitude': 114.19909367833333, 'altitude': 247.45, 'num_sat': 55, 'fix_quality': 4}
+2025-08-20 16:33:41,176 - NTRIP3 - INFO - 正在停止订阅者 NTRIP3
+2025-08-20 16:33:41,176 - NTRIP3 - WARNING - 与MQTT服务器断开连接，错误码: 0
+2025-08-20 16:33:41,176 - NTRIP3 - INFO - 订阅者 NTRIP3 已停止

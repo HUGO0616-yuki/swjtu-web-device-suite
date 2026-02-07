@@ -1,0 +1,12 @@
+2025-08-20 14:41:24,588 - ntrip_gui - ERROR - 程序运行出错: 'NtripGUI' object has no attribute '_on_subscriber_select'
+2025-08-20 14:41:24,589 - ntrip_gui - ERROR - Traceback (most recent call last):
+  File "C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\Subscriber\gui.py", line 998, in main
+    app = NtripGUI(root)
+  File "C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\Subscriber\gui.py", line 82, in __init__
+    self._create_main_ui()
+  File "C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\Subscriber\gui.py", line 134, in _create_main_ui
+    self._create_left_ui()
+  File "C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\Subscriber\gui.py", line 173, in _create_left_ui
+    self.subscriber_listbox.bind('<<ListboxSelect>>', self._on_subscriber_select)
+AttributeError: 'NtripGUI' object has no attribute '_on_subscriber_select'
+

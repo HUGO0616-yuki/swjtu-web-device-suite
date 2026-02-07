@@ -1,0 +1,16 @@
+2025-08-23 10:53:10 - BaseStation - INFO - 日志系统初始化完成
+2025-08-23 10:53:10 - BaseStation - INFO - 日志文件: C:\Users\31314\Desktop\GNSS方案2\8.18基站移动站双站方案\Base1\log\base_station_20250823_105310.log
+2025-08-23 10:53:10 - BaseStation - INFO - 开始初始化基站...
+2025-08-23 10:53:10 - BaseStation - INFO - 基站初始化完成
+2025-08-23 10:53:10 - BaseStation - INFO - 开始启动基站服务...
+2025-08-23 10:53:10 - BaseStation - INFO - 连接到MQTT服务器: 47.109.186.34:1883
+2025-08-23 10:53:10 - BaseStation - INFO - 使用MQTT认证: 用户名=Base_CD
+2025-08-23 10:53:10 - BaseStation - INFO - MQTT客户端设置完成
+2025-08-23 10:53:10 - BaseStation - INFO - 开始连接串口，参数: {'port': 'COM10', 'baudrate': 115200, 'timeout': 0.05, 'dsrdtr': False, 'rtscts': False}
+2025-08-23 10:53:10 - BaseStation - ERROR - 串口连接失败: could not open port 'COM10': PermissionError(13, '拒绝访问。', None, 5)
+2025-08-23 10:53:10 - BaseStation - ERROR - 串口设置失败，无法继续
+2025-08-23 10:53:10 - BaseStation - INFO - 正在清理资源...
+2025-08-23 10:53:11 - BaseStation - INFO - MQTT连接成功
+2025-08-23 10:53:11 - BaseStation - INFO - MQTT正常断开连接
+2025-08-23 10:53:11 - BaseStation - INFO - MQTT客户端已断开连接
+2025-08-23 10:53:11 - BaseStation - INFO - 资源清理完成，程序退出

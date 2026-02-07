@@ -1,0 +1,17 @@
+2025-09-26 22:51:29,781 - config_manager - INFO - 配置文件路径: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\Subscriber\ntrip_config.ini
+js: A cookie associated with a cross-site resource at http://baidu.com/ was set without the `SameSite` attribute. A future release of Chrome will only deliver cookies with cross-site requests if they are set with `SameSite=None` and `Secure`. You can review cookies in developer tools under Application>Storage>Cookies and see more details at https://www.chromestatus.com/feature/5088147346030592 and https://www.chromestatus.com/feature/5633521622188032.
+js: A parser-blocking, cross site (i.e. different eTLD+1) script, https://api.map.baidu.com/getscript?v=3.0&ak=%E6%82%A8%E7%9A%84%E7%99%BE%E5%BA%A6%E5%9C%B0%E5%9B%BE%E5%AF%86%E9%92%A5&services=&t=20250917111425, is invoked via document.write. The network request for this script MAY be blocked by the browser in this or a future page load due to poor network connectivity. If blocked in this page load, it will be confirmed in a subsequent console message. See https://www.chromestatus.com/feature/5718547946799104 for more details.
+js: A parser-blocking, cross site (i.e. different eTLD+1) script, https://api.map.baidu.com/getscript?v=3.0&ak=%E6%82%A8%E7%9A%84%E7%99%BE%E5%BA%A6%E5%9C%B0%E5%9B%BE%E5%AF%86%E9%92%A5&services=&t=20250917111425, is invoked via document.write. The network request for this script MAY be blocked by the browser in this or a future page load due to poor network connectivity. If blocked in this page load, it will be confirmed in a subsequent console message. See https://www.chromestatus.com/feature/5718547946799104 for more details.
+js: Uncaught TypeError: Cannot read property '_rd' of null
+js: Uncaught TypeError: Cannot read property 'version' of null
+js: Uncaught TypeError: Cannot read property 'fZ' of null
+js: Uncaught TypeError: Cannot read property 'ru' of null
+js: Uncaught TypeError: Cannot read property 'ru' of null
+js: Uncaught TypeError: Cannot read property 'ru' of null
+js: Uncaught TypeError: Cannot read property 'ru' of null
+js: Uncaught TypeError: Cannot read property 'ru' of null
+js: Uncaught TypeError: Cannot read property 'ru' of null
+js: Uncaught TypeError: Cannot read property 'ru' of null
+js: Uncaught TypeError: Cannot read property '_rd' of null
+js: Uncaught TypeError: Cannot read property 'oa' of null
+js: Access to XMLHttpRequest at 'https://miao.baidu.com/abdr?_o=file%3A%2F%2F' from origin 'file://' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'. The credentials mode of requests initiated by the XMLHttpRequest is controlled by the withCredentials attribute.

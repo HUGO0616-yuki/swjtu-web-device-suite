@@ -1,0 +1,1508 @@
+2025-07-13 12:07:23,879 - INFO - 压缩工作线程已启动
+2025-07-13 12:07:23,917 - INFO - 压缩工作线程已启动
+2025-07-13 12:07:24,880 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_180000.csv
+2025-07-13 12:07:24,882 - INFO - 延迟压缩 5 分钟
+2025-07-13 12:12:24,894 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250712/temperature_1Hz_20250712_180000.csv.gz
+2025-07-13 12:12:24,907 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_180000.csv -> /home/radxa/Temperature/zip/20250712/temperature_1Hz_20250712_180000.csv.gz
+2025-07-13 12:12:24,912 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_180000.csv
+2025-07-13 12:12:24,915 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_180000.csv
+2025-07-13 12:12:25,920 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_170000.csv
+2025-07-13 12:12:25,922 - INFO - 延迟压缩 5 分钟
+2025-07-13 12:17:25,932 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250712/temperature_1Hz_20250712_170000.csv.gz
+2025-07-13 12:17:25,934 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_170000.csv -> /home/radxa/Temperature/zip/20250712/temperature_1Hz_20250712_170000.csv.gz
+2025-07-13 12:17:25,937 - DEBUG - 目录 /home/radxa/Temperature/zip/20250712 权限详情:
+2025-07-13 12:17:25,938 - DEBUG -     - 存在: True
+2025-07-13 12:17:25,940 - DEBUG -     - 是目录: True
+2025-07-13 12:17:25,941 - DEBUG -     - 可读: True
+2025-07-13 12:17:25,942 - DEBUG -     - 可写: True
+2025-07-13 12:17:25,943 - DEBUG -     - 可执行: True
+2025-07-13 12:17:25,997 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250712/temperature_1Hz_20250712_170000.csv.gz, 压缩率: 85.36%
+2025-07-13 12:17:26,000 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_170000.csv
+2025-07-13 12:17:27,003 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_010000.csv
+2025-07-13 12:17:27,005 - INFO - 延迟压缩 5 分钟
+2025-07-13 12:22:27,017 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_010000.csv.gz
+2025-07-13 12:22:27,020 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_010000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_010000.csv.gz
+2025-07-13 12:22:27,023 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_010000.csv
+2025-07-13 12:22:27,025 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_010000.csv
+2025-07-13 12:22:28,028 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_010000.csv
+2025-07-13 12:22:28,030 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_010000.csv
+2025-07-13 12:22:29,033 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_170000.csv
+2025-07-13 12:22:29,036 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_170000.csv
+2025-07-13 12:22:30,039 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_010000.csv
+2025-07-13 12:22:30,043 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_010000.csv
+2025-07-13 12:22:31,048 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_170000.csv
+2025-07-13 12:22:31,050 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_170000.csv
+2025-07-13 12:22:32,053 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_190000.csv
+2025-07-13 12:22:32,055 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_190000.csv
+2025-07-13 12:22:33,058 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_190000.csv
+2025-07-13 12:22:33,060 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250712/temperature_1Hz_20250712_190000.csv
+2025-07-13 15:02:27,467 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_130000.csv
+2025-07-13 15:02:27,470 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_130000.csv.gz
+2025-07-13 15:02:27,472 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_130000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_130000.csv.gz
+2025-07-13 15:02:27,477 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-13 15:02:27,478 - DEBUG -     - 存在: True
+2025-07-13 15:02:27,479 - DEBUG -     - 是目录: True
+2025-07-13 15:02:27,480 - DEBUG -     - 可读: True
+2025-07-13 15:02:27,481 - DEBUG -     - 可写: True
+2025-07-13 15:02:27,481 - DEBUG -     - 可执行: True
+2025-07-13 15:02:27,549 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_130000.csv.gz, 压缩率: 88.22%
+2025-07-13 15:02:27,552 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_130000.csv
+2025-07-13 15:02:27,689 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_130000.csv
+2025-07-13 15:02:27,692 - INFO - 延迟压缩 5 分钟
+2025-07-13 15:07:27,703 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_130000.csv.gz
+2025-07-13 15:07:27,706 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_130000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_130000.csv.gz
+2025-07-13 15:07:27,709 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_130000.csv
+2025-07-13 15:07:27,711 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_130000.csv
+2025-07-13 16:02:28,365 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_140000.csv
+2025-07-13 16:02:28,367 - INFO - 延迟压缩 5 分钟
+2025-07-13 16:02:28,796 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_140000.csv
+2025-07-13 16:02:28,798 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_140000.csv.gz
+2025-07-13 16:02:28,799 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_140000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_140000.csv.gz
+2025-07-13 16:02:28,801 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-13 16:02:28,802 - DEBUG -     - 存在: True
+2025-07-13 16:02:28,803 - DEBUG -     - 是目录: True
+2025-07-13 16:02:28,804 - DEBUG -     - 可读: True
+2025-07-13 16:02:28,804 - DEBUG -     - 可写: True
+2025-07-13 16:02:28,804 - DEBUG -     - 可执行: True
+2025-07-13 16:02:28,854 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_140000.csv.gz, 压缩率: 87.75%
+2025-07-13 16:02:28,857 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_140000.csv
+2025-07-13 16:07:28,379 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_140000.csv.gz
+2025-07-13 16:07:28,381 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_140000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_140000.csv.gz
+2025-07-13 16:07:28,383 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_140000.csv
+2025-07-13 16:07:28,385 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_140000.csv
+2025-07-13 17:02:29,103 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_150000.csv
+2025-07-13 17:02:29,107 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_150000.csv.gz
+2025-07-13 17:02:29,108 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_150000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_150000.csv.gz
+2025-07-13 17:02:29,110 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-13 17:02:29,111 - DEBUG -     - 存在: True
+2025-07-13 17:02:29,112 - DEBUG -     - 是目录: True
+2025-07-13 17:02:29,113 - DEBUG -     - 可读: True
+2025-07-13 17:02:29,113 - DEBUG -     - 可写: True
+2025-07-13 17:02:29,113 - DEBUG -     - 可执行: True
+2025-07-13 17:02:29,161 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_150000.csv.gz, 压缩率: 88.08%
+2025-07-13 17:02:29,164 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_150000.csv
+2025-07-13 17:02:30,088 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_150000.csv
+2025-07-13 17:02:30,092 - INFO - 延迟压缩 5 分钟
+2025-07-13 17:07:30,107 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_150000.csv.gz
+2025-07-13 17:07:30,118 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_150000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_150000.csv.gz
+2025-07-13 17:07:30,125 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_150000.csv
+2025-07-13 17:07:30,129 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_150000.csv
+2025-07-13 18:02:30,500 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_160000.csv
+2025-07-13 18:02:30,502 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_160000.csv.gz
+2025-07-13 18:02:30,504 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_160000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_160000.csv.gz
+2025-07-13 18:02:30,510 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-13 18:02:30,511 - DEBUG -     - 存在: True
+2025-07-13 18:02:30,512 - DEBUG -     - 是目录: True
+2025-07-13 18:02:30,513 - DEBUG -     - 可读: True
+2025-07-13 18:02:30,513 - DEBUG -     - 可写: True
+2025-07-13 18:02:30,513 - DEBUG -     - 可执行: True
+2025-07-13 18:02:30,566 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_160000.csv.gz, 压缩率: 88.28%
+2025-07-13 18:02:30,569 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_160000.csv
+2025-07-13 18:02:30,804 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_160000.csv
+2025-07-13 18:02:30,807 - INFO - 延迟压缩 5 分钟
+2025-07-13 18:07:30,817 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_160000.csv.gz
+2025-07-13 18:07:30,819 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_160000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_160000.csv.gz
+2025-07-13 18:07:30,821 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_160000.csv
+2025-07-13 18:07:30,822 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_160000.csv
+2025-07-13 19:02:31,502 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_170000.csv
+2025-07-13 19:02:31,504 - INFO - 延迟压缩 5 分钟
+2025-07-13 19:02:31,794 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_170000.csv
+2025-07-13 19:02:31,796 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_170000.csv.gz
+2025-07-13 19:02:31,798 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_170000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_170000.csv.gz
+2025-07-13 19:02:31,800 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-13 19:02:31,802 - DEBUG -     - 存在: True
+2025-07-13 19:02:31,803 - DEBUG -     - 是目录: True
+2025-07-13 19:02:31,803 - DEBUG -     - 可读: True
+2025-07-13 19:02:31,803 - DEBUG -     - 可写: True
+2025-07-13 19:02:31,804 - DEBUG -     - 可执行: True
+2025-07-13 19:02:31,855 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_170000.csv.gz, 压缩率: 88.41%
+2025-07-13 19:02:31,860 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_170000.csv
+2025-07-13 19:07:31,516 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_170000.csv.gz
+2025-07-13 19:07:31,649 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_170000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_170000.csv.gz
+2025-07-13 19:07:31,652 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_170000.csv
+2025-07-13 19:07:31,655 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_170000.csv
+2025-07-13 20:02:33,223 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_180000.csv
+2025-07-13 20:02:33,226 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_180000.csv.gz
+2025-07-13 20:02:33,227 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_180000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_180000.csv.gz
+2025-07-13 20:02:33,230 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-13 20:02:33,232 - DEBUG -     - 存在: True
+2025-07-13 20:02:33,233 - DEBUG -     - 是目录: True
+2025-07-13 20:02:33,234 - DEBUG -     - 可读: True
+2025-07-13 20:02:33,236 - DEBUG -     - 可写: True
+2025-07-13 20:02:33,238 - DEBUG -     - 可执行: True
+2025-07-13 20:02:33,360 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_180000.csv.gz, 压缩率: 88.21%
+2025-07-13 20:02:33,365 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_180000.csv
+2025-07-13 20:02:33,365 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_180000.csv
+2025-07-13 20:02:33,370 - INFO - 延迟压缩 5 分钟
+2025-07-13 20:07:33,384 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_180000.csv.gz
+2025-07-13 20:07:33,387 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_180000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_180000.csv.gz
+2025-07-13 20:07:33,389 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_180000.csv
+2025-07-13 20:07:33,392 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_180000.csv
+2025-07-13 21:02:34,438 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_190000.csv
+2025-07-13 21:02:34,440 - INFO - 延迟压缩 5 分钟
+2025-07-13 21:02:34,747 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_190000.csv
+2025-07-13 21:02:34,749 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_190000.csv.gz
+2025-07-13 21:02:34,750 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_190000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_190000.csv.gz
+2025-07-13 21:02:34,752 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-13 21:02:34,753 - DEBUG -     - 存在: True
+2025-07-13 21:02:34,753 - DEBUG -     - 是目录: True
+2025-07-13 21:02:34,754 - DEBUG -     - 可读: True
+2025-07-13 21:02:34,754 - DEBUG -     - 可写: True
+2025-07-13 21:02:34,754 - DEBUG -     - 可执行: True
+2025-07-13 21:02:34,801 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_190000.csv.gz, 压缩率: 88.44%
+2025-07-13 21:02:34,804 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_190000.csv
+2025-07-13 21:07:34,451 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_190000.csv.gz
+2025-07-13 21:07:34,453 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_190000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_190000.csv.gz
+2025-07-13 21:07:34,455 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_190000.csv
+2025-07-13 21:07:34,456 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_190000.csv
+2025-07-13 22:02:35,212 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_200000.csv
+2025-07-13 22:02:35,214 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_200000.csv.gz
+2025-07-13 22:02:35,215 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_200000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_200000.csv.gz
+2025-07-13 22:02:35,218 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-13 22:02:35,219 - DEBUG -     - 存在: True
+2025-07-13 22:02:35,219 - DEBUG -     - 是目录: True
+2025-07-13 22:02:35,220 - DEBUG -     - 可读: True
+2025-07-13 22:02:35,220 - DEBUG -     - 可写: True
+2025-07-13 22:02:35,220 - DEBUG -     - 可执行: True
+2025-07-13 22:02:35,278 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_200000.csv.gz, 压缩率: 84.54%
+2025-07-13 22:02:35,281 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_200000.csv
+2025-07-13 22:02:35,801 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_200000.csv
+2025-07-13 22:02:35,803 - INFO - 延迟压缩 5 分钟
+2025-07-13 22:07:35,808 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_200000.csv.gz
+2025-07-13 22:07:35,810 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_200000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_200000.csv.gz
+2025-07-13 22:07:35,811 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_200000.csv
+2025-07-13 22:07:35,812 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_200000.csv
+2025-07-13 23:02:36,301 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_210000.csv
+2025-07-13 23:02:36,303 - INFO - 延迟压缩 5 分钟
+2025-07-13 23:02:36,686 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_210000.csv
+2025-07-13 23:02:36,688 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_210000.csv.gz
+2025-07-13 23:02:36,689 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_210000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_210000.csv.gz
+2025-07-13 23:02:36,691 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-13 23:02:36,692 - DEBUG -     - 存在: True
+2025-07-13 23:02:36,693 - DEBUG -     - 是目录: True
+2025-07-13 23:02:36,693 - DEBUG -     - 可读: True
+2025-07-13 23:02:36,693 - DEBUG -     - 可写: True
+2025-07-13 23:02:36,694 - DEBUG -     - 可执行: True
+2025-07-13 23:02:36,756 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_210000.csv.gz, 压缩率: 81.22%
+2025-07-13 23:02:36,760 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_210000.csv
+2025-07-13 23:07:36,311 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_210000.csv.gz
+2025-07-13 23:07:36,315 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_210000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_210000.csv.gz
+2025-07-13 23:07:36,319 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_210000.csv
+2025-07-13 23:07:36,323 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_210000.csv
+2025-07-14 00:02:37,059 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_220000.csv
+2025-07-14 00:02:37,062 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_220000.csv.gz
+2025-07-14 00:02:37,064 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_220000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_220000.csv.gz
+2025-07-14 00:02:37,066 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-14 00:02:37,068 - DEBUG -     - 存在: True
+2025-07-14 00:02:37,069 - DEBUG -     - 是目录: True
+2025-07-14 00:02:37,069 - DEBUG -     - 可读: True
+2025-07-14 00:02:37,070 - DEBUG -     - 可写: True
+2025-07-14 00:02:37,071 - DEBUG -     - 可执行: True
+2025-07-14 00:02:37,137 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_220000.csv
+2025-07-14 00:02:37,140 - INFO - 延迟压缩 5 分钟
+2025-07-14 00:02:37,227 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_220000.csv.gz, 压缩率: 81.07%
+2025-07-14 00:02:37,232 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_220000.csv
+2025-07-14 00:07:37,152 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_220000.csv.gz
+2025-07-14 00:07:37,154 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_220000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_220000.csv.gz
+2025-07-14 00:07:37,156 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_220000.csv
+2025-07-14 00:07:37,158 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_220000.csv
+2025-07-14 01:02:37,860 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_230000.csv
+2025-07-14 01:02:37,862 - INFO - 延迟压缩 5 分钟
+2025-07-14 01:02:38,556 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_230000.csv
+2025-07-14 01:02:38,558 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_230000.csv.gz
+2025-07-14 01:02:38,560 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_230000.csv -> /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_230000.csv.gz
+2025-07-14 01:02:38,563 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250713 权限详情:
+2025-07-14 01:02:38,564 - DEBUG -     - 存在: True
+2025-07-14 01:02:38,565 - DEBUG -     - 是目录: True
+2025-07-14 01:02:38,565 - DEBUG -     - 可读: True
+2025-07-14 01:02:38,566 - DEBUG -     - 可写: True
+2025-07-14 01:02:38,567 - DEBUG -     - 可执行: True
+2025-07-14 01:02:38,714 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250713/ntrip_10.0Hz_20250713_230000.csv.gz, 压缩率: 81.03%
+2025-07-14 01:02:38,718 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250713/ntrip_10.0Hz_20250713_230000.csv
+2025-07-14 01:07:37,874 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_230000.csv.gz
+2025-07-14 01:07:37,876 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_230000.csv -> /home/radxa/Temperature/zip/20250713/temperature_1Hz_20250713_230000.csv.gz
+2025-07-14 01:07:37,878 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_230000.csv
+2025-07-14 01:07:37,879 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250713/temperature_1Hz_20250713_230000.csv
+2025-07-14 02:02:39,181 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_000000.csv
+2025-07-14 02:02:39,188 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_000000.csv.gz
+2025-07-14 02:02:39,192 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_000000.csv -> /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_000000.csv.gz
+2025-07-14 02:02:39,208 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250714 权限详情:
+2025-07-14 02:02:39,209 - DEBUG -     - 存在: True
+2025-07-14 02:02:39,212 - DEBUG -     - 是目录: True
+2025-07-14 02:02:39,214 - DEBUG -     - 可读: True
+2025-07-14 02:02:39,215 - DEBUG -     - 可写: True
+2025-07-14 02:02:39,217 - DEBUG -     - 可执行: True
+2025-07-14 02:02:39,250 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_000000.csv
+2025-07-14 02:02:39,254 - INFO - 延迟压缩 5 分钟
+2025-07-14 02:02:39,356 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_000000.csv.gz, 压缩率: 81.24%
+2025-07-14 02:02:39,359 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_000000.csv
+2025-07-14 02:07:39,267 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_000000.csv.gz
+2025-07-14 02:07:39,271 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_000000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_000000.csv.gz
+2025-07-14 02:07:39,275 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_000000.csv
+2025-07-14 02:07:39,278 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_000000.csv
+2025-07-14 03:02:40,597 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_010000.csv
+2025-07-14 03:02:40,604 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_010000.csv.gz
+2025-07-14 03:02:40,607 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_010000.csv -> /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_010000.csv.gz
+2025-07-14 03:02:40,610 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250714 权限详情:
+2025-07-14 03:02:40,612 - DEBUG -     - 存在: True
+2025-07-14 03:02:40,613 - DEBUG -     - 是目录: True
+2025-07-14 03:02:40,613 - DEBUG -     - 可读: True
+2025-07-14 03:02:40,614 - DEBUG -     - 可写: True
+2025-07-14 03:02:40,615 - DEBUG -     - 可执行: True
+2025-07-14 03:02:40,759 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_010000.csv.gz, 压缩率: 81.35%
+2025-07-14 03:02:40,764 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_010000.csv
+2025-07-14 03:02:41,090 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_010000.csv
+2025-07-14 03:02:41,092 - INFO - 延迟压缩 5 分钟
+2025-07-14 03:07:41,097 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_010000.csv.gz
+2025-07-14 03:07:41,099 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_010000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_010000.csv.gz
+2025-07-14 03:07:41,101 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_010000.csv
+2025-07-14 03:07:41,103 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_010000.csv
+2025-07-14 04:02:41,136 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_020000.csv
+2025-07-14 04:02:41,139 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_020000.csv.gz
+2025-07-14 04:02:41,141 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_020000.csv -> /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_020000.csv.gz
+2025-07-14 04:02:41,145 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250714 权限详情:
+2025-07-14 04:02:41,147 - DEBUG -     - 存在: True
+2025-07-14 04:02:41,148 - DEBUG -     - 是目录: True
+2025-07-14 04:02:41,150 - DEBUG -     - 可读: True
+2025-07-14 04:02:41,152 - DEBUG -     - 可写: True
+2025-07-14 04:02:41,155 - DEBUG -     - 可执行: True
+2025-07-14 04:02:41,288 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_020000.csv.gz, 压缩率: 81.29%
+2025-07-14 04:02:41,291 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_020000.csv
+2025-07-14 04:02:41,925 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_020000.csv
+2025-07-14 04:02:41,927 - INFO - 延迟压缩 5 分钟
+2025-07-14 04:07:41,932 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_020000.csv.gz
+2025-07-14 04:07:41,936 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_020000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_020000.csv.gz
+2025-07-14 04:07:41,939 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_020000.csv
+2025-07-14 04:07:41,943 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_020000.csv
+2025-07-14 05:02:41,874 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_030000.csv
+2025-07-14 05:02:41,876 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_030000.csv.gz
+2025-07-14 05:02:41,877 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_030000.csv -> /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_030000.csv.gz
+2025-07-14 05:02:41,879 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250714 权限详情:
+2025-07-14 05:02:41,880 - DEBUG -     - 存在: True
+2025-07-14 05:02:41,880 - DEBUG -     - 是目录: True
+2025-07-14 05:02:41,881 - DEBUG -     - 可读: True
+2025-07-14 05:02:41,881 - DEBUG -     - 可写: True
+2025-07-14 05:02:41,882 - DEBUG -     - 可执行: True
+2025-07-14 05:02:41,945 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_030000.csv.gz, 压缩率: 81.41%
+2025-07-14 05:02:41,948 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_030000.csv
+2025-07-14 05:02:42,325 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_040000.csv
+2025-07-14 05:02:42,329 - INFO - 延迟压缩 5 分钟
+2025-07-14 05:07:27,302 - INFO - 处理压缩任务: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_040000.csv
+2025-07-14 05:07:27,304 - INFO - 压缩文件路径: /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_040000.csv.gz
+2025-07-14 05:07:27,305 - INFO - 开始压缩文件: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_040000.csv -> /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_040000.csv.gz
+2025-07-14 05:07:27,307 - DEBUG - 目录 /home/radxa/Ntrip/zip/20250714 权限详情:
+2025-07-14 05:07:27,308 - DEBUG -     - 存在: True
+2025-07-14 05:07:27,309 - DEBUG -     - 是目录: True
+2025-07-14 05:07:27,310 - DEBUG -     - 可读: True
+2025-07-14 05:07:27,310 - DEBUG -     - 可写: True
+2025-07-14 05:07:27,311 - DEBUG -     - 可执行: True
+2025-07-14 05:07:27,323 - INFO - 文件压缩成功: /home/radxa/Ntrip/zip/20250714/ntrip_10.0Hz_20250714_040000.csv.gz, 压缩率: 80.65%
+2025-07-14 05:07:27,326 - INFO - 已删除源文件: /home/radxa/Ntrip/csv/20250714/ntrip_10.0Hz_20250714_040000.csv
+2025-07-14 05:07:42,339 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_040000.csv.gz
+2025-07-14 05:07:42,341 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_040000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_040000.csv.gz
+2025-07-14 05:07:42,343 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_040000.csv
+2025-07-14 05:07:42,345 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_040000.csv
+2025-07-14 06:02:43,780 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_050000.csv
+2025-07-14 06:02:43,786 - INFO - 延迟压缩 5 分钟
+2025-07-14 06:07:43,797 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_050000.csv.gz
+2025-07-14 06:07:43,801 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_050000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_050000.csv.gz
+2025-07-14 06:07:43,804 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_050000.csv
+2025-07-14 06:07:43,807 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_050000.csv
+2025-07-14 07:02:44,438 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_060000.csv
+2025-07-14 07:02:44,440 - INFO - 延迟压缩 5 分钟
+2025-07-14 07:07:44,450 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_060000.csv.gz
+2025-07-14 07:07:44,453 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_060000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_060000.csv.gz
+2025-07-14 07:07:44,456 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_060000.csv
+2025-07-14 07:07:44,458 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_060000.csv
+2025-07-14 09:02:46,719 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_070000.csv
+2025-07-14 09:02:46,721 - INFO - 延迟压缩 5 分钟
+2025-07-14 09:07:46,728 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_070000.csv.gz
+2025-07-14 09:07:46,731 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_070000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_070000.csv.gz
+2025-07-14 09:07:46,734 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_070000.csv
+2025-07-14 09:07:46,737 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_070000.csv
+2025-07-14 10:02:47,256 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_080000.csv
+2025-07-14 10:02:47,261 - INFO - 延迟压缩 5 分钟
+2025-07-14 10:07:47,272 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_080000.csv.gz
+2025-07-14 10:07:47,274 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_080000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_080000.csv.gz
+2025-07-14 10:07:47,275 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_080000.csv
+2025-07-14 10:07:47,277 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_080000.csv
+2025-07-14 10:07:48,280 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_090000.csv
+2025-07-14 10:07:48,283 - INFO - 延迟压缩 5 分钟
+2025-07-14 10:12:48,297 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_090000.csv.gz
+2025-07-14 10:12:48,299 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_090000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_090000.csv.gz
+2025-07-14 10:12:48,301 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_090000.csv
+2025-07-14 10:12:48,303 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_090000.csv
+2025-07-14 10:12:49,306 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_090000.csv
+2025-07-14 10:12:49,308 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_090000.csv
+2025-07-14 12:02:52,260 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_100000.csv
+2025-07-14 12:02:52,264 - INFO - 延迟压缩 5 分钟
+2025-07-14 12:07:52,273 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_100000.csv.gz
+2025-07-14 12:07:52,275 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_100000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_100000.csv.gz
+2025-07-14 12:07:52,277 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_100000.csv
+2025-07-14 12:07:52,278 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_100000.csv
+2025-07-14 14:02:54,644 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_120000.csv
+2025-07-14 14:02:54,646 - INFO - 延迟压缩 5 分钟
+2025-07-14 14:07:54,657 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_120000.csv.gz
+2025-07-14 14:07:54,659 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_120000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_120000.csv.gz
+2025-07-14 14:07:54,661 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_120000.csv
+2025-07-14 14:07:54,663 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_120000.csv
+2025-07-14 15:02:55,273 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_130000.csv
+2025-07-14 15:02:55,276 - INFO - 延迟压缩 5 分钟
+2025-07-14 15:07:55,289 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_130000.csv.gz
+2025-07-14 15:07:55,290 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_130000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_130000.csv.gz
+2025-07-14 15:07:55,292 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_130000.csv
+2025-07-14 15:07:55,294 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_130000.csv
+2025-07-14 16:02:56,145 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_140000.csv
+2025-07-14 16:02:56,148 - INFO - 延迟压缩 5 分钟
+2025-07-14 16:07:56,160 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_140000.csv.gz
+2025-07-14 16:07:56,164 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_140000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_140000.csv.gz
+2025-07-14 16:07:56,166 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_140000.csv
+2025-07-14 16:07:56,167 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_140000.csv
+2025-07-14 17:02:57,048 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_150000.csv
+2025-07-14 17:02:57,050 - INFO - 延迟压缩 5 分钟
+2025-07-14 17:07:57,059 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_150000.csv.gz
+2025-07-14 17:07:57,062 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_150000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_150000.csv.gz
+2025-07-14 17:07:57,065 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_150000.csv
+2025-07-14 17:07:57,067 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_150000.csv
+2025-07-14 18:02:57,616 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_160000.csv
+2025-07-14 18:02:57,618 - INFO - 延迟压缩 5 分钟
+2025-07-14 18:07:57,631 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_160000.csv.gz
+2025-07-14 18:07:57,633 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_160000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_160000.csv.gz
+2025-07-14 18:07:57,635 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_160000.csv
+2025-07-14 18:07:57,637 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_160000.csv
+2025-07-14 19:02:59,587 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_170000.csv
+2025-07-14 19:02:59,590 - INFO - 延迟压缩 5 分钟
+2025-07-14 19:07:59,602 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_170000.csv.gz
+2025-07-14 19:07:59,604 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_170000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_170000.csv.gz
+2025-07-14 19:07:59,605 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_170000.csv
+2025-07-14 19:07:59,606 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_170000.csv
+2025-07-14 20:03:00,308 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_180000.csv
+2025-07-14 20:03:00,310 - INFO - 延迟压缩 5 分钟
+2025-07-14 20:08:00,321 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_180000.csv.gz
+2025-07-14 20:08:00,323 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_180000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_180000.csv.gz
+2025-07-14 20:08:00,325 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_180000.csv
+2025-07-14 20:08:00,326 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_180000.csv
+2025-07-14 21:03:01,645 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_190000.csv
+2025-07-14 21:03:01,648 - INFO - 延迟压缩 5 分钟
+2025-07-14 21:08:01,656 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_190000.csv.gz
+2025-07-14 21:08:01,660 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_190000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_190000.csv.gz
+2025-07-14 21:08:01,661 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_190000.csv
+2025-07-14 21:08:01,663 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_190000.csv
+2025-07-14 22:03:01,747 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_200000.csv
+2025-07-14 22:03:01,749 - INFO - 延迟压缩 5 分钟
+2025-07-14 22:08:01,757 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_200000.csv.gz
+2025-07-14 22:08:01,759 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_200000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_200000.csv.gz
+2025-07-14 22:08:01,760 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_200000.csv
+2025-07-14 22:08:01,762 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_200000.csv
+2025-07-14 23:03:04,688 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_210000.csv
+2025-07-14 23:03:04,692 - INFO - 延迟压缩 5 分钟
+2025-07-14 23:08:04,699 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_210000.csv.gz
+2025-07-14 23:08:04,701 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_210000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_210000.csv.gz
+2025-07-14 23:08:04,703 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_210000.csv
+2025-07-14 23:08:04,704 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_210000.csv
+2025-07-15 00:03:05,978 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_220000.csv
+2025-07-15 00:03:05,983 - INFO - 延迟压缩 5 分钟
+2025-07-15 00:08:05,992 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_220000.csv.gz
+2025-07-15 00:08:05,994 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_220000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_220000.csv.gz
+2025-07-15 00:08:05,996 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_220000.csv
+2025-07-15 00:08:05,998 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_220000.csv
+2025-07-15 01:03:06,857 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250715_000000.csv
+2025-07-15 01:03:06,860 - INFO - 延迟压缩 5 分钟
+2025-07-15 01:08:06,866 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250715_000000.csv.gz
+2025-07-15 01:08:06,868 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250715_000000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250715_000000.csv.gz
+2025-07-15 01:08:06,870 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250715_000000.csv
+2025-07-15 01:08:06,871 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250715_000000.csv
+2025-07-15 01:08:07,874 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_230000.csv
+2025-07-15 01:08:07,876 - INFO - 延迟压缩 5 分钟
+2025-07-15 01:13:07,884 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_230000.csv.gz
+2025-07-15 01:13:07,885 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_230000.csv -> /home/radxa/Temperature/zip/20250714/temperature_1Hz_20250714_230000.csv.gz
+2025-07-15 01:13:07,887 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_230000.csv
+2025-07-15 01:13:07,888 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_230000.csv
+2025-07-15 01:13:08,891 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_230000.csv
+2025-07-15 01:13:08,894 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250714/temperature_1Hz_20250714_230000.csv
+2025-07-15 02:03:07,506 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_000000.csv
+2025-07-15 02:03:07,509 - INFO - 延迟压缩 5 分钟
+2025-07-15 02:08:07,520 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_000000.csv.gz
+2025-07-15 02:08:07,522 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_000000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_000000.csv.gz
+2025-07-15 02:08:07,523 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_000000.csv
+2025-07-15 02:08:07,525 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_000000.csv
+2025-07-15 03:03:08,730 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_010000.csv
+2025-07-15 03:03:08,735 - INFO - 延迟压缩 5 分钟
+2025-07-15 03:08:08,741 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_010000.csv.gz
+2025-07-15 03:08:08,743 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_010000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_010000.csv.gz
+2025-07-15 03:08:08,744 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_010000.csv
+2025-07-15 03:08:08,746 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_010000.csv
+2025-07-15 04:03:09,477 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_030000.csv
+2025-07-15 04:03:09,479 - INFO - 延迟压缩 5 分钟
+2025-07-15 04:08:09,490 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_030000.csv.gz
+2025-07-15 04:08:09,492 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_030000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_030000.csv.gz
+2025-07-15 04:08:09,494 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_030000.csv
+2025-07-15 04:08:09,496 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_030000.csv
+2025-07-15 04:08:10,499 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_020000.csv
+2025-07-15 04:08:10,501 - INFO - 延迟压缩 5 分钟
+2025-07-15 04:13:10,514 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_020000.csv.gz
+2025-07-15 04:13:10,517 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_020000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_020000.csv.gz
+2025-07-15 04:13:10,521 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_020000.csv
+2025-07-15 04:13:10,524 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_020000.csv
+2025-07-15 04:13:11,529 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_020000.csv
+2025-07-15 04:13:11,534 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_020000.csv
+2025-07-15 06:03:11,555 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_040000.csv
+2025-07-15 06:03:11,560 - INFO - 延迟压缩 5 分钟
+2025-07-15 06:08:11,567 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_040000.csv.gz
+2025-07-15 06:08:11,569 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_040000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_040000.csv.gz
+2025-07-15 06:08:11,571 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_040000.csv
+2025-07-15 06:08:11,572 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_040000.csv
+2025-07-15 07:03:11,776 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_050000.csv
+2025-07-15 07:03:11,780 - INFO - 延迟压缩 5 分钟
+2025-07-15 07:08:11,792 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_050000.csv.gz
+2025-07-15 07:08:11,794 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_050000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_050000.csv.gz
+2025-07-15 07:08:11,795 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_050000.csv
+2025-07-15 07:08:11,799 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_050000.csv
+2025-07-15 07:08:12,803 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_060000.csv
+2025-07-15 07:08:12,806 - INFO - 延迟压缩 5 分钟
+2025-07-15 07:13:12,819 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_060000.csv.gz
+2025-07-15 07:13:12,820 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_060000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_060000.csv.gz
+2025-07-15 07:13:12,822 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_060000.csv
+2025-07-15 07:13:12,823 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_060000.csv
+2025-07-15 07:13:13,826 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_060000.csv
+2025-07-15 07:13:13,828 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_060000.csv
+2025-07-15 09:03:14,657 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_070000.csv
+2025-07-15 09:03:14,660 - INFO - 延迟压缩 5 分钟
+2025-07-15 09:08:14,675 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_070000.csv.gz
+2025-07-15 09:08:15,940 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_070000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_070000.csv.gz
+2025-07-15 09:08:15,960 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_070000.csv
+2025-07-15 09:08:15,962 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_070000.csv
+2025-07-15 10:03:17,882 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_080000.csv
+2025-07-15 10:03:17,884 - INFO - 延迟压缩 5 分钟
+2025-07-15 10:08:17,896 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_080000.csv.gz
+2025-07-15 10:08:17,900 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_080000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_080000.csv.gz
+2025-07-15 10:08:17,902 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_080000.csv
+2025-07-15 10:08:17,903 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_080000.csv
+2025-07-15 11:03:18,098 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_090000.csv
+2025-07-15 11:03:18,101 - INFO - 延迟压缩 5 分钟
+2025-07-15 11:08:18,107 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_090000.csv.gz
+2025-07-15 11:08:18,110 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_090000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_090000.csv.gz
+2025-07-15 11:08:18,113 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_090000.csv
+2025-07-15 11:08:18,116 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_090000.csv
+2025-07-15 12:03:19,887 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_100000.csv
+2025-07-15 12:03:19,893 - INFO - 延迟压缩 5 分钟
+2025-07-15 12:08:19,901 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_100000.csv.gz
+2025-07-15 12:08:19,905 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_100000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_100000.csv.gz
+2025-07-15 12:08:19,909 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_100000.csv
+2025-07-15 12:08:19,912 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_100000.csv
+2025-07-15 14:03:21,669 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_120000.csv
+2025-07-15 14:03:21,698 - INFO - 延迟压缩 5 分钟
+2025-07-15 14:08:21,713 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_120000.csv.gz
+2025-07-15 14:08:21,715 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_120000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_120000.csv.gz
+2025-07-15 14:08:21,717 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_120000.csv
+2025-07-15 14:08:21,719 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_120000.csv
+2025-07-15 15:03:22,486 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_130000.csv
+2025-07-15 15:03:22,488 - INFO - 延迟压缩 5 分钟
+2025-07-15 15:08:22,501 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_130000.csv.gz
+2025-07-15 15:08:22,504 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_130000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_130000.csv.gz
+2025-07-15 15:08:22,512 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_130000.csv
+2025-07-15 15:08:22,514 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_130000.csv
+2025-07-15 16:03:23,217 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_140000.csv
+2025-07-15 16:03:23,219 - INFO - 延迟压缩 5 分钟
+2025-07-15 16:08:23,231 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_140000.csv.gz
+2025-07-15 16:08:23,234 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_140000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_140000.csv.gz
+2025-07-15 16:08:23,237 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_140000.csv
+2025-07-15 16:08:23,239 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_140000.csv
+2025-07-15 17:03:24,250 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_150000.csv
+2025-07-15 17:03:24,255 - INFO - 延迟压缩 5 分钟
+2025-07-15 17:08:24,262 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_150000.csv.gz
+2025-07-15 17:08:24,265 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_150000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_150000.csv.gz
+2025-07-15 17:08:24,269 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_150000.csv
+2025-07-15 17:08:24,272 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_150000.csv
+2025-07-15 18:03:24,924 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_160000.csv
+2025-07-15 18:03:24,926 - INFO - 延迟压缩 5 分钟
+2025-07-15 18:08:24,932 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_160000.csv.gz
+2025-07-15 18:08:24,934 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_160000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_160000.csv.gz
+2025-07-15 18:08:24,936 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_160000.csv
+2025-07-15 18:08:24,937 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_160000.csv
+2025-07-15 20:03:26,933 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_180000.csv
+2025-07-15 20:03:26,935 - INFO - 延迟压缩 5 分钟
+2025-07-15 20:08:26,946 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_180000.csv.gz
+2025-07-15 20:08:26,949 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_180000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_180000.csv.gz
+2025-07-15 20:08:26,952 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_180000.csv
+2025-07-15 20:08:26,954 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_180000.csv
+2025-07-15 21:03:27,954 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_190000.csv
+2025-07-15 21:03:27,957 - INFO - 延迟压缩 5 分钟
+2025-07-15 21:08:27,968 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_190000.csv.gz
+2025-07-15 21:08:27,970 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_190000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_190000.csv.gz
+2025-07-15 21:08:27,972 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_190000.csv
+2025-07-15 21:08:27,973 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_190000.csv
+2025-07-15 22:03:28,622 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_200000.csv
+2025-07-15 22:03:28,624 - INFO - 延迟压缩 5 分钟
+2025-07-15 22:08:28,631 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_200000.csv.gz
+2025-07-15 22:08:28,633 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_200000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_200000.csv.gz
+2025-07-15 22:08:28,635 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_200000.csv
+2025-07-15 22:08:28,637 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_200000.csv
+2025-07-15 23:03:30,251 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_210000.csv
+2025-07-15 23:03:30,253 - INFO - 延迟压缩 5 分钟
+2025-07-15 23:08:30,263 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_210000.csv.gz
+2025-07-15 23:08:32,126 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_210000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_210000.csv.gz
+2025-07-15 23:08:32,133 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_210000.csv
+2025-07-15 23:08:32,136 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_210000.csv
+2025-07-15 23:08:33,141 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_220000.csv
+2025-07-15 23:08:33,143 - INFO - 延迟压缩 5 分钟
+2025-07-15 23:13:33,151 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_220000.csv.gz
+2025-07-15 23:13:33,154 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_220000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_220000.csv.gz
+2025-07-15 23:13:33,155 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_220000.csv
+2025-07-15 23:13:33,157 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_220000.csv
+2025-07-15 23:13:34,160 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_220000.csv
+2025-07-15 23:13:34,169 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_220000.csv
+2025-07-16 00:03:33,150 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_230000.csv
+2025-07-16 00:03:33,153 - INFO - 延迟压缩 5 分钟
+2025-07-16 00:08:33,160 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_230000.csv.gz
+2025-07-16 00:08:33,162 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_230000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250715_230000.csv.gz
+2025-07-16 00:08:33,163 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_230000.csv
+2025-07-16 00:08:33,165 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250715_230000.csv
+2025-07-16 01:03:34,897 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250716_000000.csv
+2025-07-16 01:03:34,899 - INFO - 延迟压缩 5 分钟
+2025-07-16 01:08:34,907 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250716_000000.csv.gz
+2025-07-16 01:08:34,909 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250716_000000.csv -> /home/radxa/Temperature/zip/20250715/temperature_1Hz_20250716_000000.csv.gz
+2025-07-16 01:08:34,911 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250716_000000.csv
+2025-07-16 01:08:34,912 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250715/temperature_1Hz_20250716_000000.csv
+2025-07-16 02:03:35,899 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_010000.csv
+2025-07-16 02:03:35,905 - INFO - 延迟压缩 5 分钟
+2025-07-16 02:08:35,916 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_010000.csv.gz
+2025-07-16 02:08:35,918 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_010000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_010000.csv.gz
+2025-07-16 02:08:35,920 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_010000.csv
+2025-07-16 02:08:35,921 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_010000.csv
+2025-07-16 04:03:37,971 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_020000.csv
+2025-07-16 04:03:37,975 - INFO - 延迟压缩 5 分钟
+2025-07-16 04:08:37,982 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_020000.csv.gz
+2025-07-16 04:08:37,984 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_020000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_020000.csv.gz
+2025-07-16 04:08:37,986 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_020000.csv
+2025-07-16 04:08:37,987 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_020000.csv
+2025-07-16 05:03:38,681 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_040000.csv
+2025-07-16 05:03:38,685 - INFO - 延迟压缩 5 分钟
+2025-07-16 05:08:38,696 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_040000.csv.gz
+2025-07-16 05:08:38,698 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_040000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_040000.csv.gz
+2025-07-16 05:08:38,700 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_040000.csv
+2025-07-16 05:08:38,701 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_040000.csv
+2025-07-16 05:08:39,705 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_030000.csv
+2025-07-16 05:08:39,707 - INFO - 延迟压缩 5 分钟
+2025-07-16 05:13:39,718 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_030000.csv.gz
+2025-07-16 05:13:39,721 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_030000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_030000.csv.gz
+2025-07-16 05:13:39,725 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_030000.csv
+2025-07-16 05:13:39,728 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_030000.csv
+2025-07-16 05:13:40,733 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_030000.csv
+2025-07-16 05:13:40,735 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_030000.csv
+2025-07-16 07:03:40,764 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_050000.csv
+2025-07-16 07:03:40,766 - INFO - 延迟压缩 5 分钟
+2025-07-16 07:08:40,779 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_050000.csv.gz
+2025-07-16 07:08:40,782 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_050000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_050000.csv.gz
+2025-07-16 07:08:40,788 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_050000.csv
+2025-07-16 07:08:40,791 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_050000.csv
+2025-07-16 08:03:41,844 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_060000.csv
+2025-07-16 08:03:41,846 - INFO - 延迟压缩 5 分钟
+2025-07-16 08:08:41,854 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_060000.csv.gz
+2025-07-16 08:08:41,858 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_060000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_060000.csv.gz
+2025-07-16 08:08:41,862 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_060000.csv
+2025-07-16 08:08:41,865 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_060000.csv
+2025-07-16 09:03:43,259 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_070000.csv
+2025-07-16 09:03:43,261 - INFO - 延迟压缩 5 分钟
+2025-07-16 09:08:43,271 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_070000.csv.gz
+2025-07-16 09:08:43,274 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_070000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_070000.csv.gz
+2025-07-16 09:08:43,275 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_070000.csv
+2025-07-16 09:08:43,277 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_070000.csv
+2025-07-16 11:03:44,968 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_090000.csv
+2025-07-16 11:03:44,974 - INFO - 延迟压缩 5 分钟
+2025-07-16 11:08:44,986 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_090000.csv.gz
+2025-07-16 11:08:44,988 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_090000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_090000.csv.gz
+2025-07-16 11:08:44,990 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_090000.csv
+2025-07-16 11:08:44,992 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_090000.csv
+2025-07-16 12:03:45,460 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_100000.csv
+2025-07-16 12:03:45,462 - INFO - 延迟压缩 5 分钟
+2025-07-16 12:08:45,469 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_100000.csv.gz
+2025-07-16 12:08:45,473 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_100000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_100000.csv.gz
+2025-07-16 12:08:45,475 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_100000.csv
+2025-07-16 12:08:45,477 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_100000.csv
+2025-07-16 13:03:47,896 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_110000.csv
+2025-07-16 13:03:47,899 - INFO - 延迟压缩 5 分钟
+2025-07-16 13:08:47,906 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_110000.csv.gz
+2025-07-16 13:08:47,909 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_110000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_110000.csv.gz
+2025-07-16 13:08:47,912 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_110000.csv
+2025-07-16 13:08:47,914 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_110000.csv
+2025-07-16 14:03:48,557 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_120000.csv
+2025-07-16 14:03:48,559 - INFO - 延迟压缩 5 分钟
+2025-07-16 14:08:48,571 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_120000.csv.gz
+2025-07-16 14:08:48,574 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_120000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_120000.csv.gz
+2025-07-16 14:08:48,577 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_120000.csv
+2025-07-16 14:08:48,580 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_120000.csv
+2025-07-16 15:03:49,573 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_130000.csv
+2025-07-16 15:03:49,575 - INFO - 延迟压缩 5 分钟
+2025-07-16 15:08:49,589 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_130000.csv.gz
+2025-07-16 15:08:49,593 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_130000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_130000.csv.gz
+2025-07-16 15:08:49,597 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_130000.csv
+2025-07-16 15:08:49,600 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_130000.csv
+2025-07-16 15:08:50,604 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_140000.csv
+2025-07-16 15:08:50,607 - INFO - 延迟压缩 5 分钟
+2025-07-16 15:13:50,615 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_140000.csv.gz
+2025-07-16 15:13:50,617 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_140000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_140000.csv.gz
+2025-07-16 15:13:50,619 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_140000.csv
+2025-07-16 15:13:50,620 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_140000.csv
+2025-07-16 15:13:51,624 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_140000.csv
+2025-07-16 15:13:51,628 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_140000.csv
+2025-07-16 17:03:51,738 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_150000.csv
+2025-07-16 17:03:51,742 - INFO - 延迟压缩 5 分钟
+2025-07-16 17:08:51,753 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_150000.csv.gz
+2025-07-16 17:08:51,757 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_150000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_150000.csv.gz
+2025-07-16 17:08:51,761 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_150000.csv
+2025-07-16 17:08:51,764 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_150000.csv
+2025-07-16 18:03:53,319 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_160000.csv
+2025-07-16 18:03:53,324 - INFO - 延迟压缩 5 分钟
+2025-07-16 18:08:53,330 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_160000.csv.gz
+2025-07-16 18:08:53,332 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_160000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_160000.csv.gz
+2025-07-16 18:08:53,334 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_160000.csv
+2025-07-16 18:08:53,336 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_160000.csv
+2025-07-16 18:08:54,339 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_170000.csv
+2025-07-16 18:08:54,342 - INFO - 延迟压缩 5 分钟
+2025-07-16 18:13:54,353 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_170000.csv.gz
+2025-07-16 18:13:54,360 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_170000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_170000.csv.gz
+2025-07-16 18:13:54,363 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_170000.csv
+2025-07-16 18:13:54,365 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_170000.csv
+2025-07-16 18:13:55,370 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_170000.csv
+2025-07-16 18:13:55,372 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_170000.csv
+2025-07-16 19:03:55,199 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_180000.csv
+2025-07-16 19:03:55,201 - INFO - 延迟压缩 5 分钟
+2025-07-16 19:08:55,206 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_180000.csv.gz
+2025-07-16 19:08:55,208 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_180000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_180000.csv.gz
+2025-07-16 19:08:55,210 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_180000.csv
+2025-07-16 19:08:55,212 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_180000.csv
+2025-07-16 20:03:56,429 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_190000.csv
+2025-07-16 20:03:56,432 - INFO - 延迟压缩 5 分钟
+2025-07-16 20:08:56,444 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_190000.csv.gz
+2025-07-16 20:08:56,448 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_190000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_190000.csv.gz
+2025-07-16 20:08:56,451 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_190000.csv
+2025-07-16 20:08:56,454 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_190000.csv
+2025-07-16 22:03:58,735 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_200000.csv
+2025-07-16 22:03:58,740 - INFO - 延迟压缩 5 分钟
+2025-07-16 22:08:58,745 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_200000.csv.gz
+2025-07-16 22:08:58,747 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_200000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_200000.csv.gz
+2025-07-16 22:08:58,749 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_200000.csv
+2025-07-16 22:08:58,750 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_200000.csv
+2025-07-16 23:04:00,134 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_210000.csv
+2025-07-16 23:04:00,138 - INFO - 延迟压缩 5 分钟
+2025-07-16 23:09:00,146 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_210000.csv.gz
+2025-07-16 23:09:00,149 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_210000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_210000.csv.gz
+2025-07-16 23:09:00,152 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_210000.csv
+2025-07-16 23:09:00,154 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_210000.csv
+2025-07-17 00:04:01,282 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_220000.csv
+2025-07-17 00:04:01,284 - INFO - 延迟压缩 5 分钟
+2025-07-17 00:09:01,294 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_220000.csv.gz
+2025-07-17 00:09:01,297 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_220000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_220000.csv.gz
+2025-07-17 00:09:01,300 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_220000.csv
+2025-07-17 00:09:01,302 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_220000.csv
+2025-07-17 01:04:02,397 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_230000.csv
+2025-07-17 01:04:02,399 - INFO - 延迟压缩 5 分钟
+2025-07-17 01:09:02,405 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_230000.csv.gz
+2025-07-17 01:09:02,407 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_230000.csv -> /home/radxa/Temperature/zip/20250716/temperature_1Hz_20250716_230000.csv.gz
+2025-07-17 01:09:02,409 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_230000.csv
+2025-07-17 01:09:02,410 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250716/temperature_1Hz_20250716_230000.csv
+2025-07-17 02:04:03,065 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_000000.csv
+2025-07-17 02:04:03,067 - INFO - 延迟压缩 5 分钟
+2025-07-17 02:09:03,074 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_000000.csv.gz
+2025-07-17 02:09:03,077 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_000000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_000000.csv.gz
+2025-07-17 02:09:03,080 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_000000.csv
+2025-07-17 02:09:03,082 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_000000.csv
+2025-07-17 03:04:04,256 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_010000.csv
+2025-07-17 03:04:04,260 - INFO - 延迟压缩 5 分钟
+2025-07-17 03:09:04,271 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_010000.csv.gz
+2025-07-17 03:09:04,274 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_010000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_010000.csv.gz
+2025-07-17 03:09:04,277 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_010000.csv
+2025-07-17 03:09:04,279 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_010000.csv
+2025-07-17 04:04:05,617 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_030000.csv
+2025-07-17 04:04:05,621 - INFO - 延迟压缩 5 分钟
+2025-07-17 04:09:05,634 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_030000.csv.gz
+2025-07-17 04:09:05,638 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_030000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_030000.csv.gz
+2025-07-17 04:09:05,641 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_030000.csv
+2025-07-17 04:09:05,644 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_030000.csv
+2025-07-17 06:04:07,920 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_040000.csv
+2025-07-17 06:04:07,924 - INFO - 延迟压缩 5 分钟
+2025-07-17 06:09:07,931 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_040000.csv.gz
+2025-07-17 06:09:07,933 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_040000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_040000.csv.gz
+2025-07-17 06:09:07,934 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_040000.csv
+2025-07-17 06:09:07,936 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_040000.csv
+2025-07-17 07:04:08,437 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_050000.csv
+2025-07-17 07:04:08,440 - INFO - 延迟压缩 5 分钟
+2025-07-17 07:09:08,449 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_050000.csv.gz
+2025-07-17 07:09:08,455 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_050000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_050000.csv.gz
+2025-07-17 07:09:08,460 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_050000.csv
+2025-07-17 07:09:08,463 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_050000.csv
+2025-07-17 08:04:10,176 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_060000.csv
+2025-07-17 08:04:10,181 - INFO - 延迟压缩 5 分钟
+2025-07-17 08:09:10,189 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_060000.csv.gz
+2025-07-17 08:09:10,190 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_060000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_060000.csv.gz
+2025-07-17 08:09:10,192 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_060000.csv
+2025-07-17 08:09:10,193 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_060000.csv
+2025-07-17 09:04:10,624 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_080000.csv
+2025-07-17 09:04:10,628 - INFO - 延迟压缩 5 分钟
+2025-07-17 09:09:10,639 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_080000.csv.gz
+2025-07-17 09:09:10,643 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_080000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_080000.csv.gz
+2025-07-17 09:09:10,646 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_080000.csv
+2025-07-17 09:09:10,649 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_080000.csv
+2025-07-17 09:09:11,653 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_070000.csv
+2025-07-17 09:09:11,656 - INFO - 延迟压缩 5 分钟
+2025-07-17 09:14:11,666 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_070000.csv.gz
+2025-07-17 09:14:11,668 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_070000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_070000.csv.gz
+2025-07-17 09:14:11,670 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_070000.csv
+2025-07-17 09:14:11,672 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_070000.csv
+2025-07-17 09:14:12,674 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_070000.csv
+2025-07-17 09:14:12,676 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_070000.csv
+2025-07-17 11:04:12,844 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_090000.csv
+2025-07-17 11:04:12,846 - INFO - 延迟压缩 5 分钟
+2025-07-17 11:09:12,855 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_090000.csv.gz
+2025-07-17 11:09:12,857 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_090000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_090000.csv.gz
+2025-07-17 11:09:12,858 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_090000.csv
+2025-07-17 11:09:12,860 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_090000.csv
+2025-07-17 12:04:13,491 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_100000.csv
+2025-07-17 12:04:13,494 - INFO - 延迟压缩 5 分钟
+2025-07-17 12:09:13,502 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_100000.csv.gz
+2025-07-17 12:09:13,509 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_100000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_100000.csv.gz
+2025-07-17 12:09:13,513 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_100000.csv
+2025-07-17 12:09:13,519 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_100000.csv
+2025-07-17 13:04:14,846 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_120000.csv
+2025-07-17 13:04:14,850 - INFO - 延迟压缩 5 分钟
+2025-07-17 13:09:14,858 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_120000.csv.gz
+2025-07-17 13:09:14,862 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_120000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_120000.csv.gz
+2025-07-17 13:09:14,865 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_120000.csv
+2025-07-17 13:09:14,869 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_120000.csv
+2025-07-17 13:09:15,874 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_110000.csv
+2025-07-17 13:09:15,876 - INFO - 延迟压缩 5 分钟
+2025-07-17 13:14:15,886 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_110000.csv.gz
+2025-07-17 13:14:15,888 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_110000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_110000.csv.gz
+2025-07-17 13:14:15,890 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_110000.csv
+2025-07-17 13:14:15,891 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_110000.csv
+2025-07-17 13:14:16,894 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_110000.csv
+2025-07-17 13:14:16,897 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_110000.csv
+2025-07-17 15:04:16,606 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_130000.csv
+2025-07-17 15:04:18,665 - INFO - 延迟压缩 5 分钟
+2025-07-17 15:09:18,694 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_130000.csv.gz
+2025-07-17 15:09:18,696 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_130000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_130000.csv.gz
+2025-07-17 15:09:18,698 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_130000.csv
+2025-07-17 15:09:18,700 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_130000.csv
+2025-07-17 16:04:18,179 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_140000.csv
+2025-07-17 16:04:18,183 - INFO - 延迟压缩 5 分钟
+2025-07-17 16:09:18,193 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_140000.csv.gz
+2025-07-17 16:09:18,195 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_140000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_140000.csv.gz
+2025-07-17 16:09:18,197 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_140000.csv
+2025-07-17 16:09:18,198 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_140000.csv
+2025-07-17 17:04:19,502 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_150000.csv
+2025-07-17 17:04:19,504 - INFO - 延迟压缩 5 分钟
+2025-07-17 17:09:19,512 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_150000.csv.gz
+2025-07-17 17:09:19,514 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_150000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_150000.csv.gz
+2025-07-17 17:09:19,516 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_150000.csv
+2025-07-17 17:09:19,517 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_150000.csv
+2025-07-17 18:04:19,813 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_160000.csv
+2025-07-17 18:04:19,816 - INFO - 延迟压缩 5 分钟
+2025-07-17 18:09:19,822 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_160000.csv.gz
+2025-07-17 18:09:19,825 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_160000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_160000.csv.gz
+2025-07-17 18:09:19,828 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_160000.csv
+2025-07-17 18:09:19,830 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_160000.csv
+2025-07-17 19:04:21,352 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_170000.csv
+2025-07-17 19:04:21,354 - INFO - 延迟压缩 5 分钟
+2025-07-17 19:09:21,358 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_170000.csv.gz
+2025-07-17 19:09:21,360 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_170000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_170000.csv.gz
+2025-07-17 19:09:21,362 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_170000.csv
+2025-07-17 19:09:21,363 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_170000.csv
+2025-07-17 20:04:21,867 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_180000.csv
+2025-07-17 20:04:21,873 - INFO - 延迟压缩 5 分钟
+2025-07-17 20:09:21,882 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_180000.csv.gz
+2025-07-17 20:09:21,884 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_180000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_180000.csv.gz
+2025-07-17 20:09:21,885 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_180000.csv
+2025-07-17 20:09:21,887 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_180000.csv
+2025-07-17 20:09:22,890 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_190000.csv
+2025-07-17 20:09:22,894 - INFO - 延迟压缩 5 分钟
+2025-07-17 20:14:22,901 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_190000.csv.gz
+2025-07-17 20:14:22,903 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_190000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_190000.csv.gz
+2025-07-17 20:14:22,905 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_190000.csv
+2025-07-17 20:14:22,907 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_190000.csv
+2025-07-17 20:14:23,909 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_190000.csv
+2025-07-17 20:14:23,912 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_190000.csv
+2025-07-17 22:04:24,472 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_200000.csv
+2025-07-17 22:04:24,474 - INFO - 延迟压缩 5 分钟
+2025-07-17 22:09:24,480 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_200000.csv.gz
+2025-07-17 22:09:24,483 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_200000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_200000.csv.gz
+2025-07-17 22:09:24,484 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_200000.csv
+2025-07-17 22:09:24,486 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_200000.csv
+2025-07-17 23:04:24,934 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_210000.csv
+2025-07-17 23:04:24,938 - INFO - 延迟压缩 5 分钟
+2025-07-17 23:09:24,951 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_210000.csv.gz
+2025-07-17 23:09:24,954 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_210000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_210000.csv.gz
+2025-07-17 23:09:24,956 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_210000.csv
+2025-07-17 23:09:24,958 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_210000.csv
+2025-07-18 01:04:27,474 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_230000.csv
+2025-07-18 01:04:27,483 - INFO - 延迟压缩 5 分钟
+2025-07-18 01:09:27,493 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_230000.csv.gz
+2025-07-18 01:09:27,502 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_230000.csv -> /home/radxa/Temperature/zip/20250717/temperature_1Hz_20250717_230000.csv.gz
+2025-07-18 01:09:27,506 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_230000.csv
+2025-07-18 01:09:27,509 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250717/temperature_1Hz_20250717_230000.csv
+2025-07-18 02:04:28,179 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_000000.csv
+2025-07-18 02:04:28,182 - INFO - 延迟压缩 5 分钟
+2025-07-18 02:09:28,187 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_000000.csv.gz
+2025-07-18 02:09:28,189 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_000000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_000000.csv.gz
+2025-07-18 02:09:28,190 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_000000.csv
+2025-07-18 02:09:28,192 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_000000.csv
+2025-07-18 03:04:29,462 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_010000.csv
+2025-07-18 03:04:29,465 - INFO - 延迟压缩 5 分钟
+2025-07-18 03:09:29,475 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_010000.csv.gz
+2025-07-18 03:09:29,477 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_010000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_010000.csv.gz
+2025-07-18 03:09:29,479 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_010000.csv
+2025-07-18 03:09:29,480 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_010000.csv
+2025-07-18 04:04:29,711 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_020000.csv
+2025-07-18 04:04:29,713 - INFO - 延迟压缩 5 分钟
+2025-07-18 04:09:29,724 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_020000.csv.gz
+2025-07-18 04:09:29,725 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_020000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_020000.csv.gz
+2025-07-18 04:09:29,727 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_020000.csv
+2025-07-18 04:09:29,728 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_020000.csv
+2025-07-18 05:04:31,721 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_030000.csv
+2025-07-18 05:04:31,723 - INFO - 延迟压缩 5 分钟
+2025-07-18 05:09:31,734 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_030000.csv.gz
+2025-07-18 05:09:31,736 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_030000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_030000.csv.gz
+2025-07-18 05:09:31,738 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_030000.csv
+2025-07-18 05:09:31,739 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_030000.csv
+2025-07-18 06:04:32,381 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_040000.csv
+2025-07-18 06:04:32,385 - INFO - 延迟压缩 5 分钟
+2025-07-18 06:09:32,396 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_040000.csv.gz
+2025-07-18 06:09:32,399 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_040000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_040000.csv.gz
+2025-07-18 06:09:32,402 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_040000.csv
+2025-07-18 06:09:32,404 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_040000.csv
+2025-07-18 07:04:33,667 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_050000.csv
+2025-07-18 07:04:33,672 - INFO - 延迟压缩 5 分钟
+2025-07-18 07:09:33,681 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_050000.csv.gz
+2025-07-18 07:09:33,685 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_050000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_050000.csv.gz
+2025-07-18 07:09:33,687 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_050000.csv
+2025-07-18 07:09:33,690 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_050000.csv
+2025-07-18 09:04:35,776 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_070000.csv
+2025-07-18 09:04:35,778 - INFO - 延迟压缩 5 分钟
+2025-07-18 09:09:35,787 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_070000.csv.gz
+2025-07-18 09:09:35,790 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_070000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_070000.csv.gz
+2025-07-18 09:09:35,791 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_070000.csv
+2025-07-18 09:09:35,793 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_070000.csv
+2025-07-18 09:09:36,795 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_080000.csv
+2025-07-18 09:09:36,797 - INFO - 延迟压缩 5 分钟
+2025-07-18 09:14:36,806 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_080000.csv.gz
+2025-07-18 09:14:36,810 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_080000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_080000.csv.gz
+2025-07-18 09:14:36,814 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_080000.csv
+2025-07-18 09:14:36,817 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_080000.csv
+2025-07-18 09:14:37,821 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_080000.csv
+2025-07-18 09:14:37,824 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_080000.csv
+2025-07-18 10:04:36,976 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_090000.csv
+2025-07-18 10:04:36,979 - INFO - 延迟压缩 5 分钟
+2025-07-18 10:09:36,989 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_090000.csv.gz
+2025-07-18 10:09:36,991 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_090000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_090000.csv.gz
+2025-07-18 10:09:36,992 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_090000.csv
+2025-07-18 10:09:36,994 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_090000.csv
+2025-07-18 12:04:39,090 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_100000.csv
+2025-07-18 12:04:39,094 - INFO - 延迟压缩 5 分钟
+2025-07-18 12:09:39,100 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_100000.csv.gz
+2025-07-18 12:09:39,102 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_100000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_100000.csv.gz
+2025-07-18 12:09:39,104 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_100000.csv
+2025-07-18 12:09:39,105 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_100000.csv
+2025-07-18 13:04:39,830 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_110000.csv
+2025-07-18 13:04:39,832 - INFO - 延迟压缩 5 分钟
+2025-07-18 13:09:39,843 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_110000.csv.gz
+2025-07-18 13:09:39,845 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_110000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_110000.csv.gz
+2025-07-18 13:09:39,847 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_110000.csv
+2025-07-18 13:09:39,849 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_110000.csv
+2025-07-18 14:04:41,147 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_120000.csv
+2025-07-18 14:04:41,153 - INFO - 延迟压缩 5 分钟
+2025-07-18 14:09:41,166 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_120000.csv.gz
+2025-07-18 14:09:41,169 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_120000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_120000.csv.gz
+2025-07-18 14:09:41,171 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_120000.csv
+2025-07-18 14:09:41,173 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_120000.csv
+2025-07-18 16:04:43,860 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_140000.csv
+2025-07-18 16:04:43,862 - INFO - 延迟压缩 5 分钟
+2025-07-18 16:09:43,870 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_140000.csv.gz
+2025-07-18 16:09:43,872 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_140000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_140000.csv.gz
+2025-07-18 16:09:43,874 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_140000.csv
+2025-07-18 16:09:43,875 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_140000.csv
+2025-07-18 17:04:44,694 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_150000.csv
+2025-07-18 17:04:44,696 - INFO - 延迟压缩 5 分钟
+2025-07-18 17:09:44,708 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_150000.csv.gz
+2025-07-18 17:09:44,710 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_150000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_150000.csv.gz
+2025-07-18 17:09:44,711 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_150000.csv
+2025-07-18 17:09:44,713 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_150000.csv
+2025-07-18 18:04:44,882 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_160000.csv
+2025-07-18 18:04:44,886 - INFO - 延迟压缩 5 分钟
+2025-07-18 18:09:44,893 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_160000.csv.gz
+2025-07-18 18:09:44,897 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_160000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_160000.csv.gz
+2025-07-18 18:09:44,899 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_160000.csv
+2025-07-18 18:09:44,902 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_160000.csv
+2025-07-18 19:04:46,040 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_170000.csv
+2025-07-18 19:04:46,043 - INFO - 延迟压缩 5 分钟
+2025-07-18 19:09:46,048 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_170000.csv.gz
+2025-07-18 19:09:46,050 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_170000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_170000.csv.gz
+2025-07-18 19:09:46,051 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_170000.csv
+2025-07-18 19:09:46,053 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_170000.csv
+2025-07-18 20:04:46,953 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_180000.csv
+2025-07-18 20:04:46,957 - INFO - 延迟压缩 5 分钟
+2025-07-18 20:09:46,965 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_180000.csv.gz
+2025-07-18 20:09:46,967 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_180000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_180000.csv.gz
+2025-07-18 20:09:46,970 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_180000.csv
+2025-07-18 20:09:46,973 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_180000.csv
+2025-07-18 21:04:48,670 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_190000.csv
+2025-07-18 21:04:48,672 - INFO - 延迟压缩 5 分钟
+2025-07-18 21:09:48,679 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_190000.csv.gz
+2025-07-18 21:09:48,683 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_190000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_190000.csv.gz
+2025-07-18 21:09:48,687 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_190000.csv
+2025-07-18 21:09:48,690 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_190000.csv
+2025-07-18 22:04:49,249 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_200000.csv
+2025-07-18 22:04:49,252 - INFO - 延迟压缩 5 分钟
+2025-07-18 22:09:49,261 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_200000.csv.gz
+2025-07-18 22:09:49,263 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_200000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_200000.csv.gz
+2025-07-18 22:09:49,265 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_200000.csv
+2025-07-18 22:09:49,266 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_200000.csv
+2025-07-18 23:04:49,632 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_220000.csv
+2025-07-18 23:04:49,635 - INFO - 延迟压缩 5 分钟
+2025-07-18 23:09:49,641 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_220000.csv.gz
+2025-07-18 23:09:49,643 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_220000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_220000.csv.gz
+2025-07-18 23:09:49,645 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_220000.csv
+2025-07-18 23:09:49,646 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_220000.csv
+2025-07-19 01:04:51,905 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_230000.csv
+2025-07-19 01:04:51,910 - INFO - 延迟压缩 5 分钟
+2025-07-19 01:09:51,917 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_230000.csv.gz
+2025-07-19 01:09:51,919 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_230000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250718_230000.csv.gz
+2025-07-19 01:09:51,921 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_230000.csv
+2025-07-19 01:09:51,922 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250718_230000.csv
+2025-07-19 01:09:52,925 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250719_000000.csv
+2025-07-19 01:09:52,928 - INFO - 延迟压缩 5 分钟
+2025-07-19 01:14:52,937 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250719_000000.csv.gz
+2025-07-19 01:14:52,939 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250719_000000.csv -> /home/radxa/Temperature/zip/20250718/temperature_1Hz_20250719_000000.csv.gz
+2025-07-19 01:14:52,941 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250719_000000.csv
+2025-07-19 01:14:52,944 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250719_000000.csv
+2025-07-19 01:14:53,951 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250719_000000.csv
+2025-07-19 01:14:53,953 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250718/temperature_1Hz_20250719_000000.csv
+2025-07-19 02:04:53,836 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_000000.csv
+2025-07-19 02:04:53,838 - INFO - 延迟压缩 5 分钟
+2025-07-19 02:09:53,850 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_000000.csv.gz
+2025-07-19 02:09:53,853 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_000000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_000000.csv.gz
+2025-07-19 02:09:53,855 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_000000.csv
+2025-07-19 02:09:53,858 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_000000.csv
+2025-07-19 03:04:54,263 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_010000.csv
+2025-07-19 03:04:54,265 - INFO - 延迟压缩 5 分钟
+2025-07-19 03:09:54,272 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_010000.csv.gz
+2025-07-19 03:09:54,275 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_010000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_010000.csv.gz
+2025-07-19 03:09:54,276 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_010000.csv
+2025-07-19 03:09:54,278 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_010000.csv
+2025-07-19 04:04:55,763 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_020000.csv
+2025-07-19 04:04:55,767 - INFO - 延迟压缩 5 分钟
+2025-07-19 04:09:55,777 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_020000.csv.gz
+2025-07-19 04:09:55,779 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_020000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_020000.csv.gz
+2025-07-19 04:09:55,781 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_020000.csv
+2025-07-19 04:09:55,782 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_020000.csv
+2025-07-19 05:04:56,226 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_030000.csv
+2025-07-19 05:04:56,227 - INFO - 延迟压缩 5 分钟
+2025-07-19 05:09:56,234 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_030000.csv.gz
+2025-07-19 05:09:56,236 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_030000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_030000.csv.gz
+2025-07-19 05:09:56,238 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_030000.csv
+2025-07-19 05:09:56,240 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_030000.csv
+2025-07-19 05:09:57,242 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_040000.csv
+2025-07-19 05:09:57,245 - INFO - 延迟压缩 5 分钟
+2025-07-19 05:14:57,252 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_040000.csv.gz
+2025-07-19 05:14:57,254 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_040000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_040000.csv.gz
+2025-07-19 05:14:57,258 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_040000.csv
+2025-07-19 05:14:57,260 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_040000.csv
+2025-07-19 05:14:58,264 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_040000.csv
+2025-07-19 05:14:58,267 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_040000.csv
+2025-07-19 06:04:58,014 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_050000.csv
+2025-07-19 06:04:58,016 - INFO - 延迟压缩 5 分钟
+2025-07-19 06:09:58,026 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_050000.csv.gz
+2025-07-19 06:09:58,029 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_050000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_050000.csv.gz
+2025-07-19 06:09:58,030 - ERROR - 源文件不存在: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_050000.csv
+2025-07-19 06:09:58,032 - ERROR - 压缩任务失败: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_050000.csv
+2025-07-19 07:59:59,674 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_060000.csv
+2025-07-19 07:59:59,676 - INFO - 延迟压缩 5 分钟
+2025-07-19 08:04:59,686 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_060000.csv.gz
+2025-07-19 08:04:59,688 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_060000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_060000.csv.gz
+2025-07-19 08:04:59,691 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 08:04:59,693 - DEBUG -     - 存在: True
+2025-07-19 08:04:59,694 - DEBUG -     - 是目录: True
+2025-07-19 08:04:59,695 - DEBUG -     - 可读: True
+2025-07-19 08:04:59,696 - DEBUG -     - 可写: True
+2025-07-19 08:04:59,697 - DEBUG -     - 可执行: True
+2025-07-19 08:04:59,725 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_060000.csv.gz, 压缩率: 85.44%
+2025-07-19 08:04:59,728 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_060000.csv
+2025-07-19 08:05:00,733 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_060000.csv
+2025-07-19 08:05:00,742 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_060000.csv
+2025-07-19 10:00:01,974 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_090000.csv
+2025-07-19 10:00:01,978 - INFO - 延迟压缩 5 分钟
+2025-07-19 10:05:01,989 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_090000.csv.gz
+2025-07-19 10:05:01,992 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_090000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_090000.csv.gz
+2025-07-19 10:05:01,995 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 10:05:01,998 - DEBUG -     - 存在: True
+2025-07-19 10:05:02,000 - DEBUG -     - 是目录: True
+2025-07-19 10:05:02,002 - DEBUG -     - 可读: True
+2025-07-19 10:05:02,004 - DEBUG -     - 可写: True
+2025-07-19 10:05:02,006 - DEBUG -     - 可执行: True
+2025-07-19 10:05:02,037 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_090000.csv.gz, 压缩率: 83.58%
+2025-07-19 10:05:02,042 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_090000.csv
+2025-07-19 10:05:03,046 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_080000.csv
+2025-07-19 10:05:03,048 - INFO - 延迟压缩 5 分钟
+2025-07-19 10:10:03,061 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_080000.csv.gz
+2025-07-19 10:10:03,063 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_080000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_080000.csv.gz
+2025-07-19 10:10:03,065 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 10:10:03,067 - DEBUG -     - 存在: True
+2025-07-19 10:10:03,068 - DEBUG -     - 是目录: True
+2025-07-19 10:10:03,069 - DEBUG -     - 可读: True
+2025-07-19 10:10:03,070 - DEBUG -     - 可写: True
+2025-07-19 10:10:03,071 - DEBUG -     - 可执行: True
+2025-07-19 10:10:03,081 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_080000.csv.gz, 压缩率: 83.43%
+2025-07-19 10:10:03,084 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_080000.csv
+2025-07-19 10:10:04,087 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_090000.csv
+2025-07-19 10:10:04,097 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_090000.csv
+2025-07-19 10:10:05,102 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_080000.csv
+2025-07-19 10:10:05,104 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_080000.csv
+2025-07-19 10:10:06,107 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_080000.csv
+2025-07-19 10:10:06,109 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_080000.csv
+2025-07-19 11:00:02,927 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_100000.csv
+2025-07-19 11:00:02,931 - INFO - 延迟压缩 5 分钟
+2025-07-19 11:05:02,940 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_100000.csv.gz
+2025-07-19 11:05:02,942 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_100000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_100000.csv.gz
+2025-07-19 11:05:02,944 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 11:05:02,945 - DEBUG -     - 存在: True
+2025-07-19 11:05:02,947 - DEBUG -     - 是目录: True
+2025-07-19 11:05:02,948 - DEBUG -     - 可读: True
+2025-07-19 11:05:02,949 - DEBUG -     - 可写: True
+2025-07-19 11:05:02,950 - DEBUG -     - 可执行: True
+2025-07-19 11:05:02,965 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_100000.csv.gz, 压缩率: 84.91%
+2025-07-19 11:05:02,967 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_100000.csv
+2025-07-19 11:05:03,970 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_100000.csv
+2025-07-19 11:05:03,972 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_100000.csv
+2025-07-19 13:00:04,994 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_110000.csv
+2025-07-19 13:00:04,997 - INFO - 延迟压缩 5 分钟
+2025-07-19 13:05:05,002 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_110000.csv.gz
+2025-07-19 13:05:05,010 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_110000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_110000.csv.gz
+2025-07-19 13:05:05,022 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 13:05:05,028 - DEBUG -     - 存在: True
+2025-07-19 13:05:05,033 - DEBUG -     - 是目录: True
+2025-07-19 13:05:05,039 - DEBUG -     - 可读: True
+2025-07-19 13:05:05,045 - DEBUG -     - 可写: True
+2025-07-19 13:05:05,049 - DEBUG -     - 可执行: True
+2025-07-19 13:05:05,080 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_110000.csv.gz, 压缩率: 84.39%
+2025-07-19 13:05:05,086 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_110000.csv
+2025-07-19 13:05:06,091 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_110000.csv
+2025-07-19 13:05:06,094 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_110000.csv
+2025-07-19 14:00:06,372 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_120000.csv
+2025-07-19 14:00:06,374 - INFO - 延迟压缩 5 分钟
+2025-07-19 14:05:06,379 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_120000.csv.gz
+2025-07-19 14:05:06,382 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_120000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_120000.csv.gz
+2025-07-19 14:05:06,386 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 14:05:06,388 - DEBUG -     - 存在: True
+2025-07-19 14:05:06,390 - DEBUG -     - 是目录: True
+2025-07-19 14:05:06,392 - DEBUG -     - 可读: True
+2025-07-19 14:05:06,394 - DEBUG -     - 可写: True
+2025-07-19 14:05:06,396 - DEBUG -     - 可执行: True
+2025-07-19 14:05:06,443 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_120000.csv.gz, 压缩率: 85.60%
+2025-07-19 14:05:06,447 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_120000.csv
+2025-07-19 14:05:07,452 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_120000.csv
+2025-07-19 14:05:07,454 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_120000.csv
+2025-07-19 15:00:07,578 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_140000.csv
+2025-07-19 15:00:07,581 - INFO - 延迟压缩 5 分钟
+2025-07-19 15:05:07,592 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_140000.csv.gz
+2025-07-19 15:05:07,594 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_140000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_140000.csv.gz
+2025-07-19 15:05:07,596 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 15:05:07,597 - DEBUG -     - 存在: True
+2025-07-19 15:05:07,598 - DEBUG -     - 是目录: True
+2025-07-19 15:05:07,599 - DEBUG -     - 可读: True
+2025-07-19 15:05:07,601 - DEBUG -     - 可写: True
+2025-07-19 15:05:07,602 - DEBUG -     - 可执行: True
+2025-07-19 15:05:07,622 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_140000.csv.gz, 压缩率: 85.12%
+2025-07-19 15:05:07,625 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_140000.csv
+2025-07-19 15:05:08,629 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_140000.csv
+2025-07-19 15:05:08,631 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_140000.csv
+2025-07-19 17:00:10,446 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_150000.csv
+2025-07-19 17:00:10,452 - INFO - 延迟压缩 5 分钟
+2025-07-19 17:05:10,459 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_150000.csv.gz
+2025-07-19 17:05:10,461 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_150000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_150000.csv.gz
+2025-07-19 17:05:10,463 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 17:05:10,464 - DEBUG -     - 存在: True
+2025-07-19 17:05:10,466 - DEBUG -     - 是目录: True
+2025-07-19 17:05:10,467 - DEBUG -     - 可读: True
+2025-07-19 17:05:10,468 - DEBUG -     - 可写: True
+2025-07-19 17:05:10,469 - DEBUG -     - 可执行: True
+2025-07-19 17:05:10,492 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_150000.csv.gz, 压缩率: 85.13%
+2025-07-19 17:05:10,495 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_150000.csv
+2025-07-19 17:05:11,499 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_150000.csv
+2025-07-19 17:05:11,502 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_150000.csv
+2025-07-19 18:00:10,940 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_160000.csv
+2025-07-19 18:00:10,943 - INFO - 延迟压缩 5 分钟
+2025-07-19 18:05:10,950 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_160000.csv.gz
+2025-07-19 18:05:10,955 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_160000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_160000.csv.gz
+2025-07-19 18:05:10,960 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 18:05:10,963 - DEBUG -     - 存在: True
+2025-07-19 18:05:10,967 - DEBUG -     - 是目录: True
+2025-07-19 18:05:10,969 - DEBUG -     - 可读: True
+2025-07-19 18:05:10,972 - DEBUG -     - 可写: True
+2025-07-19 18:05:10,974 - DEBUG -     - 可执行: True
+2025-07-19 18:05:10,991 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_160000.csv.gz, 压缩率: 83.65%
+2025-07-19 18:05:10,996 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_160000.csv
+2025-07-19 18:05:12,001 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_170000.csv
+2025-07-19 18:05:12,005 - INFO - 延迟压缩 5 分钟
+2025-07-19 18:10:12,011 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_170000.csv.gz
+2025-07-19 18:10:12,013 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_170000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_170000.csv.gz
+2025-07-19 18:10:12,015 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 18:10:12,017 - DEBUG -     - 存在: True
+2025-07-19 18:10:12,019 - DEBUG -     - 是目录: True
+2025-07-19 18:10:12,020 - DEBUG -     - 可读: True
+2025-07-19 18:10:12,021 - DEBUG -     - 可写: True
+2025-07-19 18:10:12,023 - DEBUG -     - 可执行: True
+2025-07-19 18:10:12,033 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_170000.csv.gz, 压缩率: 83.46%
+2025-07-19 18:10:12,036 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_170000.csv
+2025-07-19 18:10:13,039 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_170000.csv
+2025-07-19 18:10:13,041 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_170000.csv
+2025-07-19 20:00:13,739 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_180000.csv
+2025-07-19 20:00:13,741 - INFO - 延迟压缩 5 分钟
+2025-07-19 20:05:13,750 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_180000.csv.gz
+2025-07-19 20:05:13,754 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_180000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_180000.csv.gz
+2025-07-19 20:05:13,758 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 20:05:13,761 - DEBUG -     - 存在: True
+2025-07-19 20:05:13,764 - DEBUG -     - 是目录: True
+2025-07-19 20:05:13,767 - DEBUG -     - 可读: True
+2025-07-19 20:05:13,770 - DEBUG -     - 可写: True
+2025-07-19 20:05:13,772 - DEBUG -     - 可执行: True
+2025-07-19 20:05:13,807 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_180000.csv.gz, 压缩率: 82.43%
+2025-07-19 20:05:13,812 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_180000.csv
+2025-07-19 20:05:14,816 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_180000.csv
+2025-07-19 20:05:14,818 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_180000.csv
+2025-07-19 21:00:15,132 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_190000.csv
+2025-07-19 21:00:15,135 - INFO - 延迟压缩 5 分钟
+2025-07-19 21:05:15,142 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_190000.csv.gz
+2025-07-19 21:05:15,144 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_190000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_190000.csv.gz
+2025-07-19 21:05:15,148 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 21:05:15,151 - DEBUG -     - 存在: True
+2025-07-19 21:05:15,153 - DEBUG -     - 是目录: True
+2025-07-19 21:05:15,154 - DEBUG -     - 可读: True
+2025-07-19 21:05:15,155 - DEBUG -     - 可写: True
+2025-07-19 21:05:15,157 - DEBUG -     - 可执行: True
+2025-07-19 21:05:15,169 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_190000.csv.gz, 压缩率: 83.57%
+2025-07-19 21:05:15,172 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_190000.csv
+2025-07-19 21:05:16,176 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_190000.csv
+2025-07-19 21:05:16,178 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_190000.csv
+2025-07-19 22:00:16,337 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_210000.csv
+2025-07-19 22:00:16,340 - INFO - 延迟压缩 5 分钟
+2025-07-19 22:05:16,351 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_210000.csv.gz
+2025-07-19 22:05:16,355 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_210000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_210000.csv.gz
+2025-07-19 22:05:16,360 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-19 22:05:16,363 - DEBUG -     - 存在: True
+2025-07-19 22:05:16,366 - DEBUG -     - 是目录: True
+2025-07-19 22:05:16,369 - DEBUG -     - 可读: True
+2025-07-19 22:05:16,372 - DEBUG -     - 可写: True
+2025-07-19 22:05:16,374 - DEBUG -     - 可执行: True
+2025-07-19 22:05:16,413 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_210000.csv.gz, 压缩率: 84.59%
+2025-07-19 22:05:16,417 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_210000.csv
+2025-07-19 22:05:17,421 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_210000.csv
+2025-07-19 22:05:17,424 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_210000.csv
+2025-07-20 00:00:17,972 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_220000.csv
+2025-07-20 00:00:17,976 - INFO - 延迟压缩 5 分钟
+2025-07-20 00:05:17,987 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_220000.csv.gz
+2025-07-20 00:05:17,989 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_220000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_220000.csv.gz
+2025-07-20 00:05:17,990 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-20 00:05:17,992 - DEBUG -     - 存在: True
+2025-07-20 00:05:17,993 - DEBUG -     - 是目录: True
+2025-07-20 00:05:17,994 - DEBUG -     - 可读: True
+2025-07-20 00:05:17,995 - DEBUG -     - 可写: True
+2025-07-20 00:05:17,996 - DEBUG -     - 可执行: True
+2025-07-20 00:05:18,049 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_220000.csv.gz, 压缩率: 84.24%
+2025-07-20 00:05:18,056 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_220000.csv
+2025-07-20 00:05:19,061 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_220000.csv
+2025-07-20 00:05:19,063 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_220000.csv
+2025-07-20 01:00:19,581 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_230000.csv
+2025-07-20 01:00:19,585 - INFO - 延迟压缩 5 分钟
+2025-07-20 01:05:19,592 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_230000.csv.gz
+2025-07-20 01:05:19,596 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_230000.csv -> /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_230000.csv.gz
+2025-07-20 01:05:19,600 - DEBUG - 目录 /home/radxa/Temperature/zip/20250719 权限详情:
+2025-07-20 01:05:19,603 - DEBUG -     - 存在: True
+2025-07-20 01:05:19,606 - DEBUG -     - 是目录: True
+2025-07-20 01:05:19,609 - DEBUG -     - 可读: True
+2025-07-20 01:05:19,611 - DEBUG -     - 可写: True
+2025-07-20 01:05:19,614 - DEBUG -     - 可执行: True
+2025-07-20 01:05:19,663 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250719/temperature_1Hz_20250719_230000.csv.gz, 压缩率: 84.99%
+2025-07-20 01:05:19,667 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_230000.csv
+2025-07-20 01:05:20,672 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_230000.csv
+2025-07-20 01:05:20,674 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250719/temperature_1Hz_20250719_230000.csv
+2025-07-20 02:00:19,871 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_010000.csv
+2025-07-20 02:00:19,876 - INFO - 延迟压缩 5 分钟
+2025-07-20 02:05:19,885 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_010000.csv.gz
+2025-07-20 02:05:19,888 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_010000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_010000.csv.gz
+2025-07-20 02:05:19,897 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 02:05:19,902 - DEBUG -     - 存在: True
+2025-07-20 02:05:19,906 - DEBUG -     - 是目录: True
+2025-07-20 02:05:19,912 - DEBUG -     - 可读: True
+2025-07-20 02:05:19,915 - DEBUG -     - 可写: True
+2025-07-20 02:05:19,918 - DEBUG -     - 可执行: True
+2025-07-20 02:05:19,944 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_010000.csv.gz, 压缩率: 84.23%
+2025-07-20 02:05:19,948 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_010000.csv
+2025-07-20 02:05:20,951 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_010000.csv
+2025-07-20 02:05:20,953 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_010000.csv
+2025-07-20 03:00:22,080 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_020000.csv
+2025-07-20 03:00:22,085 - INFO - 延迟压缩 5 分钟
+2025-07-20 03:05:22,098 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_020000.csv.gz
+2025-07-20 03:05:22,102 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_020000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_020000.csv.gz
+2025-07-20 03:05:22,105 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 03:05:22,107 - DEBUG -     - 存在: True
+2025-07-20 03:05:22,109 - DEBUG -     - 是目录: True
+2025-07-20 03:05:22,110 - DEBUG -     - 可读: True
+2025-07-20 03:05:22,112 - DEBUG -     - 可写: True
+2025-07-20 03:05:22,113 - DEBUG -     - 可执行: True
+2025-07-20 03:05:22,131 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_020000.csv.gz, 压缩率: 84.32%
+2025-07-20 03:05:22,134 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_020000.csv
+2025-07-20 03:05:23,137 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_020000.csv
+2025-07-20 03:05:23,139 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_020000.csv
+2025-07-20 05:00:24,166 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_030000.csv
+2025-07-20 05:00:24,168 - INFO - 延迟压缩 5 分钟
+2025-07-20 05:05:24,175 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_030000.csv.gz
+2025-07-20 05:05:24,179 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_030000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_030000.csv.gz
+2025-07-20 05:05:24,184 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 05:05:24,187 - DEBUG -     - 存在: True
+2025-07-20 05:05:24,189 - DEBUG -     - 是目录: True
+2025-07-20 05:05:24,192 - DEBUG -     - 可读: True
+2025-07-20 05:05:24,195 - DEBUG -     - 可写: True
+2025-07-20 05:05:24,197 - DEBUG -     - 可执行: True
+2025-07-20 05:05:24,237 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_030000.csv.gz, 压缩率: 82.59%
+2025-07-20 05:05:24,242 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_030000.csv
+2025-07-20 05:05:25,247 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_030000.csv
+2025-07-20 05:05:25,249 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_030000.csv
+2025-07-20 06:00:24,631 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_040000.csv
+2025-07-20 06:00:24,634 - INFO - 延迟压缩 5 分钟
+2025-07-20 06:05:24,644 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_040000.csv.gz
+2025-07-20 06:05:24,646 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_040000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_040000.csv.gz
+2025-07-20 06:05:24,654 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 06:05:24,657 - DEBUG -     - 存在: True
+2025-07-20 06:05:24,659 - DEBUG -     - 是目录: True
+2025-07-20 06:05:24,662 - DEBUG -     - 可读: True
+2025-07-20 06:05:24,664 - DEBUG -     - 可写: True
+2025-07-20 06:05:24,667 - DEBUG -     - 可执行: True
+2025-07-20 06:05:24,678 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_040000.csv.gz, 压缩率: 81.62%
+2025-07-20 06:05:24,683 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_040000.csv
+2025-07-20 07:00:26,433 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_050000.csv
+2025-07-20 07:00:26,437 - INFO - 延迟压缩 5 分钟
+2025-07-20 07:05:26,442 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_050000.csv.gz
+2025-07-20 07:05:26,444 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_050000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_050000.csv.gz
+2025-07-20 07:05:26,446 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 07:05:26,448 - DEBUG -     - 存在: True
+2025-07-20 07:05:26,449 - DEBUG -     - 是目录: True
+2025-07-20 07:05:26,450 - DEBUG -     - 可读: True
+2025-07-20 07:05:26,451 - DEBUG -     - 可写: True
+2025-07-20 07:05:26,453 - DEBUG -     - 可执行: True
+2025-07-20 07:05:26,462 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_050000.csv.gz, 压缩率: 82.23%
+2025-07-20 07:05:26,465 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_050000.csv
+2025-07-20 07:05:27,468 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_050000.csv
+2025-07-20 07:05:27,471 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_050000.csv
+2025-07-20 08:00:27,902 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_070000.csv
+2025-07-20 08:00:27,904 - INFO - 延迟压缩 5 分钟
+2025-07-20 08:05:27,910 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_070000.csv.gz
+2025-07-20 08:05:27,912 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_070000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_070000.csv.gz
+2025-07-20 08:05:27,914 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 08:05:27,916 - DEBUG -     - 存在: True
+2025-07-20 08:05:27,917 - DEBUG -     - 是目录: True
+2025-07-20 08:05:27,918 - DEBUG -     - 可读: True
+2025-07-20 08:05:27,919 - DEBUG -     - 可写: True
+2025-07-20 08:05:27,920 - DEBUG -     - 可执行: True
+2025-07-20 08:05:27,926 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_070000.csv.gz, 压缩率: 81.69%
+2025-07-20 08:05:27,929 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_070000.csv
+2025-07-20 08:05:28,932 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_060000.csv
+2025-07-20 08:05:28,934 - INFO - 延迟压缩 5 分钟
+2025-07-20 08:10:28,943 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_060000.csv.gz
+2025-07-20 08:10:28,946 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_060000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_060000.csv.gz
+2025-07-20 08:10:28,948 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 08:10:28,950 - DEBUG -     - 存在: True
+2025-07-20 08:10:28,951 - DEBUG -     - 是目录: True
+2025-07-20 08:10:28,952 - DEBUG -     - 可读: True
+2025-07-20 08:10:28,954 - DEBUG -     - 可写: True
+2025-07-20 08:10:28,955 - DEBUG -     - 可执行: True
+2025-07-20 08:10:28,964 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_060000.csv.gz, 压缩率: 81.73%
+2025-07-20 08:10:28,966 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_060000.csv
+2025-07-20 08:10:29,969 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_070000.csv
+2025-07-20 08:10:29,971 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_070000.csv
+2025-07-20 08:10:30,974 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_060000.csv
+2025-07-20 08:10:30,976 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_060000.csv
+2025-07-20 08:10:31,979 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_060000.csv
+2025-07-20 08:10:31,981 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_060000.csv
+2025-07-20 09:00:28,709 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_080000.csv
+2025-07-20 09:00:28,711 - INFO - 延迟压缩 5 分钟
+2025-07-20 09:05:28,722 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_080000.csv.gz
+2025-07-20 09:05:28,724 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_080000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_080000.csv.gz
+2025-07-20 09:05:28,726 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 09:05:28,727 - DEBUG -     - 存在: True
+2025-07-20 09:05:28,728 - DEBUG -     - 是目录: True
+2025-07-20 09:05:28,730 - DEBUG -     - 可读: True
+2025-07-20 09:05:28,731 - DEBUG -     - 可写: True
+2025-07-20 09:05:28,732 - DEBUG -     - 可执行: True
+2025-07-20 09:05:28,746 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_080000.csv.gz, 压缩率: 83.89%
+2025-07-20 09:05:28,748 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_080000.csv
+2025-07-20 09:05:29,752 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_080000.csv
+2025-07-20 09:05:29,755 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_080000.csv
+2025-07-20 11:00:30,813 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_090000.csv
+2025-07-20 11:00:30,815 - INFO - 延迟压缩 5 分钟
+2025-07-20 11:05:30,826 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_090000.csv.gz
+2025-07-20 11:05:30,829 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_090000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_090000.csv.gz
+2025-07-20 11:05:30,831 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 11:05:30,833 - DEBUG -     - 存在: True
+2025-07-20 11:05:30,834 - DEBUG -     - 是目录: True
+2025-07-20 11:05:30,835 - DEBUG -     - 可读: True
+2025-07-20 11:05:30,837 - DEBUG -     - 可写: True
+2025-07-20 11:05:30,838 - DEBUG -     - 可执行: True
+2025-07-20 11:05:30,853 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_090000.csv.gz, 压缩率: 82.87%
+2025-07-20 11:05:30,856 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_090000.csv
+2025-07-20 12:00:32,592 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_100000.csv
+2025-07-20 12:00:32,594 - INFO - 延迟压缩 5 分钟
+2025-07-20 12:05:32,602 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_100000.csv.gz
+2025-07-20 12:05:32,606 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_100000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_100000.csv.gz
+2025-07-20 12:05:32,610 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 12:05:32,613 - DEBUG -     - 存在: True
+2025-07-20 12:05:32,616 - DEBUG -     - 是目录: True
+2025-07-20 12:05:32,618 - DEBUG -     - 可读: True
+2025-07-20 12:05:32,621 - DEBUG -     - 可写: True
+2025-07-20 12:05:32,624 - DEBUG -     - 可执行: True
+2025-07-20 12:05:32,668 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_100000.csv.gz, 压缩率: 82.79%
+2025-07-20 12:05:32,673 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_100000.csv
+2025-07-20 12:05:33,679 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_110000.csv
+2025-07-20 12:05:33,681 - INFO - 延迟压缩 5 分钟
+2025-07-20 12:10:33,686 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_110000.csv.gz
+2025-07-20 12:10:33,688 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_110000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_110000.csv.gz
+2025-07-20 12:10:33,690 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 12:10:33,692 - DEBUG -     - 存在: True
+2025-07-20 12:10:33,693 - DEBUG -     - 是目录: True
+2025-07-20 12:10:33,695 - DEBUG -     - 可读: True
+2025-07-20 12:10:33,696 - DEBUG -     - 可写: True
+2025-07-20 12:10:33,697 - DEBUG -     - 可执行: True
+2025-07-20 12:10:33,712 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_110000.csv.gz, 压缩率: 82.69%
+2025-07-20 12:10:33,714 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_110000.csv
+2025-07-20 12:10:34,718 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_100000.csv
+2025-07-20 12:10:34,720 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_100000.csv
+2025-07-20 12:10:35,723 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_110000.csv
+2025-07-20 12:10:35,726 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_110000.csv
+2025-07-20 12:10:36,731 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_110000.csv
+2025-07-20 12:10:36,741 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_110000.csv
+2025-07-20 14:00:35,288 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_120000.csv
+2025-07-20 14:00:35,290 - INFO - 延迟压缩 5 分钟
+2025-07-20 14:05:35,297 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_120000.csv.gz
+2025-07-20 14:05:35,299 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_120000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_120000.csv.gz
+2025-07-20 14:05:35,302 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 14:05:35,303 - DEBUG -     - 存在: True
+2025-07-20 14:05:35,305 - DEBUG -     - 是目录: True
+2025-07-20 14:05:35,306 - DEBUG -     - 可读: True
+2025-07-20 14:05:35,307 - DEBUG -     - 可写: True
+2025-07-20 14:05:35,308 - DEBUG -     - 可执行: True
+2025-07-20 14:05:35,330 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_120000.csv.gz, 压缩率: 84.24%
+2025-07-20 14:05:35,333 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_120000.csv
+2025-07-20 14:05:36,344 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_120000.csv
+2025-07-20 14:05:36,346 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_120000.csv
+2025-07-20 15:00:35,953 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_130000.csv
+2025-07-20 15:00:35,955 - INFO - 延迟压缩 5 分钟
+2025-07-20 15:05:35,962 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_130000.csv.gz
+2025-07-20 15:05:35,964 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_130000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_130000.csv.gz
+2025-07-20 15:05:35,966 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 15:05:35,967 - DEBUG -     - 存在: True
+2025-07-20 15:05:35,969 - DEBUG -     - 是目录: True
+2025-07-20 15:05:35,970 - DEBUG -     - 可读: True
+2025-07-20 15:05:35,971 - DEBUG -     - 可写: True
+2025-07-20 15:05:35,973 - DEBUG -     - 可执行: True
+2025-07-20 15:05:35,993 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_130000.csv.gz, 压缩率: 84.24%
+2025-07-20 15:05:35,996 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_130000.csv
+2025-07-20 15:05:37,000 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_130000.csv
+2025-07-20 15:05:37,001 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_130000.csv
+2025-07-20 16:00:37,435 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_150000.csv
+2025-07-20 16:00:37,439 - INFO - 延迟压缩 5 分钟
+2025-07-20 16:05:37,446 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_150000.csv.gz
+2025-07-20 16:05:37,448 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_150000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_150000.csv.gz
+2025-07-20 16:05:37,450 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 16:05:37,452 - DEBUG -     - 存在: True
+2025-07-20 16:05:37,453 - DEBUG -     - 是目录: True
+2025-07-20 16:05:37,454 - DEBUG -     - 可读: True
+2025-07-20 16:05:37,455 - DEBUG -     - 可写: True
+2025-07-20 16:05:37,456 - DEBUG -     - 可执行: True
+2025-07-20 16:05:37,469 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_150000.csv.gz, 压缩率: 83.49%
+2025-07-20 16:05:37,471 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_150000.csv
+2025-07-20 16:05:38,475 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_150000.csv
+2025-07-20 16:05:38,477 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_150000.csv
+2025-07-20 17:00:37,992 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_160000.csv
+2025-07-20 17:00:37,995 - INFO - 延迟压缩 5 分钟
+2025-07-20 17:05:38,008 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_160000.csv.gz
+2025-07-20 17:05:38,010 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_160000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_160000.csv.gz
+2025-07-20 17:05:38,012 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 17:05:38,014 - DEBUG -     - 存在: True
+2025-07-20 17:05:38,015 - DEBUG -     - 是目录: True
+2025-07-20 17:05:38,016 - DEBUG -     - 可读: True
+2025-07-20 17:05:38,017 - DEBUG -     - 可写: True
+2025-07-20 17:05:38,019 - DEBUG -     - 可执行: True
+2025-07-20 17:05:38,034 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_160000.csv.gz, 压缩率: 84.22%
+2025-07-20 17:05:38,037 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_160000.csv
+2025-07-20 17:05:39,040 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_160000.csv
+2025-07-20 17:05:39,044 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_160000.csv
+2025-07-20 19:00:41,052 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_180000.csv
+2025-07-20 19:00:41,054 - INFO - 延迟压缩 5 分钟
+2025-07-20 19:05:41,060 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_180000.csv.gz
+2025-07-20 19:05:41,063 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_180000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_180000.csv.gz
+2025-07-20 19:05:41,068 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 19:05:41,071 - DEBUG -     - 存在: True
+2025-07-20 19:05:41,074 - DEBUG -     - 是目录: True
+2025-07-20 19:05:41,076 - DEBUG -     - 可读: True
+2025-07-20 19:05:41,079 - DEBUG -     - 可写: True
+2025-07-20 19:05:41,082 - DEBUG -     - 可执行: True
+2025-07-20 19:05:41,107 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_180000.csv.gz, 压缩率: 82.54%
+2025-07-20 19:05:41,111 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_180000.csv
+2025-07-20 19:05:42,115 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_170000.csv
+2025-07-20 19:05:42,117 - INFO - 延迟压缩 5 分钟
+2025-07-20 19:10:42,122 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_170000.csv.gz
+2025-07-20 19:10:42,125 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_170000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_170000.csv.gz
+2025-07-20 19:10:42,127 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 19:10:42,128 - DEBUG -     - 存在: True
+2025-07-20 19:10:42,130 - DEBUG -     - 是目录: True
+2025-07-20 19:10:42,131 - DEBUG -     - 可读: True
+2025-07-20 19:10:42,132 - DEBUG -     - 可写: True
+2025-07-20 19:10:42,134 - DEBUG -     - 可执行: True
+2025-07-20 19:10:42,146 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_170000.csv.gz, 压缩率: 82.54%
+2025-07-20 19:10:42,149 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_170000.csv
+2025-07-20 19:10:43,153 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_180000.csv
+2025-07-20 19:10:43,157 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_180000.csv
+2025-07-20 19:10:44,161 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_170000.csv
+2025-07-20 19:10:44,163 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_170000.csv
+2025-07-20 19:10:45,166 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_170000.csv
+2025-07-20 19:10:45,169 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_170000.csv
+2025-07-20 20:00:42,250 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_190000.csv
+2025-07-20 20:00:42,252 - INFO - 延迟压缩 5 分钟
+2025-07-20 20:05:42,260 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_190000.csv.gz
+2025-07-20 20:05:42,262 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_190000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_190000.csv.gz
+2025-07-20 20:05:42,264 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 20:05:42,265 - DEBUG -     - 存在: True
+2025-07-20 20:05:42,267 - DEBUG -     - 是目录: True
+2025-07-20 20:05:42,268 - DEBUG -     - 可读: True
+2025-07-20 20:05:42,269 - DEBUG -     - 可写: True
+2025-07-20 20:05:42,270 - DEBUG -     - 可执行: True
+2025-07-20 20:05:42,281 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_190000.csv.gz, 压缩率: 82.70%
+2025-07-20 20:05:42,283 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_190000.csv
+2025-07-20 20:05:43,287 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_190000.csv
+2025-07-20 20:05:43,289 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_190000.csv
+2025-07-20 21:00:42,984 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_200000.csv
+2025-07-20 21:00:42,987 - INFO - 延迟压缩 5 分钟
+2025-07-20 21:05:43,000 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_200000.csv.gz
+2025-07-20 21:05:43,003 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_200000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_200000.csv.gz
+2025-07-20 21:05:43,006 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 21:05:43,008 - DEBUG -     - 存在: True
+2025-07-20 21:05:43,010 - DEBUG -     - 是目录: True
+2025-07-20 21:05:43,012 - DEBUG -     - 可读: True
+2025-07-20 21:05:43,014 - DEBUG -     - 可写: True
+2025-07-20 21:05:43,016 - DEBUG -     - 可执行: True
+2025-07-20 21:05:43,033 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_200000.csv.gz, 压缩率: 83.85%
+2025-07-20 21:05:43,037 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_200000.csv
+2025-07-20 21:05:44,041 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_200000.csv
+2025-07-20 21:05:44,043 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_200000.csv
+2025-07-20 23:00:45,459 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_210000.csv
+2025-07-20 23:00:45,461 - INFO - 延迟压缩 5 分钟
+2025-07-20 23:05:45,471 - INFO - 压缩文件路径: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_210000.csv.gz
+2025-07-20 23:05:45,474 - INFO - 开始压缩文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_210000.csv -> /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_210000.csv.gz
+2025-07-20 23:05:45,478 - DEBUG - 目录 /home/radxa/Temperature/zip/20250720 权限详情:
+2025-07-20 23:05:45,480 - DEBUG -     - 存在: True
+2025-07-20 23:05:45,482 - DEBUG -     - 是目录: True
+2025-07-20 23:05:45,484 - DEBUG -     - 可读: True
+2025-07-20 23:05:45,487 - DEBUG -     - 可写: True
+2025-07-20 23:05:45,489 - DEBUG -     - 可执行: True
+2025-07-20 23:05:45,527 - INFO - 文件压缩成功: /home/radxa/Temperature/zip/20250720/temperature_1Hz_20250720_210000.csv.gz, 压缩率: 84.36%
+2025-07-20 23:05:45,532 - INFO - 已删除源文件: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_210000.csv
+2025-07-20 23:05:46,536 - INFO - 处理压缩任务: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_210000.csv
+2025-07-20 23:05:46,538 - WARNING - 文件不存在，跳过压缩: /home/radxa/Temperature/csv/20250720/temperature_1Hz_20250720_210000.csv

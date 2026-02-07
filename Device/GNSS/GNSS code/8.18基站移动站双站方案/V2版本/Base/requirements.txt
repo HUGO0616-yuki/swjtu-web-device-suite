@@ -1,0 +1,29 @@
+# GNSS基站和移动站项目依赖
+# Python 3.11
+
+# 串口通信
+pyserial>=3.5
+
+# MQTT通信
+paho-mqtt>=2.1.0
+
+# 网络监控
+requests>=2.28.0
+
+# Web仪表盘
+flask>=2.2.0
+flask-cors>=3.0.10
+
+# 数据处理
+numpy>=1.22.0
+pandas>=1.5.0
+
+# 工具库
+python-dateutil>=2.8.2
+pytz>=2022.1
+
+# 日志和监控
+colorlog>=6.6.0
+
+# 系统和进程管理
+psutil>=5.9.0

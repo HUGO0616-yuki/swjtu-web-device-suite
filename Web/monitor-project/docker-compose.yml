@@ -1,0 +1,113 @@
+version: '3.8'
+
+services:
+  # MySQL数据库（Monitor项目专用）
+  mysql:
+    image: mysql:8.0
+    container_name: monitor-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: monitor_root_password
+      MYSQL_DATABASE: monitor_shared_db
+      MYSQL_USER: monitor_shared_user
+      MYSQL_PASSWORD: monitor_shared_password
+    volumes:
+      - monitor_mysql_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3307:3306"  # 避免与Document项目冲突
+    networks:
+      - monitor-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis缓存（Monitor项目专用）
+  redis:
+    image: redis:7-alpine
+    container_name: monitor-redis
+    restart: unless-stopped
+    volumes:
+      - monitor_redis_data:/data
+    ports:
+      - "6380:6379"  # 避免与Document项目冲突
+    networks:
+      - monitor-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Shared Backend（认证服务）
+  shared-service:
+    build:
+      context: ./backend/shared-service
+      dockerfile: Dockerfile
+    container_name: monitor-shared-service
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      - DATABASE_URL=mysql+pymysql://monitor_shared_user:monitor_shared_password@mysql:3306/monitor_shared_db
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - monitor-network
+    volumes:
+      - monitor_shared_logs:/app/logs
+
+  # Monitor Backend
+  monitor-service:
+    build:
+      context: ./backend/monitor-service
+      dockerfile: Dockerfile
+    container_name: monitor-service
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    environment:
+      - DATABASE_URL=mysql+pymysql://monitor_user:monitor_password@mysql:3306/monitor_db
+      - REDIS_URL=redis://redis:6379/1
+      - SHARED_SERVICE_URL=http://shared-service:8001
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      shared-service:
+        condition: service_started
+    networks:
+      - monitor-network
+    volumes:
+      - monitor_logs:/app/logs
+
+  # Monitor Frontend
+  monitor-ui:
+    build:
+      context: ./frontend/monitor-ui
+      dockerfile: Dockerfile
+    container_name: monitor-ui
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - monitor-service
+    networks:
+      - monitor-network
+
+networks:
+  monitor-network:
+    driver: bridge
+
+volumes:
+  monitor_mysql_data:
+  monitor_redis_data:
+  monitor_shared_logs:
+  monitor_logs:

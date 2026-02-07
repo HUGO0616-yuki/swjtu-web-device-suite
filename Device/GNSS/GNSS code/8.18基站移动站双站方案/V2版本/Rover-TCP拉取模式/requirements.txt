@@ -1,0 +1,26 @@
+# GNSS移动站依赖库
+# 基础库
+pyserial>=3.5
+paho-mqtt>=2.1.0
+numpy>=1.19.0  # 降低版本要求，兼容性更好
+scipy>=1.6.0   # 降低版本要求，兼容性更好
+pyproj>=2.6.0  # 降低版本要求，兼容性更好
+matplotlib>=3.3.0  # 降低版本要求，兼容性更好
+
+# 网络相关
+requests>=2.25.0
+
+# 文件处理
+# 使用Python标准库gzip模块，无需额外依赖
+
+# 时间处理
+python-dateutil>=2.8.1
+
+# 系统监控
+psutil>=5.8.0
+
+# 日志处理
+colorlog>=6.0.0
+
+# 单元测试
+pytest>=6.2.0

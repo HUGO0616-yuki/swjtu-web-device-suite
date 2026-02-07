@@ -1,0 +1,146 @@
+2025-08-22 14:46:19 - BaseStation - INFO - 日志系统初始化完成
+2025-08-22 14:46:19 - BaseStation - INFO - 日志文件: C:\Users\31314\Desktop\GNSS方案2\8.18基站移动站双站方案\Base\BaseStation\log\base_station_20250822_144619.log
+2025-08-22 14:46:19 - BaseStation - INFO - MQTT客户端初始化完成，服务器: 47.109.186.34:1883
+2025-08-22 14:46:19 - BaseStation - INFO - 使用参数打开串口: {'port': 'COM10', 'baudrate': 115200, 'timeout': 0.05, 'dsrdtr': False, 'rtscts': False}
+2025-08-22 14:46:19 - BaseStation - INFO - 串口连接已建立: COM10
+2025-08-22 14:46:19 - BaseStation - INFO - 配置GPS接收机...
+2025-08-22 14:46:19 - BaseStation - INFO - GPS数据处理线程启动
+2025-08-22 14:46:19 - BaseStation - INFO - NMEA消息处理线程启动
+2025-08-22 14:46:19 - BaseStation - INFO - NMEA消息处理线程启动
+2025-08-22 14:46:19 - BaseStation - INFO - NMEA消息处理线程启动
+2025-08-22 14:46:19 - BaseStation - INFO - 已创建 4 个处理线程
+2025-08-22 14:46:19 - BaseStation - INFO - 开始主数据读取循环...
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - ERROR - 发布RTCM数据时出错: name 'base64' is not defined
+2025-08-22 14:46:19 - BaseStation - DEBUG - 处理了 1 条RTCM消息，移除 1181 字节数据
+2025-08-22 14:46:19 - BaseStation - ERROR - 发布RTCM数据时出错: name 'base64' is not defined
+2025-08-22 14:46:19 - BaseStation - DEBUG - 处理了 1 条RTCM消息，移除 109 字节数据
+2025-08-22 14:46:19 - BaseStation - ERROR - 发布RTCM数据时出错: name 'base64' is not defined
+2025-08-22 14:46:19 - BaseStation - DEBUG - 处理了 1 条RTCM消息，移除 127 字节数据
+2025-08-22 14:46:19 - BaseStation - ERROR - 发布RTCM数据时出错: name 'base64' is not defined
+2025-08-22 14:46:19 - BaseStation - DEBUG - 处理了 1 条RTCM消息，移除 230 字节数据
+2025-08-22 14:46:19 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:19 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:19 - BaseStation - ERROR - 发布RTCM数据时出错: name 'base64' is not defined
+2025-08-22 14:46:19 - BaseStation - DEBUG - 处理了 1 条RTCM消息，移除 155 字节数据
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - INFO - MQTT连接成功
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:20 - BaseStation - ERROR - 发布RTCM数据时出错: name 'base64' is not defined
+2025-08-22 14:46:20 - BaseStation - DEBUG - 处理了 1 条RTCM消息，移除 1885 字节数据
+2025-08-22 14:46:20 - BaseStation - ERROR - 发布RTCM数据时出错: name 'base64' is not defined
+2025-08-22 14:46:20 - BaseStation - DEBUG - 处理了 1 条RTCM消息，移除 109 字节数据
+2025-08-22 14:46:20 - BaseStation - ERROR - 发布RTCM数据时出错: name 'base64' is not defined
+2025-08-22 14:46:20 - BaseStation - DEBUG - 处理了 1 条RTCM消息，移除 127 字节数据
+2025-08-22 14:46:20 - BaseStation - ERROR - 发布RTCM数据时出错: name 'base64' is not defined
+2025-08-22 14:46:20 - BaseStation - DEBUG - 处理了 1 条RTCM消息，移除 230 字节数据
+2025-08-22 14:46:20 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:20 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - DEBUG - 已添加 1 条NMEA消息到处理队列
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - DEBUG - 已添加 2 条NMEA消息到处理队列
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - ERROR - NMEA解析出错: ord() expected string of length 1, but int found
+2025-08-22 14:46:21 - BaseStation - INFO - 用户中断，正在关闭...
+2025-08-22 14:46:21 - BaseStation - INFO - 正在清理资源...
+2025-08-22 14:46:23 - BaseStation - INFO - MQTT正常断开连接
+2025-08-22 14:46:23 - BaseStation - INFO - 资源清理完成

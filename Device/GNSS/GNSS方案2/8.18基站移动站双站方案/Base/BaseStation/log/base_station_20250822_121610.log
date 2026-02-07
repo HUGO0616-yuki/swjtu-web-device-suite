@@ -1,0 +1,102 @@
+2025-08-22 12:16:10 - BaseStation - INFO - 日志系统初始化完成
+2025-08-22 12:16:10 - BaseStation - INFO - 日志文件: C:\Users\31314\Desktop\GNSS方案2\8.18基站移动站双站方案\Base\BaseStation\log\base_station_20250822_121610.log
+2025-08-22 12:16:10 - BaseStation - INFO - MQTT客户端初始化完成，服务器: 47.109.186.34:1883
+2025-08-22 12:16:10 - BaseStation - INFO - 使用参数打开串口: {'port': 'COM10', 'baudrate': 460800, 'timeout': 0.05, 'dsrdtr': False, 'rtscts': False}
+2025-08-22 12:16:10 - BaseStation - INFO - 串口连接已建立: COM10
+2025-08-22 12:16:10 - BaseStation - INFO - 配置GPS接收机...
+2025-08-22 12:16:10 - BaseStation - INFO - GPS数据处理线程启动
+2025-08-22 12:16:10 - BaseStation - INFO - NMEA消息处理线程启动
+2025-08-22 12:16:10 - BaseStation - INFO - NMEA消息处理线程启动
+2025-08-22 12:16:10 - BaseStation - INFO - NMEA消息处理线程启动
+2025-08-22 12:16:10 - BaseStation - INFO - 已创建 4 个处理线程
+2025-08-22 12:16:10 - BaseStation - INFO - 开始主数据读取循环...
+2025-08-22 12:16:10 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:10 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - INFO - MQTT连接成功
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:11 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:12 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - ERROR - 处理混合数据时出错: ord() expected string of length 1, but int found
+2025-08-22 12:16:13 - BaseStation - INFO - 用户中断，正在关闭...
+2025-08-22 12:16:13 - BaseStation - INFO - 正在清理资源...
+2025-08-22 12:16:15 - BaseStation - INFO - MQTT正常断开连接
+2025-08-22 12:16:15 - BaseStation - INFO - 资源清理完成

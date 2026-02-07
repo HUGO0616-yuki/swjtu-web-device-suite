@@ -1,0 +1,491 @@
+网络连接不稳定
+SIM卡+WiFi信号发生器的多层网络转换导致延迟和不稳定
+移动网络信号波动直接影响差分数据接收质量
+网络中断导致RTK质量从固定解/浮点解降为单点定位
+NTRIP服务器问题
+公共NTRIP服务器存在带宽限制和连接数限制
+服务器可能出现负载过高或临时不可用的情况
+服务质量受地理距离影响，延迟可能较高
+差分数据接收异常
+差分数据包接收量低甚至为零的情况频繁出现
+数据延迟过大导致RTK解算质量下降
+缺乏有效的数据缓存和平滑过渡机制
+监控与诊断能力不足
+日志系统混乱，难以快速定位问题
+缺乏网络质量和差分数据接收的实时监控
+没有针对不同故障场景的自动恢复策略
+卫星系统利用不充分
+没有充分利用多系统卫星（GPS、北斗、GLONASS、Galileo等）
+缺乏卫星信号质量的监控和分析
+在开发改进基站方案时，应重点解决以下问题：
+建立本地基站，减少对公共NTRIP服务的依赖
+优化网络传输方案，考虑直接使用4G/5G模块而非WiFi中转
+实现差分数据的本地缓存和平滑过渡机制
+增强监控系统，实时跟踪网络质量和差分数据接收情况
+优化多系统卫星利用，提高定位可靠性
+设计更智能的故障检测和自动恢复策略
+
+
+"""
+GNSS管理器模块
+用于管理GNSS设备功能，适配基站(Base)和移动站(Rover)
+"""
+import logging
+import time
+import threading
+import serial
+from typing import Dict, List, Any, Optional, Union, Tuple
+
+
+class GNSSManager:
+    """GNSS设备管理器，用于管理GNSS接收机状态、卫星信号、资源等"""
+    
+    def __init__(self, device_type="base"):
+        """
+        初始化GNSS管理器
+        
+        Args:
+            device_type: 设备类型，"base"表示基站，"rover"表示移动站
+        """
+        # 创建日志记录器
+        self.logger = logging.getLogger("GNSSManager")
+        self.logger.info(f"初始化{device_type}的GNSS管理器")
+        
+        # 设备类型
+        self.device_type = device_type.lower()
+        
+        # 串口对象
+        self.serial = None
+        
+        # 监控线程
+        self.monitor_thread = None
+        self.monitor_running = False
+        
+        # 设备状态
+        self.device_status = {
+            "connected": False,
+            "last_data_time": 0,
+            "firmware_version": "",
+            "device_model": "",
+            "working_mode": ""
+        }
+        
+        # 卫星状态
+        self.satellite_stats = {
+            "current_satellites": 0,
+            "max_satellites": 0,
+            "quality": 0,
+            "last_update_time": 0,
+            "satellite_systems": {
+                "GPS": 0,
+                "GLONASS": 0,
+                "Galileo": 0,
+                "BeiDou": 0
+            }
+        }
+        
+        # 位置信息
+        self.position_info = {
+            "latitude": 0.0,
+            "longitude": 0.0,
+            "altitude": 0.0,
+            "hdop": 0.0,
+            "fix_type": 0,
+            "last_update_time": 0
+        }
+        
+        # 基站特有信息
+        if self.device_type == "base":
+            self.base_info = {
+                "rtcm_message_count": 0,
+                "rtcm_last_sent_time": 0,
+                "rtcm_messages_by_type": {}
+            }
+        
+        # 移动站特有信息
+        elif self.device_type == "rover":
+            self.rover_info = {
+                "rtcm_received_count": 0,
+                "rtcm_last_received_time": 0,
+                "nmea_message_count": 0,
+                "nmea_last_received_time": 0,
+                "solution_status": "未知",
+                "heading": 0.0
+            }
+        
+        self.logger.info(f"{device_type}的GNSS管理器初始化完成")
+    
+    def set_serial(self, serial_obj):
+        """
+        设置串口对象
+        
+        Args:
+            serial_obj: 串口对象
+        """
+        self.serial = serial_obj
+        
+        if self.serial and self.serial.is_open:
+            self.device_status["connected"] = True
+            self.logger.info(f"已设置GNSS串口: {self.serial.port}")
+        else:
+            self.device_status["connected"] = False
+            self.logger.warning("设置的GNSS串口未打开")
+    
+    def is_connected(self):
+        """
+        检查GNSS设备是否已连接
+        
+        Returns:
+            bool: 是否已连接
+        """
+        return (self.serial is not None and 
+                self.serial.is_open and 
+                self.device_status["connected"])
+    
+    def update_satellite_info(self, satellite_count, quality):
+        """
+        更新卫星信息
+        
+        Args:
+            satellite_count: 卫星数量
+            quality: 定位质量
+        """
+        self.satellite_stats["current_satellites"] = satellite_count
+        self.satellite_stats["quality"] = quality
+        self.satellite_stats["last_update_time"] = time.time()
+        
+        # 更新最大卫星数
+        if satellite_count > self.satellite_stats["max_satellites"]:
+            self.satellite_stats["max_satellites"] = satellite_count
+        
+        # 日志记录卫星变化(避免过多日志，只在数量变化或质量变化时记录)
+        log_change = False
+        
+        if hasattr(self, '_last_sat_count') and hasattr(self, '_last_quality'):
+            if self._last_sat_count != satellite_count or self._last_quality != quality:
+                log_change = True
+        else:
+            log_change = True
+        
+        if log_change:
+            self.logger.debug(f"更新卫星信息: 卫星数={satellite_count}, 质量={quality}")
+            self._last_sat_count = satellite_count
+            self._last_quality = quality
+    
+    def update_position(self, lat, lon, alt, hdop=0.0, fix_type=0):
+        """
+        更新位置信息
+        
+        Args:
+            lat: 纬度
+            lon: 经度
+            alt: 高度
+            hdop: 水平精度因子
+            fix_type: 定位类型
+        """
+        self.position_info["latitude"] = lat
+        self.position_info["longitude"] = lon
+        self.position_info["altitude"] = alt
+        self.position_info["hdop"] = hdop
+        self.position_info["fix_type"] = fix_type
+        self.position_info["last_update_time"] = time.time()
+        
+        # 日志记录（低频率）
+        current_time = time.time()
+        if not hasattr(self, '_last_position_log_time') or current_time - self._last_position_log_time > 30:
+            self.logger.debug(f"位置更新: 经度={lon:.7f}, 纬度={lat:.7f}, 高度={alt:.2f}m, HDOP={hdop:.1f}")
+            self._last_position_log_time = current_time
+    
+    def send_command(self, command, wait_for_response=True, timeout=1.0):
+        """
+        发送命令到GNSS设备
+        
+        Args:
+            command: 要发送的命令，可以是字符串或字节
+            wait_for_response: 是否等待响应
+            timeout: 等待响应的超时时间（秒）
+            
+        Returns:
+            Tuple[bool, List[str]]: (成功标志, 响应列表)
+        """
+        if not self.is_connected():
+            self.logger.error("GNSS设备未连接，无法发送命令")
+            return False, []
+        
+        try:
+            # 转换命令格式
+            if isinstance(command, str):
+                if not command.endswith('\r\n'):
+                    command += '\r\n'
+                command = command.encode('ascii')
+            
+            # 先清空输入缓冲区
+            if self.serial.in_waiting > 0:
+                self.serial.read(self.serial.in_waiting)
+            
+            # 发送命令
+            self.serial.write(command)
+            self.logger.debug(f"发送命令: {command}")
+            
+            # 如果不等待响应，直接返回
+            if not wait_for_response:
+                return True, []
+            
+            # 等待响应
+            responses = []
+            start_time = time.time()
+            
+            while time.time() - start_time < timeout:
+                if self.serial.in_waiting > 0:
+                    line = self.serial.readline()
+                    if line:
+                        response = line.decode('ascii', errors='ignore').strip()
+                        responses.append(response)
+                        self.logger.debug(f"命令响应: {response}")
+                
+                # 如果有响应并且是成功的，可以提前返回
+                if responses and any("OK" in r for r in responses):
+                    return True, responses
+                    
+                # 小延时
+                time.sleep(0.01)
+            
+            # 如果没有收到任何响应
+            if not responses:
+                self.logger.warning(f"命令无响应: {command}")
+            
+            return len(responses) > 0, responses
+                
+        except Exception as e:
+            self.logger.error(f"发送命令失败: {str(e)}")
+            return False, []
+    
+    def start_monitoring(self):
+        """启动GNSS设备监控"""
+        if self.monitor_thread and self.monitor_thread.is_alive():
+            self.logger.warning("GNSS监控已经在运行中")
+            return
+        
+        self.monitor_running = True
+        self.monitor_thread = threading.Thread(target=self._monitor_loop, name="GNSS-Monitor")
+        self.monitor_thread.daemon = True
+        self.monitor_thread.start()
+        self.logger.info("已启动GNSS设备监控")
+    
+    def stop_monitoring(self):
+        """停止GNSS设备监控"""
+        self.monitor_running = False
+        
+        if self.monitor_thread and self.monitor_thread.is_alive():
+            self.monitor_thread.join(timeout=1.0)
+            self.logger.info("已停止GNSS设备监控")
+    
+    def _monitor_loop(self):
+        """GNSS设备监控循环"""
+        check_interval = 10  # 每10秒检查一次
+        last_check_time = 0
+        last_status_log = 0
+        
+        while self.monitor_running:
+            try:
+                current_time = time.time()
+                
+                # 定期检查设备状态
+                if current_time - last_check_time >= check_interval:
+                    self._check_device_status()
+                    last_check_time = current_time
+                
+                # 定期记录状态日志（每60秒）
+                if current_time - last_status_log >= 60:
+                    self._log_device_status()
+                    last_status_log = current_time
+                
+                # 小延时
+                time.sleep(1.0)
+                
+            except Exception as e:
+                self.logger.error(f"GNSS监控异常: {str(e)}")
+                time.sleep(5.0)  # 出错后等待5秒再继续
+    
+    def _check_device_status(self):
+        """检查GNSS设备状态"""
+        if not self.is_connected():
+            return
+        
+        try:
+            # 检查设备是否有响应
+            success, responses = self.send_command("$WTRTK,QRY,STATUS*FF")
+            
+            if success:
+                self.device_status["last_data_time"] = time.time()
+                
+                # 尝试解析设备型号和工作模式
+                for response in responses:
+                    if "MODE" in response:
+                        parts = response.split(",")
+                        for part in parts:
+                            if ":" in part:
+                                key, value = part.split(":", 1)
+                                key = key.strip()
+                                value = value.strip()
+                                
+                                if key == "MODE":
+                                    self.device_status["working_mode"] = value
+            else:
+                # 如果无响应，尝试查询版本
+                success, responses = self.send_command("$WTRTK,QRY,VERSION*FF")
+                if success:
+                    self.device_status["last_data_time"] = time.time()
+                    
+                    # 尝试解析固件版本
+                    for response in responses:
+                        if "VERSION" in response:
+                            self.device_status["firmware_version"] = response.split(":")[-1].strip()
+            
+            # 检查数据活动
+            if self.serial.in_waiting > 0:
+                self.device_status["last_data_time"] = time.time()
+                
+        except Exception as e:
+            self.logger.error(f"检查设备状态时出错: {str(e)}")
+    
+    def _log_device_status(self):
+        """记录设备状态"""
+        # 计算设备活动状态
+        current_time = time.time()
+        time_since_last_data = current_time - self.device_status["last_data_time"] if self.device_status["last_data_time"] > 0 else float('inf')
+        
+        device_active = time_since_last_data < 30  # 30秒内有数据
+        
+        # 构建状态日志
+        if self.device_type == "base":
+            self.logger.info(
+                f"基站状态: 连接={self.is_connected()}, 活动={device_active}, "
+                f"上次数据={time_since_last_data:.1f}秒前, "
+                f"工作模式={self.device_status['working_mode']}, "
+                f"卫星数={self.satellite_stats['current_satellites']}, "
+                f"定位质量={self.satellite_stats['quality']}"
+            )
+        else:  # rover
+            self.logger.info(
+                f"移动站状态: 连接={self.is_connected()}, 活动={device_active}, "
+                f"上次数据={time_since_last_data:.1f}秒前, "
+                f"工作模式={self.device_status['working_mode']}, "
+                f"卫星数={self.satellite_stats['current_satellites']}, "
+                f"定位质量={self.satellite_stats['quality']}, "
+                f"位置: {self.position_info['latitude']:.7f}, {self.position_info['longitude']:.7f}"
+            )
+    
+    def update_rtcm_stats(self, message_type=None, is_base=True):
+        """
+        更新RTCM统计信息
+        
+        Args:
+            message_type: RTCM消息类型
+            is_base: 是否为基站
+        """
+        current_time = time.time()
+        
+        if is_base and self.device_type == "base":
+            # 更新基站RTCM发送统计
+            self.base_info["rtcm_message_count"] += 1
+            self.base_info["rtcm_last_sent_time"] = current_time
+            
+            if message_type:
+                if message_type not in self.base_info["rtcm_messages_by_type"]:
+                    self.base_info["rtcm_messages_by_type"][message_type] = 0
+                self.base_info["rtcm_messages_by_type"][message_type] += 1
+                
+        elif not is_base and self.device_type == "rover":
+            # 更新移动站RTCM接收统计
+            self.rover_info["rtcm_received_count"] += 1
+            self.rover_info["rtcm_last_received_time"] = current_time
+    
+    def update_nmea_stats(self, message_type=None):
+        """
+        更新NMEA统计信息（移动站）
+        
+        Args:
+            message_type: NMEA消息类型
+        """
+        if self.device_type != "rover":
+            return
+        
+        self.rover_info["nmea_message_count"] += 1
+        self.rover_info["nmea_last_received_time"] = time.time()
+    
+    def get_status_summary(self):
+        """
+        获取状态摘要
+        
+        Returns:
+            Dict: 状态摘要
+        """
+        summary = {
+            "device_type": self.device_type,
+            "connected": self.is_connected(),
+            "satellites": self.satellite_stats["current_satellites"],
+            "quality": self.satellite_stats["quality"]
+        }
+        
+        # 添加位置信息
+        if self.position_info["last_update_time"] > 0:
+            summary["position"] = {
+                "latitude": self.position_info["latitude"],
+                "longitude": self.position_info["longitude"],
+                "altitude": self.position_info["altitude"],
+                "fix_type": self.position_info["fix_type"]
+            }
+        
+        # 添加设备特有信息
+        if self.device_type == "base":
+            summary["base_info"] = {
+                "rtcm_sent": self.base_info["rtcm_message_count"],
+                "last_sent": self.base_info["rtcm_last_sent_time"]
+            }
+        elif self.device_type == "rover":
+            summary["rover_info"] = {
+                "rtcm_received": self.rover_info["rtcm_received_count"],
+                "nmea_count": self.rover_info["nmea_message_count"],
+                "solution_status": self.rover_info["solution_status"]
+            }
+        
+        return summary
+
+    def get_device_info(self):
+        """
+        获取设备信息
+        
+        Returns:
+            Dict: 设备信息
+        """
+        return {
+            "device_type": self.device_type,
+            "firmware_version": self.device_status["firmware_version"],
+            "device_model": self.device_status["device_model"],
+            "working_mode": self.device_status["working_mode"]
+        }
+    
+    def reset_device(self):
+        """
+        重置GNSS设备
+        
+        Returns:
+            bool: 是否成功发送重置命令
+        """
+        self.logger.warning("重置GNSS设备")
+        
+        # 尝试UM960重置命令
+        success, _ = self.send_command("$WTRTK,CFG,RESET*FF")
+        
+        # 如果失败，尝试通用NMEA重置命令
+        if not success:
+            success, _ = self.send_command("$PMTK104*37")
+        
+        # 记录重置结果
+        if success:
+            self.logger.info("GNSS设备重置命令已发送")
+        else:
+            self.logger.error("GNSS设备重置命令发送失败")
+        
+        return success 

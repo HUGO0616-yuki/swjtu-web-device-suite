@@ -1,0 +1,30 @@
+2025-08-22 12:20:42 - BaseStation - INFO - 日志系统初始化完成
+2025-08-22 12:20:42 - BaseStation - INFO - 日志文件: C:\Users\31314\Desktop\GNSS方案2\8.18基站移动站双站方案\Base\BaseStation\log\base_station_20250822_122042.log
+2025-08-22 12:20:42 - BaseStation - INFO - MQTT客户端初始化完成，服务器: 47.109.186.34:1883
+2025-08-22 12:20:42 - BaseStation - INFO - 使用参数打开串口: {'port': 'COM10', 'baudrate': 460800, 'timeout': 0.05, 'dsrdtr': False, 'rtscts': False}
+2025-08-22 12:20:42 - BaseStation - INFO - 串口连接已建立: COM10
+2025-08-22 12:20:42 - BaseStation - INFO - 配置GPS接收机...
+2025-08-22 12:20:42 - BaseStation - INFO - GPS数据处理线程启动
+2025-08-22 12:20:42 - BaseStation - INFO - NMEA消息处理线程启动
+2025-08-22 12:20:42 - BaseStation - INFO - NMEA消息处理线程启动
+2025-08-22 12:20:42 - BaseStation - INFO - NMEA消息处理线程启动
+2025-08-22 12:20:42 - BaseStation - INFO - 已创建 4 个处理线程
+2025-08-22 12:20:42 - BaseStation - INFO - 开始主数据读取循环...
+2025-08-22 12:20:43 - BaseStation - INFO - MQTT连接成功
+2025-08-22 12:20:43 - BaseStation - WARNING - RTCM缓冲区过大 (8266 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:43 - BaseStation - WARNING - RTCM缓冲区过大 (8453 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:44 - BaseStation - WARNING - RTCM缓冲区过大 (8239 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:44 - BaseStation - WARNING - RTCM缓冲区过大 (8351 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:44 - BaseStation - WARNING - RTCM缓冲区过大 (8240 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:45 - BaseStation - WARNING - RTCM缓冲区过大 (8307 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:45 - BaseStation - WARNING - RTCM缓冲区过大 (8346 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:46 - BaseStation - WARNING - RTCM缓冲区过大 (8386 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:46 - BaseStation - WARNING - RTCM缓冲区过大 (8340 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:46 - BaseStation - WARNING - RTCM缓冲区过大 (8524 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:47 - BaseStation - WARNING - RTCM缓冲区过大 (8391 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:47 - BaseStation - WARNING - RTCM缓冲区过大 (8324 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:48 - BaseStation - WARNING - RTCM缓冲区过大 (8223 字节) 且无有效消息头，清空前半部分
+2025-08-22 12:20:48 - BaseStation - INFO - 用户中断，正在关闭...
+2025-08-22 12:20:48 - BaseStation - INFO - 正在清理资源...
+2025-08-22 12:20:50 - BaseStation - INFO - MQTT正常断开连接
+2025-08-22 12:20:50 - BaseStation - INFO - 资源清理完成

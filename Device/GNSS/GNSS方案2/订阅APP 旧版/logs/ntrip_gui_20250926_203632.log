@@ -1,0 +1,21 @@
+2025-09-26 20:36:32,812 - ntrip_gui - INFO - 数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data
+2025-09-26 20:36:32,813 - ntrip_gui - INFO - 已设置multi_writer的数据根目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data
+2025-09-26 20:36:33,016 - ntrip_gui - INFO - NTRIP订阅系统GUI已启动
+2025-09-26 20:37:12,076 - ntrip_gui - INFO - 订阅者 NTRIP1 已启动
+2025-09-26 20:37:12,106 - ntrip_gui - INFO - 订阅者 NTRIP2 已启动
+2025-09-26 20:37:12,137 - ntrip_gui - INFO - 订阅者 NTRIP3 已启动
+2025-09-26 20:37:19,745 - ntrip_gui - INFO - 订阅者 NTRIP1 已停止
+2025-09-26 20:37:19,746 - ntrip_gui - INFO - 订阅者 NTRIP2 已停止
+2025-09-26 20:37:19,747 - ntrip_gui - INFO - 订阅者 NTRIP3 已停止
+2025-09-26 20:37:29,440 - ntrip_gui - INFO - 订阅者 NTRIP1 已启动
+2025-09-26 20:37:29,469 - ntrip_gui - INFO - 订阅者 NTRIP2 已启动
+2025-09-26 20:37:29,474 - ntrip_gui - INFO - 订阅者 NTRIP3 已启动
+2025-09-26 20:37:34,602 - ntrip_gui - INFO - 订阅者 NTRIP1 已停止
+2025-09-26 20:37:34,604 - ntrip_gui - INFO - 订阅者 NTRIP2 已停止
+2025-09-26 20:37:34,605 - ntrip_gui - INFO - 订阅者 NTRIP3 已停止
+2025-09-26 20:38:26,598 - ntrip_gui - INFO - 订阅者 NTRIP1 已启动
+2025-09-26 20:38:26,628 - ntrip_gui - INFO - 订阅者 NTRIP2 已启动
+2025-09-26 20:38:26,643 - ntrip_gui - INFO - 订阅者 NTRIP3 已启动
+2025-09-26 20:39:23,220 - ntrip_gui - INFO - 订阅者 NTRIP1 已停止
+2025-09-26 20:39:23,221 - ntrip_gui - INFO - 订阅者 NTRIP2 已停止
+2025-09-26 20:39:23,222 - ntrip_gui - INFO - 订阅者 NTRIP3 已停止

@@ -1,0 +1,37 @@
+2025-09-26 20:43:39,612 - ntrip_subscriber - INFO - 启动订阅者 NTRIP1
+2025-09-26 20:43:39,648 - ntrip_subscriber - INFO - 订阅者 NTRIP1 启动成功
+2025-09-26 20:43:39,648 - ntrip_subscriber - INFO - 启动订阅者 NTRIP2
+2025-09-26 20:43:39,679 - ntrip_subscriber - INFO - 订阅者 NTRIP2 启动成功
+2025-09-26 20:43:39,679 - ntrip_subscriber - INFO - 启动订阅者 NTRIP3
+2025-09-26 20:43:39,710 - ntrip_subscriber - INFO - 订阅者 NTRIP3 启动成功
+2025-09-26 20:43:39,710 - ntrip_subscriber - INFO - 已启动 3 个订阅者
+2025-09-26 20:43:39,711 - ntrip_subscriber - INFO - 监控线程已启动
+2025-09-26 20:43:39,711 - ntrip_subscriber - INFO - NTRIP订阅系统已启动，按 Ctrl+C 停止
+2025-09-26 20:43:39,711 - ntrip_subscriber - WARNING - 订阅者 NTRIP1 MQTT连接已断开，尝试重启
+2025-09-26 20:43:39,712 - ntrip_subscriber - INFO - 停止订阅者 NTRIP1
+2025-09-26 20:43:39,713 - ntrip_subscriber - INFO - 订阅者 NTRIP1 已停止
+2025-09-26 20:43:39,713 - ntrip_subscriber - INFO - 启动订阅者 NTRIP1
+2025-09-26 20:43:39,717 - ntrip_subscriber - INFO - 订阅者 NTRIP1 启动成功
+2025-09-26 20:43:39,717 - ntrip_subscriber - WARNING - 订阅者 NTRIP2 MQTT连接已断开，尝试重启
+2025-09-26 20:43:39,717 - ntrip_subscriber - INFO - 停止订阅者 NTRIP2
+2025-09-26 20:43:39,718 - ntrip_subscriber - INFO - 订阅者 NTRIP2 已停止
+2025-09-26 20:43:39,718 - ntrip_subscriber - INFO - 启动订阅者 NTRIP2
+2025-09-26 20:43:39,722 - ntrip_subscriber - INFO - 订阅者 NTRIP2 启动成功
+2025-09-26 20:43:39,722 - ntrip_subscriber - WARNING - 订阅者 NTRIP3 MQTT连接已断开，尝试重启
+2025-09-26 20:43:39,722 - ntrip_subscriber - INFO - 停止订阅者 NTRIP3
+2025-09-26 20:43:39,724 - ntrip_subscriber - INFO - 订阅者 NTRIP3 已停止
+2025-09-26 20:43:39,724 - ntrip_subscriber - INFO - 启动订阅者 NTRIP3
+2025-09-26 20:43:39,740 - ntrip_subscriber - INFO - 订阅者 NTRIP3 启动成功
+2025-09-26 20:43:39,740 - ntrip_subscriber - INFO - 当前有 3 个订阅者在运行
+2025-09-26 20:43:39,740 - ntrip_subscriber - INFO - 订阅者 NTRIP1: 连接=False, 数据量=0
+2025-09-26 20:43:39,740 - ntrip_subscriber - INFO - 订阅者 NTRIP2: 连接=False, 数据量=0
+2025-09-26 20:43:39,741 - ntrip_subscriber - INFO - 订阅者 NTRIP3: 连接=False, 数据量=0
+2025-09-26 20:43:43,070 - ntrip_subscriber - INFO - 收到信号 2，准备停止服务
+2025-09-26 20:43:43,070 - ntrip_subscriber - INFO - 停止订阅者 NTRIP1
+2025-09-26 20:43:43,071 - ntrip_subscriber - INFO - 订阅者 NTRIP1 已停止
+2025-09-26 20:43:43,072 - ntrip_subscriber - INFO - 停止订阅者 NTRIP2
+2025-09-26 20:43:43,073 - ntrip_subscriber - INFO - 订阅者 NTRIP2 已停止
+2025-09-26 20:43:43,073 - ntrip_subscriber - INFO - 停止订阅者 NTRIP3
+2025-09-26 20:43:43,074 - ntrip_subscriber - INFO - 订阅者 NTRIP3 已停止
+2025-09-26 20:43:43,074 - ntrip_subscriber - INFO - 所有订阅者已停止
+2025-09-26 20:43:43,074 - ntrip_subscriber - INFO - 所有订阅者已停止

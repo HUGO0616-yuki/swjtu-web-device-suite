@@ -1,0 +1,13 @@
+2025-08-20 15:50:41,922 - test_file_write - INFO - 开始测试文件写入功能
+2025-08-20 15:50:41,923 - test_file_write - INFO - 文件管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\TEST
+2025-08-20 15:50:41,923 - test_file_write - INFO - 测试单条数据写入...
+2025-08-20 15:50:41,926 - test_file_write - INFO - 单条数据写入结果: True
+2025-08-20 15:50:41,926 - test_file_write - INFO - 测试批量数据写入...
+2025-08-20 15:50:41,927 - test_file_write - INFO - 缓冲区大小: 5
+2025-08-20 15:50:41,929 - test_file_write - INFO - 缓冲区刷新完成
+2025-08-20 15:50:41,929 - test_file_write - INFO - CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\TEST\20250820\TEST_20250820_155041.csv, 大小: 440 字节
+2025-08-20 15:50:41,929 - test_file_write - INFO - 文件内容: timestamp,longitude,latitude,altitude,num_sat,fix_quality,accuracy
+2025-08-20 15:50:41,116.3883,39.9289,50.0,42,RTK fixed,0.01m
+2025-08-20 15:50:41,116.3883,39.9289,50.0,42,RTK fixed,0.01m
+2025-08-20 ...
+2025-08-20 15:50:41,930 - test_file_write - INFO - 文件写入测试完成

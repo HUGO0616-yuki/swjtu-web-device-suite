@@ -1,0 +1,15 @@
+[Unit]
+Description=Sensors Data Collection Service
+After=network.target
+
+[Service]
+Type=forking
+User=radxa
+Group=radxa
+WorkingDirectory=/home/radxa/临时代码存放地
+ExecStart=/home/radxa/临时代码存放地/start_sensors.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target 

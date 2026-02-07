@@ -1,0 +1,542 @@
+2025-09-26 23:15:04,778 - NTRIP1 - INFO - 确保数据目录存在: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data
+2025-09-26 23:15:04,779 - NTRIP1 - INFO - 多线程文件写入管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1
+2025-09-26 23:15:04,779 - NTRIP1 - INFO - 数据目录可写: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1
+2025-09-26 23:15:04,780 - NTRIP1 - INFO - NTRIP订阅者 NTRIP1 初始化完成
+2025-09-26 23:15:04,786 - NTRIP1 - INFO - 使用简单文件写入器，无需启动额外的处理线程
+2025-09-26 23:15:04,786 - NTRIP1 - INFO - 正在连接MQTT服务器 8.137.34.245:1883
+2025-09-26 23:15:04,812 - NTRIP1 - INFO - 订阅者 NTRIP1 已启动
+2025-09-26 23:15:05,778 - NTRIP1 - INFO - 已连接到MQTT服务器，订阅主题: GPS/Ntrip/1
+2025-09-26 23:15:07,037 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:07,037 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:07,037 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:05', 'status': '', 'latitude': 22.713058321666665, 'longitude': 114.19909347166667, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:08,038 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:08,039 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:08,039 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:06', 'status': '', 'latitude': 22.713058366666665, 'longitude': 114.19909345166667, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:08,992 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:08,992 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:08,993 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:07', 'status': '', 'latitude': 22.71305834, 'longitude': 114.19909347166667, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:10,026 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:10,026 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:10,026 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:08', 'status': '', 'latitude': 22.713058391666667, 'longitude': 114.19909346166666, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:11,038 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:11,038 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:11,038 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:09', 'status': '', 'latitude': 22.713058335, 'longitude': 114.19909347166667, 'altitude': 251.948, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:12,085 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:12,085 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:12,085 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:10', 'status': '', 'latitude': 22.713058356666668, 'longitude': 114.19909344666667, 'altitude': 251.948, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:13,046 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:13,046 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:13,046 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:11', 'status': '', 'latitude': 22.713058325, 'longitude': 114.19909345166667, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:13,997 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:13,998 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:13,998 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:12', 'status': '', 'latitude': 22.713058355, 'longitude': 114.19909345833334, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:14,997 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:14,997 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:14,997 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:13', 'status': '', 'latitude': 22.713058326666665, 'longitude': 114.19909347, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:16,065 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:16,065 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:16,065 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:14', 'status': '', 'latitude': 22.713058358333335, 'longitude': 114.19909344166666, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:16,065 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:15:16,066 - NTRIP1 - INFO - 写入统计: 成功=10, 失败=0
+2025-09-26 23:15:17,038 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:17,039 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:17,039 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:15', 'status': '', 'latitude': 22.713058328333332, 'longitude': 114.19909342833333, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:18,077 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:18,078 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:18,078 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:16', 'status': '', 'latitude': 22.713058358333335, 'longitude': 114.19909347333333, 'altitude': 251.946, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:18,966 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:18,966 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:18,966 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:17', 'status': '', 'latitude': 22.713058375, 'longitude': 114.199093435, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:19,997 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:19,997 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:19,997 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:18', 'status': '', 'latitude': 22.713058351666668, 'longitude': 114.199093455, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:20,965 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:20,965 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:20,965 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:19', 'status': '', 'latitude': 22.713058355, 'longitude': 114.199093445, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:22,585 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:22,586 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:22,586 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:20', 'status': '', 'latitude': 22.713058381666666, 'longitude': 114.199093425, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:23,037 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:23,037 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:23,037 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:21', 'status': '', 'latitude': 22.713058341666667, 'longitude': 114.19909348333333, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:24,018 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:24,019 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:24,019 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:22', 'status': '', 'latitude': 22.713058341666667, 'longitude': 114.19909344333334, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:25,018 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:25,019 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:25,019 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:23', 'status': '', 'latitude': 22.713058355, 'longitude': 114.19909347166667, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:25,917 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:25,918 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:25,918 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:24', 'status': '', 'latitude': 22.71305838, 'longitude': 114.19909346, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:25,919 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:15:25,919 - NTRIP1 - INFO - 写入统计: 成功=20, 失败=0
+2025-09-26 23:15:27,097 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:27,097 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:27,097 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:25', 'status': '', 'latitude': 22.713058346666667, 'longitude': 114.19909346166666, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:27,937 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:27,937 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:27,937 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:26', 'status': '', 'latitude': 22.713058365, 'longitude': 114.19909344166666, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:29,054 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:29,055 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:29,055 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:27', 'status': '', 'latitude': 22.713058366666665, 'longitude': 114.19909343833334, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:30,006 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:30,007 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:30,007 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:28', 'status': '', 'latitude': 22.713058375, 'longitude': 114.19909346, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:31,037 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:31,038 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:31,038 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:29', 'status': '', 'latitude': 22.713058378333333, 'longitude': 114.19909345666667, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:32,006 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:32,006 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:32,006 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:30', 'status': '', 'latitude': 22.713058341666667, 'longitude': 114.19909344333334, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:33,038 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:33,039 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:33,040 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:31', 'status': '', 'latitude': 22.713058373333332, 'longitude': 114.19909343666667, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:33,958 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:33,958 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:33,958 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:32', 'status': '', 'latitude': 22.713058355, 'longitude': 114.19909344833333, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:35,046 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:35,047 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:35,048 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:33', 'status': '', 'latitude': 22.71305836, 'longitude': 114.19909342333334, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:36,018 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:36,018 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:36,019 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:34', 'status': '', 'latitude': 22.713058345, 'longitude': 114.19909344833333, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:36,019 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:15:36,019 - NTRIP1 - INFO - 写入统计: 成功=30, 失败=0
+2025-09-26 23:15:36,978 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:36,978 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:36,979 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:35', 'status': '', 'latitude': 22.71305836, 'longitude': 114.19909341333333, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:38,038 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:38,039 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:38,039 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:36', 'status': '', 'latitude': 22.713058375, 'longitude': 114.19909344833333, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:38,959 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:38,959 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:38,959 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:37', 'status': '', 'latitude': 22.713058356666668, 'longitude': 114.19909344666667, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:40,015 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:40,015 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:40,015 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:38', 'status': '', 'latitude': 22.713058376666666, 'longitude': 114.19909344333334, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:40,975 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:40,976 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:40,976 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:39', 'status': '', 'latitude': 22.713058358333335, 'longitude': 114.19909343666667, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:42,007 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:42,008 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:42,008 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:40', 'status': '', 'latitude': 22.713058381666666, 'longitude': 114.19909347166667, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:43,039 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:43,039 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:43,039 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:41', 'status': '', 'latitude': 22.713058371666666, 'longitude': 114.19909347166667, 'altitude': 251.958, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:44,014 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:44,014 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:44,014 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:42', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909346166666, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:45,563 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:45,564 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:45,564 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:43', 'status': '', 'latitude': 22.713058378333333, 'longitude': 114.19909345166667, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:46,653 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:46,653 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:46,653 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:44', 'status': '', 'latitude': 22.713058415, 'longitude': 114.19909345666667, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:46,653 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:15:46,654 - NTRIP1 - INFO - 写入统计: 成功=40, 失败=0
+2025-09-26 23:15:47,020 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:47,020 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:47,020 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:45', 'status': '', 'latitude': 22.713058371666666, 'longitude': 114.19909347166667, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:48,019 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:48,020 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:48,020 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:46', 'status': '', 'latitude': 22.713058383333333, 'longitude': 114.19909344333334, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:49,019 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:49,020 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:49,021 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:47', 'status': '', 'latitude': 22.713058368333332, 'longitude': 114.199093445, 'altitude': 251.957, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:50,087 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:50,087 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:50,087 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:48', 'status': '', 'latitude': 22.713058381666666, 'longitude': 114.19909347666666, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:51,079 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:51,079 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:51,079 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:49', 'status': '', 'latitude': 22.713058366666665, 'longitude': 114.19909347166667, 'altitude': 251.96, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:52,088 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:52,088 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:52,088 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:50', 'status': '', 'latitude': 22.713058403333335, 'longitude': 114.19909346, 'altitude': 251.959, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:53,039 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:53,039 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:53,039 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:51', 'status': '', 'latitude': 22.71305836333333, 'longitude': 114.19909347, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:53,999 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:53,999 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:54,000 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:52', 'status': '', 'latitude': 22.713058381666666, 'longitude': 114.19909345166667, 'altitude': 251.958, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:55,038 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:55,039 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:55,039 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:53', 'status': '', 'latitude': 22.713058365, 'longitude': 114.19909344333334, 'altitude': 251.959, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:56,000 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:56,000 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:56,001 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:54', 'status': '', 'latitude': 22.713058375, 'longitude': 114.19909345666667, 'altitude': 251.959, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:56,001 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:15:56,001 - NTRIP1 - INFO - 写入统计: 成功=50, 失败=0
+2025-09-26 23:15:57,047 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:57,048 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:57,048 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:55', 'status': '', 'latitude': 22.71305838, 'longitude': 114.19909345166667, 'altitude': 251.959, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:58,086 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:58,087 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:58,087 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:56', 'status': '', 'latitude': 22.71305838, 'longitude': 114.19909345833334, 'altitude': 251.961, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:15:59,127 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:15:59,128 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:15:59,128 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:57', 'status': '', 'latitude': 22.713058401666668, 'longitude': 114.19909345166667, 'altitude': 251.959, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:00,139 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:00,139 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:00,139 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:58', 'status': '', 'latitude': 22.713058378333333, 'longitude': 114.19909345, 'altitude': 251.96, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:01,048 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:01,048 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:01,049 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:15:59', 'status': '', 'latitude': 22.713058376666666, 'longitude': 114.19909346, 'altitude': 251.961, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:02,010 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:02,010 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:02,011 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:00', 'status': '', 'latitude': 22.71305838, 'longitude': 114.19909347166667, 'altitude': 251.962, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:02,967 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:02,968 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:02,968 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:01', 'status': '', 'latitude': 22.713058378333333, 'longitude': 114.199093435, 'altitude': 251.964, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:04,002 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:04,003 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:04,003 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:02', 'status': '', 'latitude': 22.713058388333334, 'longitude': 114.19909346833333, 'altitude': 251.963, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:05,079 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:05,079 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:05,079 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:03', 'status': '', 'latitude': 22.713058371666666, 'longitude': 114.19909347, 'altitude': 251.957, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:05,999 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:06,000 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:06,000 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:04', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909346, 'altitude': 251.959, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:06,001 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:16:06,001 - NTRIP1 - INFO - 写入统计: 成功=60, 失败=0
+2025-09-26 23:16:06,959 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:06,959 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:06,959 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:05', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909348166667, 'altitude': 251.958, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:08,059 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:08,060 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:08,060 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:06', 'status': '', 'latitude': 22.71305837, 'longitude': 114.199093465, 'altitude': 251.96, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:09,080 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:09,081 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:09,081 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:07', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909346666667, 'altitude': 251.964, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:10,087 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:10,087 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:10,087 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:08', 'status': '', 'latitude': 22.713058398333335, 'longitude': 114.19909345, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:10,959 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:10,959 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:10,959 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:09', 'status': '', 'latitude': 22.713058386666667, 'longitude': 114.19909347333333, 'altitude': 251.958, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:12,039 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:12,039 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:12,040 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:10', 'status': '', 'latitude': 22.71305838, 'longitude': 114.19909346333333, 'altitude': 251.959, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:13,047 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:13,047 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:13,048 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:11', 'status': '', 'latitude': 22.713058383333333, 'longitude': 114.19909346833333, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:13,999 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:14,000 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:14,000 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:12', 'status': '', 'latitude': 22.71305838, 'longitude': 114.19909347666666, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:14,960 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:14,961 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:14,961 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:13', 'status': '', 'latitude': 22.71305839, 'longitude': 114.19909348666667, 'altitude': 251.958, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:15,998 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:15,999 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:15,999 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:14', 'status': '', 'latitude': 22.713058388333334, 'longitude': 114.19909348, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:15,999 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:16:16,000 - NTRIP1 - INFO - 写入统计: 成功=70, 失败=0
+2025-09-26 23:16:16,999 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:16,999 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:16,999 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:15', 'status': '', 'latitude': 22.713058353333334, 'longitude': 114.19909347, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:18,087 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:18,087 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:18,087 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:16', 'status': '', 'latitude': 22.713058421666666, 'longitude': 114.1990935, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:19,079 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:19,079 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:19,079 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:17', 'status': '', 'latitude': 22.71305839, 'longitude': 114.1990935, 'altitude': 251.958, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:20,019 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:20,019 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:20,019 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:18', 'status': '', 'latitude': 22.713058398333335, 'longitude': 114.19909347666666, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:21,019 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:21,020 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:21,020 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:19', 'status': '', 'latitude': 22.713058388333334, 'longitude': 114.199093505, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:22,000 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:22,000 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:22,000 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:20', 'status': '', 'latitude': 22.71305839, 'longitude': 114.19909348, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:23,000 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:23,000 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:23,000 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:21', 'status': '', 'latitude': 22.713058375, 'longitude': 114.19909349333334, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:23,999 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:23,999 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:23,999 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:22', 'status': '', 'latitude': 22.713058393333334, 'longitude': 114.19909349166667, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:25,039 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:25,040 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:25,040 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:23', 'status': '', 'latitude': 22.71305836333333, 'longitude': 114.19909348166667, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:26,059 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:26,060 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:26,060 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:24', 'status': '', 'latitude': 22.713058376666666, 'longitude': 114.19909346, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:26,066 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:16:26,067 - NTRIP1 - INFO - 写入统计: 成功=80, 失败=0
+2025-09-26 23:16:26,959 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:26,959 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:26,959 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:25', 'status': '', 'latitude': 22.71305834, 'longitude': 114.199093495, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:28,060 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:28,063 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:28,064 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:26', 'status': '', 'latitude': 22.713058355, 'longitude': 114.19909348166667, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:29,039 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:29,040 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:29,040 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:27', 'status': '', 'latitude': 22.713058365, 'longitude': 114.19909347833334, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:30,006 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:30,007 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:30,007 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:28', 'status': '', 'latitude': 22.713058346666667, 'longitude': 114.199093465, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:30,984 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:30,985 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:30,985 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:29', 'status': '', 'latitude': 22.713058375, 'longitude': 114.199093475, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:31,959 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:31,960 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:31,960 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:30', 'status': '', 'latitude': 22.713058353333334, 'longitude': 114.19909348666667, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:33,041 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:33,041 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:33,041 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:31', 'status': '', 'latitude': 22.713058381666666, 'longitude': 114.19909346666667, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:34,299 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:34,300 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:34,300 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:32', 'status': '', 'latitude': 22.713058368333332, 'longitude': 114.19909348, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:35,049 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:35,050 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:35,050 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:33', 'status': '', 'latitude': 22.713058373333332, 'longitude': 114.199093475, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:36,047 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:36,048 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:36,048 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:34', 'status': '', 'latitude': 22.713058355, 'longitude': 114.19909346333333, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:36,049 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:16:36,049 - NTRIP1 - INFO - 写入统计: 成功=90, 失败=0
+2025-09-26 23:16:37,048 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:37,049 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:37,049 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:35', 'status': '', 'latitude': 22.713058366666665, 'longitude': 114.19909348, 'altitude': 251.947, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:38,089 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:38,090 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:38,090 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:36', 'status': '', 'latitude': 22.713058341666667, 'longitude': 114.199093465, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:39,127 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:39,128 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:39,128 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:37', 'status': '', 'latitude': 22.713058381666666, 'longitude': 114.19909350166667, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:40,089 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:40,089 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:40,089 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:38', 'status': '', 'latitude': 22.713058348333334, 'longitude': 114.19909349, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:41,001 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:41,001 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:41,001 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:39', 'status': '', 'latitude': 22.713058356666668, 'longitude': 114.19909350666667, 'altitude': 251.945, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:41,967 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:41,967 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:41,968 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:40', 'status': '', 'latitude': 22.713058366666665, 'longitude': 114.19909346166666, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:43,020 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:43,020 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:43,020 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:41', 'status': '', 'latitude': 22.713058393333334, 'longitude': 114.19909345333333, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:44,060 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:44,060 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:44,060 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:42', 'status': '', 'latitude': 22.713058351666668, 'longitude': 114.19909347833334, 'altitude': 251.948, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:45,053 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:45,053 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:45,054 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:43', 'status': '', 'latitude': 22.713058353333334, 'longitude': 114.19909349, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:46,000 - NTRIP1 - INFO - 已接收 100 条数据
+2025-09-26 23:16:46,001 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:46,001 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:46,001 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:44', 'status': '', 'latitude': 22.713058333333333, 'longitude': 114.19909349833334, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:46,001 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:16:46,001 - NTRIP1 - INFO - 写入统计: 成功=100, 失败=0
+2025-09-26 23:16:47,000 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:47,000 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:47,000 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:45', 'status': '', 'latitude': 22.713058378333333, 'longitude': 114.19909346333333, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:47,960 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:47,960 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:47,960 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:46', 'status': '', 'latitude': 22.713058355, 'longitude': 114.19909350333333, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:49,021 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:49,021 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:49,021 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:47', 'status': '', 'latitude': 22.713058388333334, 'longitude': 114.19909347666666, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:50,000 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:50,000 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:50,000 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:48', 'status': '', 'latitude': 22.71305837, 'longitude': 114.19909346166666, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:51,080 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:51,081 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:51,081 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:49', 'status': '', 'latitude': 22.71305838, 'longitude': 114.19909346166666, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:52,040 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:52,040 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:52,040 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:50', 'status': '', 'latitude': 22.713058391666667, 'longitude': 114.19909348666667, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:53,040 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:53,041 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:53,041 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:51', 'status': '', 'latitude': 22.713058366666665, 'longitude': 114.19909349, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:54,624 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:54,625 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:54,625 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:52', 'status': '', 'latitude': 22.713058381666666, 'longitude': 114.19909349, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:55,040 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:55,041 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:55,041 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:53', 'status': '', 'latitude': 22.713058401666668, 'longitude': 114.19909346333333, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:56,088 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:56,088 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:56,088 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:54', 'status': '', 'latitude': 22.713058368333332, 'longitude': 114.19909347166667, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:56,088 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:16:56,089 - NTRIP1 - INFO - 写入统计: 成功=110, 失败=0
+2025-09-26 23:16:57,081 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:57,081 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:57,081 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:55', 'status': '', 'latitude': 22.713058398333335, 'longitude': 114.19909348166667, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:58,525 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:58,525 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:58,526 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:56', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909347333333, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:16:59,100 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:16:59,100 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:16:59,100 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:57', 'status': '', 'latitude': 22.713058393333334, 'longitude': 114.19909350333333, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:00,080 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:00,081 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:00,081 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:58', 'status': '', 'latitude': 22.713058404999998, 'longitude': 114.199093485, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:01,038 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:01,038 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:01,038 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:16:59', 'status': '', 'latitude': 22.713058383333333, 'longitude': 114.19909349166667, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:02,080 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:02,080 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:02,080 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:00', 'status': '', 'latitude': 22.713058371666666, 'longitude': 114.19909349666666, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:02,961 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:02,961 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:02,961 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:01', 'status': '', 'latitude': 22.713058396666668, 'longitude': 114.19909348833333, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:04,009 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:04,009 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:04,010 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:02', 'status': '', 'latitude': 22.713058401666668, 'longitude': 114.19909350666667, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:05,021 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:05,022 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:05,022 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:03', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909349333334, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:06,081 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:06,081 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:06,081 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:04', 'status': '', 'latitude': 22.713058391666667, 'longitude': 114.1990935, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:06,081 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:17:06,083 - NTRIP1 - INFO - 写入统计: 成功=120, 失败=0
+2025-09-26 23:17:07,102 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:07,102 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:07,102 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:05', 'status': '', 'latitude': 22.713058411666665, 'longitude': 114.19909350666667, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:08,081 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:08,082 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:08,082 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:06', 'status': '', 'latitude': 22.713058386666667, 'longitude': 114.19909349, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:08,981 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:08,981 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:08,982 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:07', 'status': '', 'latitude': 22.713058413333332, 'longitude': 114.19909350333333, 'altitude': 251.949, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:10,000 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:10,001 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:10,001 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:08', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909350333333, 'altitude': 251.948, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:10,961 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:10,962 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:10,962 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:09', 'status': '', 'latitude': 22.71305839, 'longitude': 114.19909349666666, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:12,017 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:12,017 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:12,018 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:10', 'status': '', 'latitude': 22.713058381666666, 'longitude': 114.19909349833334, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:13,041 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:13,042 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:13,043 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:11', 'status': '', 'latitude': 22.713058404999998, 'longitude': 114.19909351666666, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:14,001 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:14,001 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:14,001 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:12', 'status': '', 'latitude': 22.71305841, 'longitude': 114.19909348833333, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:15,081 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:15,081 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:15,081 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:13', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909346666667, 'altitude': 251.962, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:16,001 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:16,001 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:16,001 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:14', 'status': '', 'latitude': 22.713058378333333, 'longitude': 114.199093505, 'altitude': 251.96, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:16,002 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:17:16,002 - NTRIP1 - INFO - 写入统计: 成功=130, 失败=0
+2025-09-26 23:17:17,042 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:17,042 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:17,042 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:15', 'status': '', 'latitude': 22.71305836166667, 'longitude': 114.19909348333333, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:18,002 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:18,002 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:18,002 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:16', 'status': '', 'latitude': 22.71305838, 'longitude': 114.1990935, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:19,517 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:19,518 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:19,519 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:17', 'status': '', 'latitude': 22.713058403333335, 'longitude': 114.199093505, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:20,089 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:20,089 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:20,089 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:18', 'status': '', 'latitude': 22.71305838, 'longitude': 114.199093495, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:21,041 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:21,041 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:21,041 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:19', 'status': '', 'latitude': 22.713058391666667, 'longitude': 114.19909348166667, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:22,088 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:22,089 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:22,089 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:20', 'status': '', 'latitude': 22.713058396666668, 'longitude': 114.19909348833333, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:23,041 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:23,042 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:23,042 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:21', 'status': '', 'latitude': 22.713058383333333, 'longitude': 114.1990935, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:23,969 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:23,970 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:23,971 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:22', 'status': '', 'latitude': 22.71305837, 'longitude': 114.19909348, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:25,061 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:25,061 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:25,061 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:23', 'status': '', 'latitude': 22.713058365, 'longitude': 114.19909349333334, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:26,021 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:26,022 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:26,022 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:24', 'status': '', 'latitude': 22.713058368333332, 'longitude': 114.19909348333333, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:26,023 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:17:26,023 - NTRIP1 - INFO - 写入统计: 成功=140, 失败=0
+2025-09-26 23:17:26,961 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:26,962 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:26,962 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:25', 'status': '', 'latitude': 22.713058351666668, 'longitude': 114.19909350666667, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:28,001 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:28,002 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:28,002 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:26', 'status': '', 'latitude': 22.71305836333333, 'longitude': 114.19909351166666, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:29,043 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:29,044 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:29,044 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:27', 'status': '', 'latitude': 22.713058383333333, 'longitude': 114.19909348666667, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:30,001 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:30,001 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:30,002 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:28', 'status': '', 'latitude': 22.71305839, 'longitude': 114.19909347666666, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:30,962 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:30,962 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:30,963 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:29', 'status': '', 'latitude': 22.713058398333335, 'longitude': 114.19909348333333, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:32,001 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:32,002 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:32,002 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:30', 'status': '', 'latitude': 22.713058376666666, 'longitude': 114.19909347833334, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:33,042 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:33,042 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:33,043 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:31', 'status': '', 'latitude': 22.713058386666667, 'longitude': 114.19909347666666, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:34,003 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:34,003 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:34,003 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:32', 'status': '', 'latitude': 22.713058388333334, 'longitude': 114.19909350333333, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:35,022 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:35,022 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:35,022 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:33', 'status': '', 'latitude': 22.713058375, 'longitude': 114.19909346666667, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:36,023 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:36,023 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:36,023 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:34', 'status': '', 'latitude': 22.713058376666666, 'longitude': 114.19909349666666, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:36,023 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:17:36,024 - NTRIP1 - INFO - 写入统计: 成功=150, 失败=0
+2025-09-26 23:17:36,969 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:36,970 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:36,970 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:35', 'status': '', 'latitude': 22.713058356666668, 'longitude': 114.199093515, 'altitude': 251.95, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:38,042 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:38,042 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:38,042 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:36', 'status': '', 'latitude': 22.713058376666666, 'longitude': 114.199093475, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:39,041 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:39,041 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:39,041 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:37', 'status': '', 'latitude': 22.713058391666667, 'longitude': 114.19909345166667, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:40,573 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:40,574 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:40,574 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:38', 'status': '', 'latitude': 22.713058388333334, 'longitude': 114.199093465, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:41,042 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:41,042 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:41,042 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:39', 'status': '', 'latitude': 22.71305837, 'longitude': 114.199093475, 'altitude': 251.955, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:42,110 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:42,110 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:42,110 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:40', 'status': '', 'latitude': 22.713058383333333, 'longitude': 114.199093465, 'altitude': 251.951, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:43,003 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:43,004 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:43,004 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:41', 'status': '', 'latitude': 22.713058378333333, 'longitude': 114.19909344833333, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:44,002 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:44,002 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:44,002 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:42', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909348833333, 'altitude': 251.948, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:45,318 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:45,319 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:45,319 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:43', 'status': '', 'latitude': 22.71305836, 'longitude': 114.199093475, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:45,922 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:45,922 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:45,922 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:44', 'status': '', 'latitude': 22.713058401666668, 'longitude': 114.19909346833333, 'altitude': 251.954, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:45,923 - NTRIP1 - INFO - 数据成功写入CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\NTRIP1\20250926\csv\NTRIP1_20250926_18-24_231507.csv
+2025-09-26 23:17:45,923 - NTRIP1 - INFO - 写入统计: 成功=160, 失败=0
+2025-09-26 23:17:46,975 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:46,976 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:46,976 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:45', 'status': '', 'latitude': 22.713058388333334, 'longitude': 114.19909347666666, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:48,002 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:48,002 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:48,002 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:46', 'status': '', 'latitude': 22.713058381666666, 'longitude': 114.19909346833333, 'altitude': 251.953, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:49,051 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:49,051 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:49,051 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:47', 'status': '', 'latitude': 22.713058416666666, 'longitude': 114.19909346666667, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:50,623 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:50,623 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:50,623 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:48', 'status': '', 'latitude': 22.71305837, 'longitude': 114.19909347333333, 'altitude': 251.956, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:51,103 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:51,103 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:51,103 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:49', 'status': '', 'latitude': 22.713058385, 'longitude': 114.19909347333333, 'altitude': 251.952, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:52,070 - NTRIP1 - INFO - 原始数据键: ['timestamp', 'latitude', 'longitude', 'altitude', 'fix_quality', 'num_sat', 'data_repaired', 'accuracy']
+2025-09-26 23:17:52,071 - NTRIP1 - INFO - 字段名: ['timestamp', 'status', 'latitude', 'longitude', 'altitude', 'num_sat', 'fix_quality']
+2025-09-26 23:17:52,071 - NTRIP1 - INFO - 映射后的数据: {'timestamp': '2025-09-26 23:17:50', 'status': '', 'latitude': 22.713058396666668, 'longitude': 114.19909349666666, 'altitude': 251.943, 'num_sat': 51, 'fix_quality': 4}
+2025-09-26 23:17:52,364 - NTRIP1 - INFO - 正在停止订阅者 NTRIP1
+2025-09-26 23:17:52,364 - NTRIP1 - WARNING - 与MQTT服务器断开连接，错误码: 0
+2025-09-26 23:17:52,364 - NTRIP1 - INFO - 订阅者 NTRIP1 已停止

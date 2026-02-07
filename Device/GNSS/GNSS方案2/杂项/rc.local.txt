@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# 开机自动启动 GNSS 程序 (运行于 env_gnss 虚拟环境)
+
+su - root -c '/root/env_gnss/bin/python3 /home/radxa/Ntrip.py &'
+
+echo "rc.local started at $(date)" >> /tmp/rc.local.log
+
+exit 0
+
+

@@ -1,0 +1,13 @@
+2025-08-20 15:51:43,333 - test_gui - INFO - 开始测试单条数据写入，订阅者ID: TEST
+2025-08-20 15:51:43,333 - test_gui - INFO - 文件管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\TEST
+2025-08-20 15:51:43,335 - test_gui - INFO - 单条数据写入结果: True
+2025-08-20 15:51:43,335 - test_gui - INFO - CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\TEST\20250820\TEST_20250820_155143.csv, 大小: 130 字节
+2025-08-20 15:51:46,322 - test_gui - INFO - 开始测试批量数据写入，订阅者ID: TEST
+2025-08-20 15:51:46,327 - test_gui - INFO - 文件管理器初始化成功，数据目录: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\TEST
+2025-08-20 15:51:47,404 - test_gui - INFO - 缓冲区大小: 10
+2025-08-20 15:51:47,407 - test_gui - INFO - 缓冲区刷新完成
+2025-08-20 15:51:47,408 - test_gui - INFO - CSV文件: C:\Users\31314\Desktop\GNSS方案2\测试版本\7.16云服务器订阅代码\data\TEST\20250820\TEST_20250820_155147.csv, 大小: 688 字节
+2025-08-20 15:51:47,408 - test_gui - INFO - 文件内容: timestamp,longitude,latitude,altitude,num_sat,fix_quality,accuracy
+2025-08-20 15:51:46,116.3883,39.9289,50.0,42,RTK fixed,0.01m
+2025-08-20 15:51:46,116.3883,39.9289,50.0,42,RTK fixed,0.01m
+2025-08-20 ...

@@ -1,0 +1,26 @@
+# GNSS数据采集与处理系统依赖库
+# Python版本要求: 3.11.2
+
+# 网络通信
+paho-mqtt>=1.5.0        # MQTT客户端库
+requests==2.31.0        # HTTP请求库
+
+# 串口通信
+pyserial>=3.4           # 串口通信库
+
+# GNSS数据处理
+pynmea2>=1.15.0         # NMEA数据解析库
+
+# 数据处理与分析
+pandas==2.0.3           # 数据分析库
+numpy>=1.19.0           # 数值计算库
+scipy==1.9.3            # 科学计算库（用于平滑处理）
+pyproj==3.7.1           # 坐标变换库
+
+# 工具库
+typing-extensions==4.11.0  # 类型注解支持
+crcmod==1.7             # CRC校验计算
+
+# 系统功能
+python-dateutil==2.9.0.post0  # 日期时间处理 
+psutil>=5.8.0           # 系统资源监控 

@@ -1,0 +1,15 @@
+[Unit]
+Description=GNSS System Service
+After=network.target
+
+[Service]
+Type=forking
+User=root
+Group=root
+WorkingDirectory=/home/rock
+ExecStart=/bin/bash /home/rock/gnss_system/start_services.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>检查用户权限</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #409eff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #66b1ff;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #f0f9ff;
+            border-left: 4px solid #67c23a;
+        }
+        .error {
+            background: #fef0f0;
+            border-left: 4px solid #f56c6c;
+        }
+        .warning {
+            background: #fff7e6;
+            border-left: 4px solid #e6a23c;
+        }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        .step {
+            margin-bottom: 30px;
+        }
+        .step h2 {
+            color: #409eff;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 用户权限调试工具</h1>
+
+    <div class="card">
+        <div class="step">
+            <h2>步骤1: 检查 localStorage</h2>
+            <button onclick="checkStep1()">执行检查</button>
+            <div id="result1"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="step">
+            <h2>步骤2: 测试登录API</h2>
+            <button onclick="checkStep2()">测试登录</button>
+            <div id="result2"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="step">
+            <h2>步骤3: 检查数据库角色</h2>
+            <button onclick="checkStep3()">检查角色</button>
+            <div id="result3"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="step">
+            <h2>步骤4: 修复角色（如果需要）</h2>
+            <button onclick="fixRoles()">自动修复角色</button>
+            <div id="result4"></div>
+        </div>
+    </div>
+
+    <script>
+        // 步骤1: 检查 localStorage
+        function checkStep1() {
+            const result = document.getElementById('result1');
+            const token = localStorage.getItem('access_token');
+            const userStr = localStorage.getItem('user');
+
+            let html = '<div class="result">';
+
+            if (!token) {
+                html += '<div class="error">❌ Token 不存在，请先登录</div>';
+            } else {
+                html += '<div class="success">✅ Token 存在</div>';
+                html += `<pre>Token: ${token.substring(0, 50)}...</pre>`;
+            }
+
+            if (!userStr) {
+                html += '<div class="error">❌ 用户信息不存在（这就是问题所在！）</div>';
+                html += '<p><strong>这说明登录时没有保存用户信息到 localStorage</strong></p>';
+            } else {
+                try {
+                    const user = JSON.parse(userStr);
+                    html += '<div class="success">✅ 用户信息存在</div>';
+                    html += `<pre>${JSON.stringify(user, null, 2)}</pre>`;
+
+                    // 检查角色
+                    if (user.roles && user.roles.length > 0) {
+                        html += '<div class="success">✅ 有角色信息</div>';
+                        html += `<p>角色: ${JSON.stringify(user.roles)}</p>`;
+
+                        const isAdmin = user.roles.some(r => r.code === 'admin' || r.code === 'super_admin');
+                        html += isAdmin
+                            ? '<div class="success">✅ 是管理员（应该能看到菜单）</div>'
+                            : '<div class="error">❌ 不是管理员（看不到菜单）</div>';
+                    } else {
+                        html += '<div class="error">❌ 没有角色信息</div>';
+                    }
+                } catch (e) {
+                    html += `<div class="error">❌ 用户信息格式错误: ${e.message}</div>`;
+                }
+            }
+
+            html += '</div>';
+            result.innerHTML = html;
+        }
+
+        // 步骤2: 测试登录API
+        async function checkStep2() {
+            const result = document.getElementById('result2');
+            const username = 'admin';
+            const password = 'admin123';
+
+            result.innerHTML = '<div class="result warning">⏳ 正在测试登录...</div>';
+
+            try {
+                const response = await fetch('http://localhost:8000/api/v1/auth/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ username, password })
+                });
+
+                let html = '<div class="result">';
+
+                if (response.ok) {
+                    const data = await response.json();
+                    html += '<div class="success">✅ 登录API调用成功</div>';
+                    html += `<h3>返回的用户数据:</h3>`;
+                    html += `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+
+                    // 检查user字段
+                    if (data.user) {
+                        html += '<h3>用户信息检查:</h3>';
+                        if (data.user.roles && Array.isArray(data.user.roles)) {
+                            html += `<div class="success">✅ roles 是数组，长度: ${data.user.roles.length}</div>`;
+                            if (data.user.roles.length > 0) {
+                                const firstRole = data.user.roles[0];
+                                html += `<p>第一个角色: ${JSON.stringify(firstRole)}</p>`;
+                                if (typeof firstRole === 'object' && firstRole.code) {
+                                    html += '<div class="success">✅ 角色格式正确（对象格式）</div>';
+                                } else {
+                                    html += '<div class="error">❌ 角色格式错误（应该是对象）</div>';
+                                }
+                            } else {
+                                html += '<div class="error">❌ roles 数组为空</div>';
+                            }
+                        } else {
+                            html += '<div class="error">❌ roles 不是数组或不存在</div>';
+                        }
+                    } else {
+                        html += '<div class="error">❌ 响应中没有 user 字段</div>';
+                    }
+                } else {
+                    html += '<div class="error">❌ 登录失败</div>';
+                    const error = await response.text();
+                    html += `<pre>${error}</pre>`;
+                }
+
+                html += '</div>';
+                result.innerHTML = html;
+            } catch (error) {
+                result.innerHTML = `<div class="result error">❌ 请求失败: ${error.message}</div>`;
+            }
+        }
+
+        // 步骤3: 检查数据库角色
+        async function checkStep3() {
+            const result = document.getElementById('result3');
+            result.innerHTML = '<div class="result warning">⏳ 正在检查数据库...</div>';
+
+            // 这个需要通过后端API检查，先给出说明
+            let html = '<div class="result">';
+            html += '<h3>手动检查数据库角色:</h3>';
+            html += '<p>请在数据库中执行以下SQL：</p>';
+            html += '<pre>-- 查看 admin 用户及其角色\n';
+            html += 'SELECT \n';
+            html += '  u.id,\n';
+            html += '  u.username,\n';
+            html += '  r.name as role_name,\n';
+            html += '  r.code as role_code\n';
+            html += 'FROM users u\n';
+            html += 'LEFT JOIN user_roles ur ON u.id = ur.user_id\n';
+            html += 'LEFT JOIN roles r ON ur.role_id = r.id\n';
+            html += 'WHERE u.username = "admin";</pre>';
+            html += '<p>预期应该看到 admin 用户有 super_admin 或 admin 角色</p>';
+            html += '</div>';
+            result.innerHTML = html;
+        }
+
+        // 步骤4: 修复角色
+        async function fixRoles() {
+            const result = document.getElementById('result4');
+            result.innerHTML = '<div class="result warning">⏳ 正在尝试修复...</div>';
+
+            try {
+                // 先登录获取token
+                const loginResponse = await fetch('http://localhost:8000/api/v1/auth/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ username: 'admin', password: 'admin123' })
+                });
+
+                if (!loginResponse.ok) {
+                    throw new Error('登录失败');
+                }
+
+                const loginData = await loginResponse.json();
+                const token = loginData.access_token;
+
+                result.innerHTML = '<div class="result success">✅ 登录成功，正在检查角色...</div>';
+
+                // 检查当前用户ID
+                const userId = loginData.user?.id;
+                if (!userId) {
+                    throw new Error('无法获取用户ID');
+                }
+
+                // 尝试给用户分配角色
+                // 这里需要知道角色ID，先查询所有角色
+                const rolesResponse = await fetch('http://localhost:8000/api/v1/users/roles/list', {
+                    headers: {'Authorization': `Bearer ${token}`}
+                });
+
+                if (!rolesResponse.ok) {
+                    throw new Error('获取角色列表失败');
+                }
+
+                const rolesData = await rolesResponse.json();
+                result.innerHTML = `<div class="result">可用的角色：${JSON.stringify(rolesData, null, 2)}</div>`;
+
+            } catch (error) {
+                result.innerHTML = `<div class="result error">❌ 修复失败: ${error.message}</div>`;
+            }
+        }
+
+        // 页面加载时自动执行步骤1
+        window.onload = function() {
+            checkStep1();
+        };
+    </script>
+</body>
+</html>
