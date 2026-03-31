@@ -1,0 +1,82 @@
+# AgentHub 主配置文件
+# 智能体码头 - 个性化 AI Agent 管理工具
+
+[app]
+# 应用名称
+name = "智能体码头"
+# 语言设置 (全中文)
+language = "zh-CN"
+# 数据目录 (默认: ~/.agenthub)
+data_dir = "~/.agenthub"
+
+[database]
+# 数据库类型: sqlite / postgresql
+type = "sqlite"
+# SQLite 数据库路径
+path = "{data_dir}/agenthub.db"
+
+[agents]
+# 默认 Agent 类型: claude_code / gemini_cli / codex
+default = "claude_code"
+
+[agents.claude_code]
+# Claude Code CLI 路径 (留空自动检测)
+cli_path = ""
+# 超时时间 (秒)
+timeout = 600
+# 最大并发会话数
+max_sessions = 5
+
+[agents.gemini_cli]
+cli_path = ""
+timeout = 600
+max_sessions = 3
+
+[agents.codex]
+cli_path = ""
+timeout = 600
+max_sessions = 3
+
+[git]
+# Worktree 基础目录 (留空使用系统临时目录)
+worktree_base_dir = ""
+# 分支命名前缀
+branch_prefix = "agenthub/"
+# 自动清理已完成的 worktree
+auto_cleanup = true
+
+[notification]
+# 启用企业微信通知
+enabled = false
+# 企业微信机器人 Webhook URL
+webhook_url = ""
+# 通知级别: all / important / error_only
+level = "important"
+
+[notification.templates]
+# 会话创建通知
+session_created = "🤖 新会话已创建\n项目: {project}\nAgent: {agent_type}\n分支: {branch}"
+# 任务完成通知
+task_completed = "✅ 任务已完成\n任务: {task}\n耗时: {duration}\n结果: {result}"
+# 错误告警
+error = "❌ 错误告警\n会话: {session}\n错误: {error}"
+
+[tui]
+# TUI 主题
+theme = "dark"
+# 刷新间隔 (秒)
+refresh_interval = 2
+
+[api]
+# Web API 服务端口
+port = 8888
+# 启用 WebSocket
+websocket_enabled = true
+
+[logging]
+# 日志级别: DEBUG / INFO / WARNING / ERROR
+level = "INFO"
+# 日志文件路径
+file = "{data_dir}/logs/agenthub.log"
+# 日志保留天数
+retention_days = 30

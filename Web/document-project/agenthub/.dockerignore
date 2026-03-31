@@ -1,0 +1,60 @@
+# =============================================================================
+# AgentHub - Docker build context exclusions
+# =============================================================================
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Node.js artifacts
+web-ui/node_modules/
+web-ui/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+
+# Test / CI
+tests/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Documentation
+*.md
+docs/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Local data (mounted as volume at runtime)
+data/
+
+# Misc
+.env
+.env.local

@@ -1,0 +1,8 @@
+# 默认配置预设
+[agent]
+default_type = "claude_code"
+timeout = 600
+
+[git]
+branch_prefix = "agenthub/"
+auto_cleanup = true

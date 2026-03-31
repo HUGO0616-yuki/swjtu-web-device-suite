@@ -1,0 +1,112 @@
+/* AgentHub TUI 样式 */
+
+Screen {
+    background: $surface;
+}
+
+#main-container {
+    layout: horizontal;
+    height: 1fr;
+}
+
+#sidebar {
+    width: 24;
+    height: 1fr;
+    background: $panel;
+    border-right: solid $primary;
+    padding: 1;
+}
+
+#sidebar > SidebarItem {
+    padding: 1 2;
+    margin: 0 0 1 0;
+    background: $surface;
+    color: $text;
+}
+
+#sidebar > SidebarItem:hover {
+    background: $primary;
+    color: $text;
+}
+
+#sidebar > SidebarItem.active {
+    background: $primary;
+    color: $text;
+    text-style: bold;
+}
+
+#content {
+    height: 1fr;
+    padding: 1 2;
+    overflow: auto;
+}
+
+#main-content {
+    height: auto;
+}
+
+Header {
+    background: $primary;
+}
+
+Footer {
+    background: $panel;
+}
+
+/* 会话列表样式 */
+SessionList {
+    height: 1fr;
+}
+
+SessionItem {
+    padding: 1 2;
+    margin: 0 0 1 0;
+    background: $surface;
+    border: solid $border;
+}
+
+SessionItem:hover {
+    border: solid $accent;
+}
+
+SessionItem.running {
+    border-left: thick $success;
+}
+
+SessionItem.stopped {
+    border-left: thick $error;
+}
+
+/* 状态栏 */
+StatusBar {
+    dock: bottom;
+    height: 1;
+    background: $panel;
+    color: $text;
+}
+
+/* 日志查看器 */
+LogViewer {
+    height: 1fr;
+    background: $surface;
+    border: solid $border;
+    padding: 0 1;
+}
+
+/* 任务树 */
+TaskTree {
+    height: 1fr;
+}
+
+/* 按钮样式 */
+Button {
+    margin: 0 1;
+}
+
+Button.primary {
+    background: $primary;
+}
+
+Button.danger {
+    background: $error;
+}

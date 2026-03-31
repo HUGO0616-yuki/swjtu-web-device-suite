@@ -1,0 +1,2 @@
+[console_scripts]
+agenthub = agenthub.cli:main
