@@ -1,8 +1,9 @@
 """
 认证相关Schema
 """
+import re
 from typing import Optional, List
-from pydantic import BaseModel, Field, EmailStr
+from pydantic import BaseModel, Field, EmailStr, field_validator
 from datetime import datetime
 
 
@@ -41,8 +42,22 @@ class RefreshTokenRequest(BaseModel):
 class RegisterRequest(BaseModel):
     """注册请求Schema"""
     username: str = Field(..., min_length=3, max_length=50, description="用户名")
-    password: str = Field(..., min_length=6, max_length=100, description="密码")
+    password: str = Field(..., min_length=8, max_length=100, description="密码")
     email: Optional[EmailStr] = Field(None, description="邮箱")
+
+    @field_validator("password")
+    @classmethod
+    def validate_password_complexity(cls, v: str) -> str:
+        """验证密码复杂度：至少8位，必须包含大写字母、小写字母和数字"""
+        if len(v) < 8:
+            raise ValueError("密码长度不能少于8个字符")
+        if not re.search(r"[A-Z]", v):
+            raise ValueError("密码必须包含至少一个大写字母")
+        if not re.search(r"[a-z]", v):
+            raise ValueError("密码必须包含至少一个小写字母")
+        if not re.search(r"\d", v):
+            raise ValueError("密码必须包含至少一个数字")
+        return v
 
 
 class RegisterResponse(BaseModel):

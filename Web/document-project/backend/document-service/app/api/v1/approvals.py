@@ -6,7 +6,7 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, ConfigDict
-from datetime import datetime
+from datetime import datetime, timezone
 
 from app.database import get_db
 from app.core.deps import (
@@ -254,7 +254,7 @@ async def approve_document(
     # 更新文档状态
     transition_document_status(db, document, "approved")
     document.approved_by = user_id
-    document.approved_at = datetime.utcnow()
+    document.approved_at = datetime.now(timezone.utc)
 
     # 创建审批记录
     approval_record = ApprovalRecord(

@@ -203,6 +203,8 @@ class Settings(BaseSettings):
                 raise RuntimeError("生产环境禁止使用 localhost/127.0.0.1/* 作为 CORS_ORIGINS")
             if self.ALLOW_IN_MEMORY_CACHE_FALLBACK:
                 raise RuntimeError("生产环境禁止开启 Redis 内存回退缓存")
+            if not self.INTERNAL_API_KEY or len(self.INTERNAL_API_KEY) < 32:
+                raise RuntimeError("INTERNAL_API_KEY 未配置或过短（至少32字符），拒绝在生产环境启动")
 
 
 # Global configuration instance

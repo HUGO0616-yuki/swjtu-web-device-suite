@@ -4,7 +4,7 @@
 """
 from fastapi import APIRouter, Body, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from pydantic import BaseModel
 
@@ -347,7 +347,7 @@ async def approve_member_request(
 
     # 更新申请状态
     member_request.status = "approved"
-    member_request.reviewed_at = datetime.utcnow()
+    member_request.reviewed_at = datetime.now(timezone.utc)
     member_request.reviewed_by = user_id
 
     # 根据申请角色创建项目成员
@@ -436,7 +436,7 @@ async def reject_member_request(
                 )
 
     member_request.status = "rejected"
-    member_request.reviewed_at = datetime.utcnow()
+    member_request.reviewed_at = datetime.now(timezone.utc)
     member_request.reviewed_by = user_id
     reject_reason = payload.reason if payload and payload.reason is not None else reason
     if reject_reason:
@@ -503,7 +503,7 @@ async def batch_approve_requests(
             req.status = "rejected"
             rejected_count += 1
 
-        req.reviewed_at = datetime.utcnow()
+        req.reviewed_at = datetime.now(timezone.utc)
         req.reviewed_by = current_user["user_id"]
 
     db.commit()
@@ -590,7 +590,7 @@ async def batch_approve_project_requests(
             if batch_data.reason:
                 req.reason = batch_data.reason
 
-        req.reviewed_at = datetime.utcnow()
+        req.reviewed_at = datetime.now(timezone.utc)
         req.reviewed_by = user_id
 
     db.commit()

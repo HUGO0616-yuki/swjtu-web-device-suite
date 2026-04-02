@@ -3,7 +3,7 @@ Backup service helpers.
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 import hashlib
 import logging
 import os
@@ -116,7 +116,7 @@ def backup_document(db: Session, document: Document, backup_disk_id: Optional[in
         db.add(backup_record)
 
         document.is_backed_up = 1
-        document.backed_up_at = datetime.utcnow()
+        document.backed_up_at = datetime.now(timezone.utc)
         document.backup_disk_id = backup_disk.id
         backup_disk.used_space = int(backup_disk.used_space or 0) + file_size
 
@@ -191,7 +191,7 @@ def verify_backup(db: Session, backup_record_id: int) -> Dict:
     if not os.path.exists(backup_record.backup_path):
         backup_record.status = "failed"
         backup_record.error_message = "备份文件不存在"
-        backup_record.verified_at = datetime.utcnow()
+        backup_record.verified_at = datetime.now(timezone.utc)
         db.commit()
         return {
             "success": False,
@@ -205,7 +205,7 @@ def verify_backup(db: Session, backup_record_id: int) -> Dict:
     if current_checksum != backup_record.checksum or actual_size != backup_record.file_size:
         backup_record.status = "corrupted"
         backup_record.error_message = "备份文件校验失败"
-        backup_record.verified_at = datetime.utcnow()
+        backup_record.verified_at = datetime.now(timezone.utc)
         db.commit()
         return {
             "success": False,
@@ -215,7 +215,7 @@ def verify_backup(db: Session, backup_record_id: int) -> Dict:
 
     backup_record.status = "verified"
     backup_record.error_message = None
-    backup_record.verified_at = datetime.utcnow()
+    backup_record.verified_at = datetime.now(timezone.utc)
     db.commit()
 
     return {
@@ -263,14 +263,14 @@ def restore_from_backup(db: Session, document_id: int, backup_record_id: Optiona
         os.replace(temp_restore_path, document.file_path)
         document.is_backed_up = 1
         document.backup_disk_id = backup_record.backup_disk_id
-        document.backed_up_at = document.backed_up_at or datetime.utcnow()
+        document.backed_up_at = document.backed_up_at or datetime.now(timezone.utc)
         db.commit()
 
         return {
             "success": True,
             "document_id": document_id,
             "backup_record_id": backup_record.id,
-            "restored_at": datetime.utcnow().isoformat(),
+            "restored_at": datetime.now(timezone.utc).isoformat(),
         }
     except Exception as exc:
         db.rollback()
