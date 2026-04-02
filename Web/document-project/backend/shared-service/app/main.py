@@ -61,14 +61,16 @@ async def lifespan(app: FastAPI):
 
 
 # 创建FastAPI应用
+# 生产环境禁用 API 文档，防止泄露接口信息
+_is_prod = settings.is_production_like()
 app = FastAPI(
     title="Shared Backend Service",
     description="共享服务：用户认证、用户管理、操作日志",
     version="1.0.0",
     lifespan=lifespan,
-    docs_url="/docs",
-    redoc_url="/redoc",
-    openapi_url="/openapi.json"
+    docs_url=None if _is_prod else "/docs",
+    redoc_url=None if _is_prod else "/redoc",
+    openapi_url=None if _is_prod else "/openapi.json"
 )
 
 # 配置CORS
@@ -135,6 +137,14 @@ async def request_context_middleware(request: Request, call_next):
 
     duration_ms = int((time.perf_counter() - started_at) * 1000)
     response.headers["X-Request-ID"] = request_id
+
+    # Security response headers
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    if request.url.scheme == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    response.headers["Content-Security-Policy"] = "default-src 'self'"
+
     logger.info(json.dumps({
         "event": "request_completed",
         "request_id": request_id,

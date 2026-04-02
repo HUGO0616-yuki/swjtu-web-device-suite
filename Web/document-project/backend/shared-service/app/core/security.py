@@ -1,15 +1,22 @@
 """
 安全功能：JWT认证和密码哈希
 """
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+import hashlib
 from typing import Optional, Dict, Any
 from jose import JWTError, jwt
 from passlib.context import CryptContext
+from passlib.exc import InvalidTokenError, UnknownHashError
 
 from app.config import settings
+from app.redis_client import cache_get, cache_set
 
 # 密码哈希上下文
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+
+def _get_revoked_token_key(token: str) -> str:
+    return f"auth:revoked:{hashlib.sha256(token.encode('utf-8')).hexdigest()}"
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
@@ -23,7 +30,28 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     Returns:
         bool: 是否匹配
     """
-    return pwd_context.verify(plain_password, hashed_password)
+    if not plain_password or not hashed_password:
+        return False
+
+    if not isinstance(plain_password, str) or not isinstance(hashed_password, str):
+        return False
+
+    try:
+        return pwd_context.verify(plain_password, hashed_password)
+    except (UnknownHashError, InvalidTokenError, TypeError, ValueError):
+        return False
+
+
+def _get_jwt_config() -> tuple[str, str]:
+    secret_key = getattr(settings, "SECRET_KEY", None)
+    algorithm = getattr(settings, "ALGORITHM", "HS256")
+
+    if not isinstance(secret_key, str) or not secret_key:
+        raise RuntimeError("SECRET_KEY 未配置")
+    if not isinstance(algorithm, str) or not algorithm:
+        algorithm = "HS256"
+
+    return secret_key, algorithm
 
 
 def get_password_hash(password: str) -> str:
@@ -53,19 +81,21 @@ def create_access_token(data: Dict[str, Any], expires_delta: Optional[timedelta]
     to_encode = data.copy()
 
     # 设置过期时间
+    now = datetime.now(timezone.utc)
     if expires_delta:
-        expire = datetime.utcnow() + expires_delta
+        expire = now + expires_delta
     else:
-        expire = datetime.utcnow() + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+        expire = now + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
 
     to_encode.update({
         "exp": expire,
-        "iat": datetime.utcnow(),
+        "iat": now,
         "type": "access"
     })
 
     # 生成Token
-    encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
+    secret_key, algorithm = _get_jwt_config()
+    encoded_jwt = jwt.encode(to_encode, secret_key, algorithm=algorithm)
     return encoded_jwt
 
 
@@ -82,15 +112,17 @@ def create_refresh_token(data: Dict[str, Any]) -> str:
     to_encode = data.copy()
 
     # 刷新Token有效期更长
-    expire = datetime.utcnow() + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
+    now = datetime.now(timezone.utc)
+    expire = now + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
 
     to_encode.update({
         "exp": expire,
-        "iat": datetime.utcnow(),
+        "iat": now,
         "type": "refresh"
     })
 
-    encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
+    secret_key, algorithm = _get_jwt_config()
+    encoded_jwt = jwt.encode(to_encode, secret_key, algorithm=algorithm)
     return encoded_jwt
 
 
@@ -106,7 +138,11 @@ def verify_token(token: str, token_type: str = "access") -> Optional[Dict[str, A
         Token payload，验证失败返回None
     """
     try:
-        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
+        if cache_get(_get_revoked_token_key(token)):
+            return None
+
+        secret_key, algorithm = _get_jwt_config()
+        payload = jwt.decode(token, secret_key, algorithms=[algorithm])
 
         # 检查Token类型
         if payload.get("type") != token_type:
@@ -128,7 +164,23 @@ def decode_token(token: str) -> Optional[Dict[str, Any]]:
         Token payload，解码失败返回None
     """
     try:
-        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
+        secret_key, algorithm = _get_jwt_config()
+        payload = jwt.decode(token, secret_key, algorithms=[algorithm])
         return payload
     except JWTError:
         return None
+
+
+def revoke_token(token: str, payload: Optional[Dict[str, Any]] = None) -> bool:
+    """Revoke a token until its expiration time."""
+    if payload is None:
+        payload = decode_token(token)
+    if payload is None:
+        return False
+
+    exp = payload.get("exp")
+    if exp is None:
+        return False
+
+    ttl = max(int(exp - datetime.now(timezone.utc).timestamp()), 1)
+    return cache_set(_get_revoked_token_key(token), "1", ttl=ttl)

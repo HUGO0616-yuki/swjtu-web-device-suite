@@ -9,10 +9,11 @@ import hashlib
 import shutil
 import re
 from pathlib import Path
-from typing import Optional, List
+from typing import FrozenSet, Optional, List
 from datetime import datetime
 from uuid import uuid4
 
+import magic
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, status, Form
 from sqlalchemy.orm import Session
 
@@ -60,9 +61,19 @@ def validate_upload_id(upload_id: str) -> None:
         )
 
 
-def validate_file_type(filename: str, content_type: str) -> tuple[bool, str]:
+def validate_file_type(
+    filename: str,
+    content_type: str,
+    file_content: Optional[bytes] = None,
+) -> tuple[bool, str]:
     """
-    验证文件类型（扩展名和MIME类型）
+    验证文件类型（扩展名 + MIME类型 + magic bytes 内容检测）
+
+    Args:
+        filename: 文件名（用于提取扩展名）
+        content_type: HTTP 声明的 Content-Type
+        file_content: 文件内容的初始字节（用于 magic bytes 验证）。
+                      传入 None 时跳过内容检测（保持向后兼容）。
 
     Returns:
         (is_valid, error_message)
@@ -87,7 +98,125 @@ def validate_file_type(filename: str, content_type: str) -> tuple[bool, str]:
             # 某些浏览器可能发送不同的MIME类型，允许通过
             pass  # 放宽MIME检查
 
+    # Magic bytes 内容验证：读取文件实际内容判断真实类型
+    if file_content is not None and len(file_content) > 0:
+        is_content_valid, content_error = _validate_file_content(ext, file_content)
+        if not is_content_valid:
+            return False, content_error
+
     return True, ""
+
+
+def _validate_file_content(
+    declared_ext: str,
+    file_content: bytes,
+) -> tuple[bool, str]:
+    """
+    使用 python-magic 读取文件 magic bytes，验证文件实际内容是否与声明的扩展名一致。
+
+    Args:
+        declared_ext: 声明的文件扩展名（含点号，如 ".pdf"）
+        file_content: 文件的初始字节（至少前 2048 字节以保证 magic 检测准确）
+
+    Returns:
+        (is_valid, error_message)
+    """
+    try:
+        detected_mime = magic.from_buffer(file_content, mime=True)
+    except Exception as exc:
+        logger.warning("magic bytes 检测失败，跳过内容验证: %s", exc)
+        return True, ""
+
+    if not detected_mime:
+        return True, ""
+
+    allowed_mimes = _get_allowed_mimes_for_extension(declared_ext)
+
+    # 如果该扩展名没有注册任何已知 MIME 映射（如某些 CAD/工程格式），
+    # 则跳过内容检查以避免误拒
+    if not allowed_mimes:
+        return True, ""
+
+    # 检查检测到的 MIME 是否与扩展名兼容
+    if detected_mime in allowed_mimes:
+        return True, ""
+
+    # 检测到的 MIME 不在该扩展名的允许列表中 -> 拒绝
+    logger.warning(
+        "文件内容与扩展名不匹配: 声明扩展名=%s, 检测到MIME=%s, 期望MIME=%s",
+        declared_ext,
+        detected_mime,
+        allowed_mimes,
+    )
+    return (
+        False,
+        f"文件内容与扩展名不匹配: 声明类型 {declared_ext}, 实际内容为 {detected_mime}",
+    )
+
+
+def _get_allowed_mimes_for_extension(ext: str) -> FrozenSet[str]:
+    """
+    返回给定扩展名所允许的 MIME 类型集合。
+
+    对于文本类格式（.txt, .csv, .md, .json, .xml, .rtf），
+    magic 库可能返回多种 text/* 变体，因此将常见文本 MIME 也纳入白名单。
+    """
+    _EXTENSION_MIME_MAP: dict[str, frozenset[str]] = {
+        # Documents
+        ".pdf": frozenset({"application/pdf"}),
+        ".doc": frozenset({"application/msword"}),
+        ".docx": frozenset({
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/zip",
+        }),
+        ".xls": frozenset({"application/vnd.ms-excel", "application/octet-stream"}),
+        ".xlsx": frozenset({
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "application/zip",
+        }),
+        ".ppt": frozenset({"application/vnd.ms-powerpoint", "application/octet-stream"}),
+        ".pptx": frozenset({
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "application/zip",
+        }),
+        ".txt": frozenset({"text/plain"}),
+        ".rtf": frozenset({"text/rtf", "application/rtf"}),
+        ".odt": frozenset({"application/vnd.oasis.opendocument.text", "application/zip"}),
+        # Images
+        ".png": frozenset({"image/png"}),
+        ".jpg": frozenset({"image/jpeg"}),
+        ".jpeg": frozenset({"image/jpeg"}),
+        ".gif": frozenset({"image/gif"}),
+        ".bmp": frozenset({"image/bmp", "image/x-ms-bmp"}),
+        ".svg": frozenset({"image/svg+xml", "text/xml", "application/xml"}),
+        ".webp": frozenset({"image/webp"}),
+        ".tiff": frozenset({"image/tiff"}),
+        # Archives
+        ".zip": frozenset({"application/zip", "application/x-zip-compressed"}),
+        ".rar": frozenset({"application/x-rar-compressed", "application/vnd.rar"}),
+        ".7z": frozenset({"application/x-7z-compressed"}),
+        ".tar": frozenset({"application/x-tar"}),
+        ".gz": frozenset({"application/gzip", "application/x-gzip"}),
+        # Video
+        ".mp4": frozenset({"video/mp4", "application/mp4"}),
+        ".mov": frozenset({"video/quicktime"}),
+        ".avi": frozenset({"video/x-msvideo", "video/avi", "application/octet-stream"}),
+        ".mkv": frozenset({"video/x-matroska", "application/octet-stream"}),
+        ".webm": frozenset({"video/webm", "audio/webm"}),
+        ".flv": frozenset({"video/x-flv", "application/octet-stream"}),
+        ".wmv": frozenset({"video/x-ms-wmv", "application/octet-stream"}),
+        # Audio
+        ".mp3": frozenset({"audio/mpeg", "audio/mp3"}),
+        ".wav": frozenset({"audio/wav", "audio/x-wav", "audio/wave"}),
+        ".flac": frozenset({"audio/flac", "audio/x-flac"}),
+        ".aac": frozenset({"audio/aac", "audio/x-aac", "audio/mp4"}),
+        # Text / data (text formats have many MIME variants from libmagic)
+        ".json": frozenset({"application/json", "text/plain"}),
+        ".xml": frozenset({"application/xml", "text/xml", "text/plain"}),
+        ".csv": frozenset({"text/csv", "text/plain", "application/csv"}),
+        ".md": frozenset({"text/markdown", "text/plain", "text/x-markdown"}),
+    }
+    return _EXTENSION_MIME_MAP.get(ext, frozenset())
 
 
 def get_folder_path(folder_id: Optional[int], db: Session) -> str:
@@ -141,13 +270,13 @@ def build_temp_path(full_path: str) -> str:
     return f"{full_path}.part.{uuid4().hex}"
 
 
-def calculate_md5(file_path: str) -> str:
-    """计算文件的MD5校验和"""
-    hash_md5 = hashlib.md5()
+def calculate_sha256(file_path: str) -> str:
+    """计算文件的SHA-256校验和"""
+    hash_sha256 = hashlib.sha256()
     with open(file_path, "rb") as f:
         for chunk in iter(lambda: f.read(8192), b""):
-            hash_md5.update(chunk)
-    return hash_md5.hexdigest()
+            hash_sha256.update(chunk)
+    return hash_sha256.hexdigest()
 
 
 def remove_file_quietly(file_path: Optional[str]) -> None:
@@ -281,8 +410,13 @@ async def upload_document(
     # 检查项目访问权限
     require_project_access(user_id, project_id, db, current_user)
 
-    # 验证文件类型
-    is_valid, error_msg = validate_file_type(file.filename, file.content_type or "")
+    # 验证文件类型（扩展名 + magic bytes）
+    # 先读取文件头部字节用于 magic bytes 检测
+    file_head = await file.read(2048)
+    await file.seek(0)  # 重置指针，后续 save_file_streaming 会重新读取
+    is_valid, error_msg = validate_file_type(
+        file.filename, file.content_type or "", file_head,
+    )
     if not is_valid:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -339,7 +473,7 @@ async def upload_document(
 
     try:
         file_size = await save_file_streaming(file, full_path)
-        file_checksum = calculate_md5(full_path)
+        file_checksum = calculate_sha256(full_path)
 
         parsed_field_values = None
         if field_values:
@@ -536,8 +670,12 @@ async def batch_upload_documents(
                         detail="文件夹已达到容量上限"
                     )
 
-            # 验证文件类型
-            is_valid, error_msg = validate_file_type(file.filename, file.content_type or "")
+            # 验证文件类型（扩展名 + magic bytes）
+            file_head = await file.read(2048)
+            await file.seek(0)
+            is_valid, error_msg = validate_file_type(
+                file.filename, file.content_type or "", file_head,
+            )
             if not is_valid:
                 results.append({
                     "file_name": file.filename,
@@ -1005,6 +1143,20 @@ async def complete_chunked_upload(
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="合并后的文件大小与初始化信息不一致"
+            )
+
+        # 合并完成后，用 magic bytes 验证实际文件内容
+        with open(temp_final_path, "rb") as check_f:
+            file_head = check_f.read(2048)
+        is_valid, error_msg = validate_file_type(
+            metadata["filename"],
+            metadata.get("content_type") or "",
+            file_head,
+        )
+        if not is_valid:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=error_msg,
             )
 
         os.replace(temp_final_path, final_path)
