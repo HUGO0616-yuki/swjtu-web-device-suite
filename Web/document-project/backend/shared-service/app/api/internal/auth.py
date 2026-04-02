@@ -1,15 +1,16 @@
 """
 内部认证API（供其他服务调用）
 """
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Depends
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 
 from app.database import get_db
-from app.core.security import decode_token
+from app.core.deps import verify_internal_api_key
+from app.core.security import verify_token as verify_access_token
 from app.models.user import User, Role, UserRole
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(verify_internal_api_key)])
 
 
 class TokenVerifyRequest(BaseModel):
@@ -47,7 +48,7 @@ async def verify_token(
         HTTPException: Token无效
     """
     # 解码Token
-    payload = decode_token(request_data.token)
+    payload = verify_access_token(request_data.token, token_type="access")
     if payload is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
