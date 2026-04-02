@@ -285,8 +285,6 @@ npm run build
 ### 部署文档
 - [📘 Ubuntu 部署完整指南](docs/UBUNTU_DEPLOYMENT_GUIDE.md) - **推荐：详细的分步部署指南，包含每一步的原理说明**
 - [Ubuntu 部署快速参考](docs/DEPLOYMENT_UBUNTU.md) - 快速部署参考手册
-- [发布 Runbook](docs/DEPLOY_RUNBOOK.md) - 发布流程和检查清单
-- [部署报告约定](docs/DEPLOY_REPORTS.md) - 部署报告格式规范
 - [CI/CD 示例](docs/CI_CD_EXAMPLE.md) - 持续集成示例配置
 
 ### 其他文档
