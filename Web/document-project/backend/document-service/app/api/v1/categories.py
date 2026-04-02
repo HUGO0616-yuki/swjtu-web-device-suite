@@ -8,12 +8,13 @@ from typing import Optional
 from app.database import get_db
 from app.core.deps import get_current_user, require_admin
 from app.models.category import DocumentCategory
-from app.schemas import DocumentCategoryCreate, DocumentCategoryResponse
+from app.schemas.category import DocumentCategoryCreate, DocumentCategoryResponse
+from app.core.response import success, paginated
 
 router = APIRouter()
 
 
-@router.get("/", response_model=list[DocumentCategoryResponse])
+@router.get("")
 async def get_categories(
     parent_id: Optional[int] = Query(None),
     db: Session = Depends(get_db)
@@ -22,10 +23,11 @@ async def get_categories(
     query = db.query(DocumentCategory)
     if parent_id is not None:
         query = query.filter(DocumentCategory.parent_id == parent_id)
-    return query.all()
+    categories = query.all()
+    return success(categories)
 
 
-@router.post("/", response_model=DocumentCategoryResponse)
+@router.post("")
 async def create_category(
     category_data: DocumentCategoryCreate,
     current_user: dict = Depends(require_admin),
@@ -36,4 +38,4 @@ async def create_category(
     db.add(category)
     db.commit()
     db.refresh(category)
-    return category
+    return success(category)

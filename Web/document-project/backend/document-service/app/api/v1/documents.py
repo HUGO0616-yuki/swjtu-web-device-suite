@@ -351,6 +351,7 @@ async def download_document(
     需要：超级管理员或项目成员权限
     """
     from fastapi.responses import FileResponse
+    from pathlib import Path
 
     user_id = current_user["user_id"]
 
@@ -403,9 +404,12 @@ async def download_document(
         status_code=status.HTTP_200_OK,
     )
 
+    # 清理文件名：移除路径分隔符、空字节等危险字符，防止路径遍历
+    safe_filename = Path(document.file_name).name.replace("\x00", "")
+
     return FileResponse(
         path=document.file_path,
-        filename=document.file_name,
+        filename=safe_filename,
         media_type="application/octet-stream"
     )
 

@@ -1,0 +1,65 @@
+name: Deploy Self Hosted
+
+on:
+  workflow_dispatch:
+    inputs:
+      env_file:
+        description: "Production env file path on the runner"
+        required: true
+        default: "scripts/deploy/production.env"
+
+jobs:
+  deploy:
+    runs-on:
+      - self-hosted
+      - linux
+    env:
+      DEPLOY_REPORT_DIR: .deploy-reports/github-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Verify env file exists
+        run: |
+          test -f "${{ inputs.env_file }}"
+
+      - name: Run deploy
+        id: deploy
+        run: |
+          bash scripts/deploy/deploy-linux.sh "${{ inputs.env_file }}"
+
+      - name: Render deploy summary
+        if: always()
+        run: |
+          python scripts/render_deploy_summary.py \
+            --report-dir "${DEPLOY_REPORT_DIR}" \
+            --write-step-summary "${GITHUB_STEP_SUMMARY}"
+
+      - name: Generate recovery advice
+        if: always()
+        run: |
+          python scripts/generate_recovery_advice.py \
+            --report-dir "${DEPLOY_REPORT_DIR}" \
+            --json-out "${DEPLOY_REPORT_DIR}/rollback_advice.json" \
+            --append-step-summary "${GITHUB_STEP_SUMMARY}" \
+            --env-file "${{ inputs.env_file }}"
+
+      - name: Upload deploy reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.DEPLOY_REPORT_DIR }}/**
+          if-no-files-found: warn
+
+      - name: Enforce deploy gate
+        if: always()
+        run: |
+          python scripts/render_deploy_summary.py \
+            --report-dir "${DEPLOY_REPORT_DIR}" \
+            --fail-on-gate

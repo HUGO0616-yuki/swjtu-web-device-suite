@@ -3,7 +3,7 @@
 """
 from typing import Optional
 from datetime import datetime
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class OperationLogResponse(BaseModel):
@@ -13,7 +13,13 @@ class OperationLogResponse(BaseModel):
     username: Optional[str]
     service: str
     operation: str
+    project_id: Optional[int] = None
     resource: Optional[str]
+    resource_type: Optional[str] = None
+    resource_id: Optional[int] = None
+    resource_name: Optional[str] = None
+    details: Optional[str] = None
+    request_id: Optional[str] = None
     method: Optional[str]
     path: Optional[str]
     ip_address: Optional[str]
@@ -22,8 +28,7 @@ class OperationLogResponse(BaseModel):
     error_message: Optional[str]
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class OperationLogListResponse(BaseModel):

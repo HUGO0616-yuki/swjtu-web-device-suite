@@ -13,7 +13,7 @@ from app.models.document import Document
 router = APIRouter()
 
 
-@router.post("/applications")
+@router.post("")
 async def submit_application(
     category_name: str,
     category_code: str,
@@ -46,7 +46,7 @@ async def submit_application(
     }
 
 
-@router.get("/applications/my", response_model=List[dict])
+@router.get("/my", response_model=List[dict])
 async def get_my_applications(
     current_user: dict = Depends(get_current_user),
     db: Session = Depends(get_db)
@@ -70,7 +70,7 @@ async def get_my_applications(
     ]
 
 
-@router.get("/applications", response_model=List[dict])
+@router.get("", response_model=List[dict])
 async def get_applications(
     status: str = None,
     current_user: dict = Depends(require_admin),
@@ -99,12 +99,12 @@ async def get_applications(
     ]
 
 
-@router.put("/applications/{application_id}")
+@router.put("/{application_id}")
 async def process_application(
     application_id: int,
     status: str,  # approved or rejected
     comment: str = None,
-    current_user_id: int = Depends(get_current_user_id),
+    current_user: dict = Depends(require_admin),
     db: Session = Depends(get_db)
 ):
     """处理申请（管理员）"""
@@ -117,9 +117,41 @@ async def process_application(
         raise HTTPException(status_code=404, detail="申请不存在")
 
     application.status = status
-    application.approver_id = current_user_id
+    application.approver_id = current_user["user_id"]
     application.approval_comment = comment
 
     db.commit()
 
     return {"message": f"Application {status} successfully"}
+
+
+@router.delete("/{application_id}")
+async def delete_application(
+    application_id: int,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """撤销分类申请"""
+    application = db.query(CategoryApplication).filter(
+        CategoryApplication.id == application_id
+    ).first()
+
+    if not application:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=404, detail="申请不存在")
+
+    is_admin = "super_admin" in current_user.get("roles", []) or "admin" in current_user.get("roles", [])
+    is_owner = application.applicant_id == current_user["user_id"]
+
+    if not is_owner and not is_admin:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=403, detail="无权限操作此申请")
+
+    if application.status != "pending" and not is_admin:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=400, detail="仅待审批申请可撤销")
+
+    db.delete(application)
+    db.commit()
+
+    return {"message": "Application deleted successfully", "application_id": application_id}

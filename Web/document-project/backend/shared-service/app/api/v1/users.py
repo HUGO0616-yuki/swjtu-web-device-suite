@@ -1,254 +1,247 @@
 """
-用户管理API
+User and role management APIs.
 """
-from typing import Optional, List
-from fastapi import APIRouter, Depends, HTTPException, status, Query
+from __future__ import annotations
+
+from typing import Optional
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from app.database import get_db
 from app.core.deps import get_current_user, require_admin
-from app.models.user import User, Role, UserRole
-from app.schemas.user import (
-    UserCreate,
-    UserUpdate,
-    UserResponse,
-    UserDetailResponse,
-    RoleCreate,
-    RoleResponse,
-    UserRoleAssign
-)
-from app.core.security import get_password_hash
+from app.core.response import ErrorCode, paginated, success
+from app.database import get_db
+from app.models.user import Role, User, UserRole
+from app.schemas.user import UserRoleAssign
 
 router = APIRouter()
 
+ROLE_CODE_ALIASES = {
+    "project_admin": ("project_admin", "projects_admin"),
+    "projects_admin": ("projects_admin", "project_admin"),
+}
 
-@router.get("/", response_model=List[UserResponse])
-async def get_users(
-    page: int = Query(1, ge=1, description="页码"),
-    page_size: int = Query(20, ge=1, le=100, description="每页数量"),
-    username: Optional[str] = Query(None, description="用户名筛选"),
-    status: Optional[int] = Query(None, description="状态筛选"),
-    current_user: User = Depends(require_admin),
-    db: Session = Depends(get_db)
-):
-    """
-    获取用户列表（管理员）
-    """
-    # 构建查询
-    query = db.query(User)
-
-    if username:
-        query = query.filter(User.username.like(f"%{username}%"))
-    if status is not None:
-        query = query.filter(User.status == status)
-
-    # 分页
-    total = query.count()
-    users = query.offset((page - 1) * page_size).limit(page_size).all()
-
-    return users
+LEGACY_PROJECT_ADMIN_ROLE_CODES = {"projects_admin", "project_admin"}
 
 
-@router.get("/me", response_model=UserDetailResponse)
-async def get_my_info(
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
-):
-    """
-    获取当前用户详细信息
-    """
-    # 获取用户角色
-    user_roles = db.query(Role).join(UserRole, UserRole.role_id == Role.id).filter(
-        UserRole.user_id == current_user.id
-    ).all()
-    role_codes = [role.code for role in user_roles]
-
-    return UserDetailResponse(
-        id=current_user.id,
-        username=current_user.username,
-        email=current_user.email,
-        phone=current_user.phone,
-        nickname=current_user.nickname,
-        avatar=current_user.avatar,
-        status=current_user.status,
-        roles=role_codes,
-        last_login_at=current_user.last_login_at,
-        created_at=current_user.created_at,
-        updated_at=current_user.updated_at
-    )
+class RoleMutationRequest(BaseModel):
+    user_id: int
+    role: str
 
 
-@router.get("/{user_id}", response_model=UserDetailResponse)
-async def get_user(
-    user_id: int,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
-):
-    """
-    获取用户详情
-    """
-    # 检查权限：管理员或本人
-    from app.core.deps import get_current_user_roles
-    user_roles = await get_current_user_roles(current_user, db)
-    is_admin = "admin" in user_roles or "super_admin" in user_roles
-    is_self = current_user.id == user_id
-
-    if not (is_admin or is_self):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="无权限查看此用户"
-        )
-
-    # 查询用户
+def _get_user_or_404(db: Session, user_id: int) -> User:
     user = db.query(User).filter(User.id == user_id).first()
-    if not user:
+    if user is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="用户不存在"
+            detail=ErrorCode.NOT_FOUND.value,
         )
+    return user
 
-    # 获取角色
-    user_roles = db.query(Role).join(UserRole, UserRole.role_id == Role.id).filter(
-        UserRole.user_id == user.id
+
+def _get_role_codes(db: Session, user_id: int) -> list[str]:
+    roles = db.query(Role).join(
+        UserRole, UserRole.role_id == Role.id
+    ).filter(
+        UserRole.user_id == user_id
     ).all()
-    role_codes = [role.code for role in user_roles]
-
-    return UserDetailResponse(
-        id=user.id,
-        username=user.username,
-        email=user.email,
-        phone=user.phone,
-        nickname=user.nickname,
-        avatar=user.avatar,
-        status=user.status,
-        roles=role_codes,
-        last_login_at=user.last_login_at,
-        created_at=user.created_at,
-        updated_at=user.updated_at
-    )
+    return [role.code for role in roles]
 
 
-@router.post("/", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
-async def create_user(
-    user_data: UserCreate,
-    current_user: User = Depends(require_admin),
-    db: Session = Depends(get_db)
-):
-    """
-    创建用户（管理员）
-    """
-    # 检查用户名是否已存在
-    existing_user = db.query(User).filter(User.username == user_data.username).first()
-    if existing_user:
+def _get_role_code_candidates(role_code: str) -> tuple[str, ...]:
+    return ROLE_CODE_ALIASES.get(role_code, (role_code,))
+
+
+def _get_role_by_code_or_404(db: Session, role_code: str) -> Role:
+    role = db.query(Role).filter(Role.code == role_code).first()
+    if role is None:
+        candidates = [candidate for candidate in _get_role_code_candidates(role_code) if candidate != role_code]
+        if candidates:
+            role = db.query(Role).filter(Role.code.in_(candidates)).first()
+    if role is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=ErrorCode.NOT_FOUND.value,
+        )
+    return role
+
+
+def _ensure_role_grant_allowed(current_role_codes: list[str], role_code: str) -> None:
+    is_root = "root_super_admin" in current_role_codes
+    is_super = "super_admin" in current_role_codes or is_root
+
+    if set(_get_role_code_candidates(role_code)) & LEGACY_PROJECT_ADMIN_ROLE_CODES:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="用户名已存在"
+            detail="项目管理员属于项目内权限，请在项目成员管理中设置，不支持在全局角色管理中授予",
         )
 
-    # 创建新用户
-    new_user = User(
-        username=user_data.username,
-        password_hash=get_password_hash(user_data.password),
-        email=user_data.email,
-        phone=user_data.phone,
-        nickname=user_data.nickname
-    )
-
-    db.add(new_user)
-    db.commit()
-    db.refresh(new_user)
-
-    return new_user
+    if role_code == "root_super_admin" and not is_root:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="只有 root_super_admin 可以授予 root_super_admin 角色",
+        )
+    if set(_get_role_code_candidates(role_code)) & {"projects_admin", "project_admin", "super_admin"} and not is_super:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="当前用户无权授予该角色",
+        )
 
 
-@router.put("/{user_id}", response_model=UserResponse)
-async def update_user(
-    user_id: int,
-    user_data: UserUpdate,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
+def _ensure_role_revoke_allowed(current_user_id: int, current_role_codes: list[str], user_id: int, role_code: str) -> None:
+    is_root = "root_super_admin" in current_role_codes
+
+    if user_id == current_user_id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="不能撤销自己的角色",
+        )
+    if role_code == "root_super_admin" and not is_root:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="只有 root_super_admin 可以撤销 root_super_admin 角色",
+        )
+
+
+@router.get("/roles")
+async def get_roles(
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db),
 ):
-    """
-    更新用户信息
-    """
-    # 检查权限
-    from app.core.deps import get_current_user_roles
-    user_roles = await get_current_user_roles(current_user, db)
-    is_admin = "admin" in user_roles or "super_admin" in user_roles
-    is_self = current_user.id == user_id
+    del current_user
 
-    if not (is_admin or is_self):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="无权限修改此用户"
-        )
+    roles = db.query(Role).order_by(Role.level.desc(), Role.id.asc()).all()
+    return success([
+        {
+            "id": role.id,
+            "name": role.name,
+            "code": role.code,
+            "description": role.description,
+            "level": role.level,
+            "is_system": role.is_system,
+            "created_at": role.created_at,
+        }
+        for role in roles
+    ])
 
-    # 查询用户
-    user = db.query(User).filter(User.id == user_id).first()
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="用户不存在"
-        )
 
-    # 非管理员不能修改状态
-    if not is_admin and user_data.status is not None:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="无权限修改用户状态"
-        )
+@router.get("/")
+async def get_users(
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=100),
+    username: Optional[str] = Query(None),
+    keyword: Optional[str] = Query(None),
+    user_status: Optional[int] = Query(None, alias="status"),
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    del current_user
 
-    # 更新用户信息
-    update_data = user_data.model_dump(exclude_unset=True)
-    for field, value in update_data.items():
-        setattr(user, field, value)
+    query = db.query(User)
+    search_keyword = keyword or username
 
-    db.commit()
-    db.refresh(user)
+    if search_keyword:
+        like_value = f"%{search_keyword}%"
+        query = query.filter((User.username.like(like_value)) | (User.email.like(like_value)))
+    if user_status is not None:
+        query = query.filter(User.status == user_status)
 
-    return user
+    total = query.count()
+    users = query.order_by(User.id.asc()).offset((page - 1) * page_size).limit(page_size).all()
+
+    # 批量获取所有用户的角色，避免 N+1 查询
+    user_ids = [user.id for user in users]
+    user_roles_map = {}
+    if user_ids:
+        role_query = db.query(UserRole.user_id, Role.code).join(
+            Role, UserRole.role_id == Role.id
+        ).filter(UserRole.user_id.in_(user_ids)).all()
+        for user_id, role_code in role_query:
+            if user_id not in user_roles_map:
+                user_roles_map[user_id] = []
+            user_roles_map[user_id].append(role_code)
+
+    items = []
+    for user in users:
+        items.append({
+            "id": user.id,
+            "username": user.username,
+            "email": user.email,
+            "nickname": user.nickname,
+            "avatar": user.avatar,
+            "status": user.status,
+            "roles": user_roles_map.get(user.id, []),
+            "created_at": user.created_at,
+            "updated_at": user.updated_at,
+            "last_login_at": user.last_login_at,
+        })
+
+    return paginated(items, total, page, page_size)
+
+
+@router.get("/me")
+async def get_my_info(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return success({
+        "id": current_user.id,
+        "username": current_user.username,
+        "email": current_user.email,
+        "nickname": current_user.nickname,
+        "avatar": current_user.avatar,
+        "status": current_user.status,
+        "roles": _get_role_codes(db, current_user.id),
+        "created_at": current_user.created_at,
+        "updated_at": current_user.updated_at,
+        "last_login_at": current_user.last_login_at,
+    })
+
+
+@router.get("/{user_id}")
+async def get_user(
+    user_id: int,
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    del current_user
+
+    user = _get_user_or_404(db, user_id)
+    return success({
+        "id": user.id,
+        "username": user.username,
+        "email": user.email,
+        "nickname": user.nickname,
+        "avatar": user.avatar,
+        "status": user.status,
+        "roles": _get_role_codes(db, user.id),
+        "created_at": user.created_at,
+        "updated_at": user.updated_at,
+        "last_login_at": user.last_login_at,
+    })
 
 
 @router.delete("/{user_id}")
 async def delete_user(
     user_id: int,
     current_user: User = Depends(require_admin),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ):
-    """
-    删除用户（管理员）
-    """
-    # 不能删除自己
-    if current_user.id == user_id:
+    if user_id == current_user.id:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="不能删除自己"
+            detail="不能删除自己",
         )
 
-    # 查询用户
-    user = db.query(User).filter(User.id == user_id).first()
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="用户不存在"
-        )
-
-    # 删除用户（软删除）
+    user = _get_user_or_404(db, user_id)
     db.delete(user)
     db.commit()
 
-    return {"message": "User deleted successfully"}
-
-
-# 角色管理
-@router.get("/roles/list", response_model=List[RoleResponse])
-async def get_roles(
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
-):
-    """获取所有角色"""
-    roles = db.query(Role).all()
-    return roles
+    return success({
+        "message": "用户已删除",
+        "user_id": user_id,
+    })
 
 
 @router.post("/{user_id}/roles")
@@ -256,39 +249,150 @@ async def assign_roles(
     user_id: int,
     assign_data: UserRoleAssign,
     current_user: User = Depends(require_admin),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
 ):
-    """
-    为用户分配角色
-    """
-    # 查询用户
-    user = db.query(User).filter(User.id == user_id).first()
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="用户不存在"
-        )
+    _get_user_or_404(db, user_id)
+    current_role_codes = _get_role_codes(db, current_user.id)
 
-    # 删除现有角色
-    db.query(UserRole).filter(UserRole.user_id == user_id).delete()
-
-    # 分配新角色
+    roles_to_assign: list[Role] = []
     for role_id in assign_data.role_ids:
-        # 验证角色是否存在
         role = db.query(Role).filter(Role.id == role_id).first()
-        if not role:
+        if role is None:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"角色ID {role_id} 不存在"
+                detail=f"角色 ID {role_id} 不存在",
             )
+        _ensure_role_grant_allowed(current_role_codes, role.code)
+        roles_to_assign.append(role)
 
-        user_role = UserRole(
-            user_id=user_id,
-            role_id=role_id,
-            assigned_by=current_user.id
-        )
-        db.add(user_role)
+    db.query(UserRole).filter(UserRole.user_id == user_id).delete()
+
+    for role in roles_to_assign:
+        db.add(UserRole(user_id=user_id, role_id=role.id, assigned_by=current_user.id))
 
     db.commit()
+    return success({
+        "message": "角色已更新",
+        "user_id": user_id,
+        "role_ids": assign_data.role_ids,
+    })
 
-    return {"message": "Roles assigned successfully"}
+
+@router.post("/{user_id}/roles/{role_code}")
+async def grant_role(
+    user_id: int,
+    role_code: str,
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    _get_user_or_404(db, user_id)
+    current_role_codes = _get_role_codes(db, current_user.id)
+    _ensure_role_grant_allowed(current_role_codes, role_code)
+
+    role = _get_role_by_code_or_404(db, role_code)
+    existing = db.query(UserRole).filter(
+        UserRole.user_id == user_id,
+        UserRole.role_id == role.id,
+    ).first()
+    if existing is not None:
+        return success({
+            "message": "用户已拥有该角色",
+            "user_id": user_id,
+            "role_code": role_code,
+        })
+
+    db.add(UserRole(user_id=user_id, role_id=role.id, assigned_by=current_user.id))
+    db.commit()
+    return success({
+        "message": "角色授予成功",
+        "user_id": user_id,
+        "role_code": role_code,
+    })
+
+
+@router.delete("/{user_id}/roles/{role_code}")
+async def revoke_role(
+    user_id: int,
+    role_code: str,
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    _get_user_or_404(db, user_id)
+    current_role_codes = _get_role_codes(db, current_user.id)
+    _ensure_role_revoke_allowed(current_user.id, current_role_codes, user_id, role_code)
+
+    role = _get_role_by_code_or_404(db, role_code)
+    user_role = db.query(UserRole).filter(
+        UserRole.user_id == user_id,
+        UserRole.role_id == role.id,
+    ).first()
+    if user_role is None:
+        return success({
+            "message": "用户没有该角色",
+            "user_id": user_id,
+            "role_code": role_code,
+        })
+
+    db.delete(user_role)
+    db.commit()
+    return success({
+        "message": "角色撤销成功",
+        "user_id": user_id,
+        "role_code": role_code,
+    })
+
+
+@router.post("/grant-role")
+async def grant_role_legacy(
+    request: RoleMutationRequest,
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    return await grant_role(request.user_id, request.role, current_user, db)
+
+
+@router.post("/revoke-role")
+async def revoke_role_legacy(
+    request: RoleMutationRequest,
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    return await revoke_role(request.user_id, request.role, current_user, db)
+
+
+@router.post("/{user_id}/disable")
+async def disable_user(
+    user_id: int,
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    if user_id == current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="不能禁用自己",
+        )
+
+    user = _get_user_or_404(db, user_id)
+    user.status = 0
+    db.commit()
+    return success({
+        "message": "用户已禁用",
+        "user_id": user_id,
+    })
+
+
+@router.post("/{user_id}/enable")
+async def enable_user(
+    user_id: int,
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    del current_user
+
+    user = _get_user_or_404(db, user_id)
+    user.status = 1
+    db.commit()
+    return success({
+        "message": "用户已启用",
+        "user_id": user_id,
+    })

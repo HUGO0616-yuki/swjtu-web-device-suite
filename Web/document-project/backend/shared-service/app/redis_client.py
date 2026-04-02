@@ -3,15 +3,18 @@ Shared Backend - Redis客户端
 """
 import redis
 import json
+import time
 from typing import Optional, Any
 from app.config import settings
 
 # 创建Redis客户端
 redis_client = redis.from_url(
-    settings.REDIS_URL,
+    settings.get_redis_url_with_password(),
     decode_responses=True,
     encoding="utf-8"
 )
+
+_fallback_cache: dict[str, tuple[Any, float | None]] = {}
 
 
 def get_cache_key(key: str) -> str:
@@ -25,6 +28,39 @@ def get_cache_key(key: str) -> str:
         str: 带前缀的完整key
     """
     return f"{settings.REDIS_PREFIX}{key}"
+
+
+def _fallback_set(full_key: str, value: Any, ttl: Optional[int]) -> bool:
+    expires_at = time.time() + ttl if ttl is not None else None
+    _fallback_cache[full_key] = (value, expires_at)
+    return True
+
+
+def _fallback_get(full_key: str) -> Optional[Any]:
+    entry = _fallback_cache.get(full_key)
+    if entry is None:
+        return None
+
+    value, expires_at = entry
+    if expires_at is not None and time.time() >= expires_at:
+        _fallback_cache.pop(full_key, None)
+        return None
+    return value
+
+
+def _fallback_delete(full_key: str) -> bool:
+    return _fallback_cache.pop(full_key, None) is not None
+
+
+def _can_use_fallback() -> bool:
+    return settings.allow_in_memory_cache_fallback()
+
+
+def _handle_cache_error(operation: str, error: Exception):
+    if _can_use_fallback():
+        print(f"Redis {operation} error: {error}")
+        return
+    raise RuntimeError(f"Redis unavailable during {operation}, in-memory fallback disabled") from error
 
 
 def cache_set(key: str, value: Any, ttl: Optional[int] = None) -> bool:
@@ -49,8 +85,8 @@ def cache_set(key: str, value: Any, ttl: Optional[int] = None) -> bool:
 
         return redis_client.setex(full_key, ttl, value)
     except Exception as e:
-        print(f"Redis set error: {e}")
-        return False
+        _handle_cache_error("set", e)
+        return _fallback_set(full_key, value, ttl)
 
 
 def cache_get(key: str) -> Optional[Any]:
@@ -67,7 +103,7 @@ def cache_get(key: str) -> Optional[Any]:
         full_key = get_cache_key(key)
         value = redis_client.get(full_key)
         if value is None:
-            return None
+            return _fallback_get(full_key)
 
         # 尝试解析JSON
         try:
@@ -75,8 +111,8 @@ def cache_get(key: str) -> Optional[Any]:
         except (json.JSONDecodeError, TypeError):
             return value
     except Exception as e:
-        print(f"Redis get error: {e}")
-        return None
+        _handle_cache_error("get", e)
+        return _fallback_get(full_key)
 
 
 def cache_delete(key: str) -> bool:
@@ -93,8 +129,8 @@ def cache_delete(key: str) -> bool:
         full_key = get_cache_key(key)
         return redis_client.delete(full_key) > 0
     except Exception as e:
-        print(f"Redis delete error: {e}")
-        return False
+        _handle_cache_error("delete", e)
+        return _fallback_delete(full_key)
 
 
 def cache_delete_pattern(pattern: str) -> int:
@@ -114,8 +150,18 @@ def cache_delete_pattern(pattern: str) -> int:
             return redis_client.delete(*keys)
         return 0
     except Exception as e:
-        print(f"Redis delete pattern error: {e}")
-        return 0
+        _handle_cache_error("delete_pattern", e)
+        matched = [key for key in list(_fallback_cache.keys()) if full_pattern.replace("*", "") in key]
+        for key in matched:
+            _fallback_cache.pop(key, None)
+        return len(matched)
+
+
+def check_redis_connection() -> bool:
+    try:
+        return bool(redis_client.ping())
+    except Exception:
+        return False
 
 
 def init_redis():
@@ -125,3 +171,5 @@ def init_redis():
         print(f"[SUCCESS] Redis连接成功: {settings.REDIS_URL}")
     except Exception as e:
         print(f"[ERROR] Redis连接失败: {e}")
+        if not _can_use_fallback():
+            raise

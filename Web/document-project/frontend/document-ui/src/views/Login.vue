@@ -28,8 +28,8 @@
             placeholder="密码"
             size="large"
             :prefix-icon="Lock"
-            @keyup.enter="handleLogin"
             show-password
+            @keyup.enter="handleLogin"
           />
         </el-form-item>
 
@@ -44,6 +44,19 @@
             登录
           </el-button>
         </el-form-item>
+
+        <div class="register-link">
+          <router-link
+            to="/forgot-password"
+            class="forgot-link"
+          >
+            忘记密码？
+          </router-link>
+          <span class="divider">|</span>
+          还没有账户？<router-link to="/register">
+            立即注册
+          </router-link>
+        </div>
       </el-form>
     </div>
   </div>
@@ -133,5 +146,21 @@ const handleLogin = async () => {
 .login-header p {
   font-size: 14px;
   color: #909399;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #606266;
+}
+
+.register-link a {
+  color: #409eff;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
 }
 </style>

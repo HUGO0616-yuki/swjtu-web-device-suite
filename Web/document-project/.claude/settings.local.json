@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx openspec list:*)",
+      "Bash(npx openspec new:*)",
+      "Bash(npx openspec status:*)",
+      "Bash(npx openspec:*)"
+    ]
+  }
+}

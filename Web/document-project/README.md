@@ -2,13 +2,13 @@
 
 ## 项目概述
 
-Document项目是一个完全独立的文档管理系统，用于文档的上传、下载、权限管理和审批流程。
+Document项目是一个完全独立的文档管理系统，用于文档的上传、下载、权限管理和审批流程。支持基于项目的访问控制、多硬盘存储和模板管理。
 
 ## 技术栈
 
-- **前端**: Vue3 + TypeScript + Element Plus
-- **后端**: FastAPI + Python 3.11
-- **数据库**: MySQL 8.0
+- **前端**: Vue3 + TypeScript + Vite + Element Plus + Pinia
+- **后端**: FastAPI + Python 3.10+ + SQLAlchemy 2.0
+- **数据库**: MySQL 8.0 (两个数据库: `document_db`, `document_shared_db`)
 - **缓存**: Redis 7.0
 - **部署**: Docker + Docker Compose
 
@@ -16,25 +16,33 @@ Document项目是一个完全独立的文档管理系统，用于文档的上传
 
 ```
 document-project/
-├── frontend/              # Document前端
-│   └── document-ui/
-├── backend/              # Document后端
-│   ├── document-service/ # 文档服务
-│   └── shared-service/  # 认证服务
-├── sql/                  # 数据库初始化脚本
-├── docker-compose.yml    # Docker编排
-└── start.sh             # 启动脚本
+├── frontend/              # 前端应用
+│   └── document-ui/       # Vue3 + TypeScript + Element Plus
+├── backend/               # 后端服务
+│   ├── document-service/  # 文档服务 (端口 8003)
+│   └── shared-service/    # 认证服务 (端口 8011)
+├── sql/                   # 数据库初始化和迁移脚本
+├── scripts/               # 部署和测试脚本
+├── docs/                  # 项目文档
+├── docker-compose.yml     # Docker编排
+└── Start-Deploy.bat       # Windows启动脚本
 ```
 
 ## 快速启动
 
-### Windows用户
+### Windows 自托管部署（6 盘）
 
 ```cmd
-start-windows.bat
+Start-Deploy.bat deploy
 ```
 
-### Linux/Mac用户
+### Linux 生产部署
+
+```bash
+bash scripts/deploy/deploy-linux.sh scripts/deploy/production.env
+```
+
+### 本地开发或联调
 
 ```bash
 chmod +x start.sh
@@ -44,62 +52,96 @@ chmod +x start.sh
 ### 手动启动
 
 ```bash
-docker-compose up -d --build
+docker compose up -d --build
 ```
 
 ## 访问地址
 
 - 前端: http://localhost:3002
-- 后端API文档: http://localhost:8003/docs
-- 认证服务: http://localhost:8011/docs
+- 文档服务API: http://localhost:8003/docs
+- 认证服务API: http://localhost:8011/docs
 
 ## 环境变量
 
-主要环境变量在 `docker-compose.yml` 中配置：
+常用配置文件：
 
-- **MySQL**:
-  - 端口: 3308
-  - Root密码: document_root_password
-  - 数据库: document_db, document_shared_db
+- 本地开发：根目录 [`.env.example`](.env.example) 以及各服务下的 `.env.example`
+- Linux 生产部署：[`scripts/deploy/production.env.example`](scripts/deploy/production.env.example)
+- Windows 自托管 6 盘部署：[`scripts/deploy/6disk.env.example`](scripts/deploy/6disk.env.example)
 
-- **Redis**:
-  - 端口: 6381
+### MySQL
+- 端口: 3308 (外部) → 3306 (内部)
+- Root密码: document_root_password
+- 数据库: document_db, document_shared_db
 
-- **服务端口**:
-  - Shared Service: 8011
-  - Document Service: 8003
-  - Frontend: 3002
+### Redis
+- 端口: 6381 (外部) → 6379 (内部)
 
-## 独立性说明
-
-本项目完全独立运行，不依赖Monitor项目：
-- 独立的MySQL实例（端口3308）
-- 独立的Redis实例（端口6381）
-- 独立的认证服务
-- 独立的前端应用
+### 服务端口
+- Shared Service: 8011
+- Document Service: 8003
+- Frontend: 3002
 
 ## 功能模块
 
 ### 文档管理
-- 文档上传/下载
-- 文档分类
-- 文档搜索
+- 文档上传/下载（支持大文件分片上传）
+- 文档分类和项目归属
+- 文档搜索（支持模板字段搜索）
 - 版本控制
+- 文档审批流程
+
+### 项目管理
+- 项目创建和管理
+- 项目成员管理
+- 项目级别权限控制
+- 项目迁移（跨硬盘）
+
+### 文件夹管理
+- 树形文件夹结构
+- 文件夹容量控制
+- 文件夹进度跟踪
 
 ### 权限管理
-- 用户权限配置
-- 分类权限管理
-- 角色权限分配
+- 多级权限体系（root_super_admin, super_admin, projects_admin, user）
+- 项目级权限控制
+- 资源操作权限分配
 
 ### 审批流程
-- 文档审批
+- 文档提交审批
 - 审批历史记录
 - 审批状态跟踪
+- 批量审批支持
 
-### 认证功能
-- 用户登录/注册
-- 角色权限管理
-- 操作日志记录
+### 存储管理
+- 多硬盘存储支持
+- 硬盘空间监控
+- 存储迁移
+- 备份管理
+
+### 模板系统
+- 自定义文档模板
+- 动态表单字段
+- 模板复制
+
+### 统计分析
+- 项目完成度统计
+- 存储空间统计
+- 操作日志查询
+- 数据导出
+
+### 密码恢复
+- 邮箱验证码恢复
+- 密码重置
+
+## 角色权限说明
+
+| 角色 | 权限范围 |
+|------|---------|
+| root_super_admin | 系统最高权限，可删除项目 |
+| super_admin | 项目管理、成员审批、统计查看 |
+| projects_admin | 全局项目管理权限 |
+| user | 基础登录用户，通过项目成员身份获得具体项目访问权限 |
 
 ## 开发指南
 
@@ -108,16 +150,63 @@ docker-compose up -d --build
 ```bash
 cd frontend/document-ui
 npm install
-npm run dev
+npm run dev      # 开发服务器
+npm run build    # 生产构建
+npm run lint     # 代码检查
 ```
 
 ### 后端开发
 
 ```bash
+# 文档服务
 cd backend/document-service
 pip install -r requirements.txt
-python run.py
+python -m app.main
+
+# 认证服务
+cd backend/shared-service
+pip install -r requirements.txt
+python -m app.main
 ```
+
+### 运行测试
+
+```bash
+cd backend/document-service
+python -m pytest tests/ -v
+
+cd backend/shared-service
+python -m pytest tests/ -v
+```
+
+## 数据库初始化
+
+```bash
+# 初始化角色和超级管理员
+cd backend/shared-service && python -m app.init_data
+
+# 初始化硬盘、默认项目
+cd backend/document-service && python -m app.init_data
+```
+
+## API端点概览
+
+### Shared Service (端口 8011)
+- `/api/v1/auth/login`, `/register` - 认证
+- `/api/v1/auth/me` - 获取当前用户信息
+- `/api/v1/users/` - 用户管理
+
+### Document Service (端口 8003)
+- `/api/v1/documents/` - 文档CRUD、下载
+- `/api/v1/uploads/` - 上传接口
+- `/api/v1/projects/` - 项目管理
+- `/api/v1/folders/` - 文件夹管理
+- `/api/v1/members/` - 成员与加入申请
+- `/api/v1/approvals/` - 审批流程
+- `/api/v1/templates/` - 文档模板
+- `/api/v1/disks/` - 存储硬盘管理
+- `/api/v1/statistics/` - 统计分析
+- `/api/v1/backups/` - 备份管理
 
 ## 维护
 
@@ -125,23 +214,24 @@ python run.py
 
 ```bash
 # 查看所有服务日志
-docker-compose logs -f
+docker compose logs -f
 
 # 查看特定服务日志
-docker-compose logs -f document-service
-docker-compose logs -f shared-service
+docker compose logs -f document-service
+docker compose logs -f shared-service
+docker compose logs -f document-ui
 ```
 
 ### 停止服务
 
 ```bash
-docker-compose down
+docker compose down
 ```
 
 ### 重启服务
 
 ```bash
-docker-compose restart
+docker compose restart
 ```
 
 ## 故障排除
@@ -156,6 +246,7 @@ docker-compose restart
 
 ```bash
 docker ps | grep mysql
+docker compose logs mysql
 ```
 
 ### 服务无法启动
@@ -163,15 +254,30 @@ docker ps | grep mysql
 查看详细日志：
 
 ```bash
-docker-compose logs
+docker compose logs document-service
+docker compose logs shared-service
 ```
 
-## 用户手册
+### 前端构建失败
 
-详细使用说明请参考：
-- [用户手册](frontend/document-ui/USER_MANUAL.md)
-- [常见问题](frontend/document-ui/FAQ.md)
+```bash
+cd frontend/document-ui
+rm -rf node_modules
+npm install
+npm run build
+```
+
+## 文档
+
+- [技术规格说明书](技术规格说明书.md)
+- [API文档](http://localhost:8003/docs)
+- [工作总结](WORK_SUMMARY.md)
+- [部署指南](docs/DEPLOYMENT.md)
+- [发布 Runbook](docs/DEPLOY_RUNBOOK.md)
+- [部署报告约定](docs/DEPLOY_REPORTS.md)
+- [CI/CD 示例](docs/CI_CD_EXAMPLE.md)
 
 ## 更新历史
 
+- 2026-03-17: 完成项目管理增强、API响应格式标准化
 - 2026-02-07: 项目从Monitor-webAPI分离，成为独立项目

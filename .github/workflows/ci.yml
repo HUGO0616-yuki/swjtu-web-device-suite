@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  pull_request:
+    paths:
+      - '.github/**'
+      - 'Web/document-project/**'
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - '.github/**'
+      - 'Web/document-project/**'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend Checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Web/document-project/frontend/document-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Web/document-project/frontend/document-ui/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build:check
+
+  shared-service:
+    name: Shared Service Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Web/document-project/backend/shared-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+          cache-dependency-path: Web/document-project/backend/shared-service/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python -m compileall app
+
+  document-service:
+    name: Document Service Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Web/document-project/backend/document-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+          cache-dependency-path: Web/document-project/backend/document-service/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python -m compileall app

@@ -1,10 +1,16 @@
 <template>
   <div class="applications-page">
-    <el-card shadow="never" class="apply-card">
+    <el-card
+      shadow="never"
+      class="apply-card"
+    >
       <template #header>
         <div class="card-header">
           <span>申请新分类</span>
-          <el-button type="primary" @click="showApplyDialog = true">
+          <el-button
+            type="primary"
+            @click="showApplyDialog = true"
+          >
             <el-icon><Plus /></el-icon>
             发起申请
           </el-button>
@@ -17,37 +23,74 @@
         :data="applications"
         style="width: 100%"
       >
-        <el-table-column prop="category_name" label="分类名称" min-width="150" />
-        <el-table-column prop="category_code" label="分类代码" width="150" />
-        <el-table-column prop="parent_name" label="上级分类" width="150">
+        <el-table-column
+          prop="category_name"
+          label="分类名称"
+          min-width="150"
+        />
+        <el-table-column
+          prop="category_code"
+          label="分类代码"
+          width="150"
+        />
+        <el-table-column
+          prop="parent_name"
+          label="上级分类"
+          width="150"
+        >
           <template #default="{ row }">
             {{ row.parent_name || '无（根分类）' }}
           </template>
         </el-table-column>
-        <el-table-column prop="status" label="状态" width="100">
+        <el-table-column
+          prop="status"
+          label="状态"
+          width="100"
+        >
           <template #default="{ row }">
-            <el-tag v-if="row.status === 'pending'" type="warning">
+            <el-tag
+              v-if="row.status === 'pending'"
+              type="warning"
+            >
               待审批
             </el-tag>
-            <el-tag v-else-if="row.status === 'approved'" type="success">
+            <el-tag
+              v-else-if="row.status === 'approved'"
+              type="success"
+            >
               已批准
             </el-tag>
-            <el-tag v-else-if="row.status === 'rejected'" type="danger">
+            <el-tag
+              v-else-if="row.status === 'rejected'"
+              type="danger"
+            >
               已驳回
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="created_at" label="申请时间" width="180">
+        <el-table-column
+          prop="created_at"
+          label="申请时间"
+          width="180"
+        >
           <template #default="{ row }">
             {{ formatDate(row.created_at) }}
           </template>
         </el-table-column>
-        <el-table-column prop="reason" label="申请理由" min-width="200">
+        <el-table-column
+          prop="reason"
+          label="申请理由"
+          min-width="200"
+        >
           <template #default="{ row }">
             {{ row.reason || '无' }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="200" fixed="right">
+        <el-table-column
+          label="操作"
+          width="200"
+          fixed="right"
+        >
           <template #default="{ row }">
             <el-button
               size="small"
@@ -56,10 +99,10 @@
               查看详情
             </el-button>
             <el-button
+              v-if="row.status === 'pending'"
               size="small"
               type="danger"
               @click="handleDelete(row)"
-              v-if="row.status === 'pending'"
             >
               撤销申请
             </el-button>
@@ -68,7 +111,10 @@
       </el-table>
 
       <!-- 分页 -->
-      <div class="pagination-wrapper" v-if="total > 0">
+      <div
+        v-if="total > 0"
+        class="pagination-wrapper"
+      >
         <el-pagination
           v-model:current-page="currentPage"
           v-model:page-size="pageSize"
@@ -100,7 +146,10 @@
         :rules="rules"
         label-width="100px"
       >
-        <el-form-item label="分类名称" prop="category_name">
+        <el-form-item
+          label="分类名称"
+          prop="category_name"
+        >
           <el-input
             v-model="form.category_name"
             placeholder="请输入分类名称"
@@ -109,7 +158,10 @@
           />
         </el-form-item>
 
-        <el-form-item label="分类代码" prop="category_code">
+        <el-form-item
+          label="分类代码"
+          prop="category_code"
+        >
           <el-input
             v-model="form.category_code"
             placeholder="请输入分类代码（英文）"
@@ -121,7 +173,10 @@
           </div>
         </el-form-item>
 
-        <el-form-item label="上级分类" prop="parent_id">
+        <el-form-item
+          label="上级分类"
+          prop="parent_id"
+        >
           <el-tree-select
             v-model="form.parent_id"
             :data="categoryTree"
@@ -136,7 +191,10 @@
           </div>
         </el-form-item>
 
-        <el-form-item label="分类描述" prop="description">
+        <el-form-item
+          label="分类描述"
+          prop="description"
+        >
           <el-input
             v-model="form.description"
             type="textarea"
@@ -147,7 +205,10 @@
           />
         </el-form-item>
 
-        <el-form-item label="申请理由" prop="reason">
+        <el-form-item
+          label="申请理由"
+          prop="reason"
+        >
           <el-input
             v-model="form.reason"
             type="textarea"
@@ -160,11 +221,13 @@
       </el-form>
 
       <template #footer>
-        <el-button @click="showApplyDialog = false">取消</el-button>
+        <el-button @click="showApplyDialog = false">
+          取消
+        </el-button>
         <el-button
           type="primary"
-          @click="handleSubmit"
           :loading="submitting"
+          @click="handleSubmit"
         >
           提交申请
         </el-button>
@@ -177,7 +240,11 @@
       title="申请详情"
       width="600px"
     >
-      <el-descriptions :column="2" border v-if="currentApplication">
+      <el-descriptions
+        v-if="currentApplication"
+        :column="2"
+        border
+      >
         <el-descriptions-item label="分类名称">
           {{ currentApplication.category_name }}
         </el-descriptions-item>
@@ -188,29 +255,55 @@
           {{ currentApplication.parent_name || '无（根分类）' }}
         </el-descriptions-item>
         <el-descriptions-item label="申请状态">
-          <el-tag v-if="currentApplication.status === 'pending'" type="warning">
+          <el-tag
+            v-if="currentApplication.status === 'pending'"
+            type="warning"
+          >
             待审批
           </el-tag>
-          <el-tag v-else-if="currentApplication.status === 'approved'" type="success">
+          <el-tag
+            v-else-if="currentApplication.status === 'approved'"
+            type="success"
+          >
             已批准
           </el-tag>
-          <el-tag v-else-if="currentApplication.status === 'rejected'" type="danger">
+          <el-tag
+            v-else-if="currentApplication.status === 'rejected'"
+            type="danger"
+          >
             已驳回
           </el-tag>
         </el-descriptions-item>
-        <el-descriptions-item label="申请时间" :span="2">
+        <el-descriptions-item
+          label="申请时间"
+          :span="2"
+        >
           {{ formatDate(currentApplication.created_at) }}
         </el-descriptions-item>
-        <el-descriptions-item label="分类描述" :span="2">
+        <el-descriptions-item
+          label="分类描述"
+          :span="2"
+        >
           {{ currentApplication.description || '无' }}
         </el-descriptions-item>
-        <el-descriptions-item label="申请理由" :span="2">
+        <el-descriptions-item
+          label="申请理由"
+          :span="2"
+        >
           {{ currentApplication.reason || '无' }}
         </el-descriptions-item>
-        <el-descriptions-item label="审批意见" :span="2" v-if="currentApplication.approval_comment">
+        <el-descriptions-item
+          v-if="currentApplication.approval_comment"
+          label="审批意见"
+          :span="2"
+        >
           {{ currentApplication.approval_comment }}
         </el-descriptions-item>
-        <el-descriptions-item label="审批时间" :span="2" v-if="currentApplication.approved_at">
+        <el-descriptions-item
+          v-if="currentApplication.approved_at"
+          label="审批时间"
+          :span="2"
+        >
           {{ formatDate(currentApplication.approved_at) }}
         </el-descriptions-item>
       </el-descriptions>
@@ -225,7 +318,8 @@ import { Plus } from '@element-plus/icons-vue'
 import {
   getMyApplications,
   createCategoryApplication,
-  getAccessibleCategories
+  getAccessibleCategories,
+  deleteCategoryApplication
 } from '@/api/document'
 
 // 申请列表
@@ -243,7 +337,13 @@ const submitting = ref(false)
 const currentApplication = ref<any>(null)
 
 // 表单数据
-const form = ref({
+const form = ref<{
+  category_name: string
+  category_code: string
+  parent_id: number | null
+  description: string
+  reason: string
+}>({
   category_name: '',
   category_code: '',
   parent_id: null,
@@ -370,7 +470,7 @@ const handleDelete = async (application: any) => {
       }
     )
 
-    // 这里需要添加删除申请的API
+    await deleteCategoryApplication(application.id)
     ElMessage.success('申请已撤销')
     loadMyApplications()
   } catch (error) {
@@ -385,42 +485,42 @@ const handleDelete = async (application: any) => {
  * 提交申请
  */
 const handleSubmit = async () => {
-  if (!formRef.value) return
+  const formEl = formRef.value
+  if (!formEl) return
 
-  await formRef.value.validate(async (valid) => {
-    if (!valid) return false
+  const valid = await formEl.validate().catch(() => false)
+  if (!valid) return
 
-    submitting.value = true
+  submitting.value = true
 
-    try {
-      await createCategoryApplication({
-        category_name: form.value.category_name,
-        category_code: form.value.category_code,
-        parent_id: form.value.parent_id,
-        description: form.value.description,
-        reason: form.value.reason
-      })
+  try {
+    await createCategoryApplication({
+      category_name: form.value.category_name,
+      category_code: form.value.category_code,
+      parent_id: form.value.parent_id ?? undefined,
+      description: form.value.description,
+      reason: form.value.reason
+    })
 
-      ElMessage.success('申请提交成功，请等待管理员审批')
+    ElMessage.success('申请提交成功，请等待管理员审批')
 
-      showApplyDialog.value = false
-      formRef.value.resetFields()
-      form.value = {
-        category_name: '',
-        category_code: '',
-        parent_id: null,
-        description: '',
-        reason: ''
-      }
-
-      loadMyApplications()
-    } catch (error) {
-      console.error('提交申请失败:', error)
-      ElMessage.error('提交申请失败')
-    } finally {
-      submitting.value = false
+    showApplyDialog.value = false
+    formEl.resetFields()
+    form.value = {
+      category_name: '',
+      category_code: '',
+      parent_id: null,
+      description: '',
+      reason: ''
     }
-  })
+
+    loadMyApplications()
+  } catch (error) {
+    console.error('提交申请失败:', error)
+    ElMessage.error('提交申请失败')
+  } finally {
+    submitting.value = false
+  }
 }
 
 /**

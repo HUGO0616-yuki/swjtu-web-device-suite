@@ -1,26 +1,33 @@
 <template>
   <div class="document-list-page">
     <el-row :gutter="20">
-      <!-- 左侧分类树 -->
+      <!-- 左侧项目/分类树 -->
       <el-col :span="5">
-        <el-card shadow="never" class="category-card">
+        <el-card
+          shadow="never"
+          class="category-card"
+        >
           <template #header>
             <div class="card-header">
-              <span>文档分类</span>
-              <el-icon @click="refreshCategories" class="refresh-icon">
+              <span>项目列表</span>
+              <el-icon
+                class="refresh-icon"
+                @click="refreshProjects"
+              >
                 <Refresh />
               </el-icon>
             </div>
           </template>
 
           <el-tree
-            ref="categoryTreeRef"
-            :data="categoryTree"
+            ref="projectTreeRef"
+            :data="projectTree"
             :props="treeProps"
             :highlight-current="true"
             node-key="id"
-            @node-click="handleCategoryClick"
             class="category-tree"
+            default-expand-all
+            @node-click="handleProjectClick"
           >
             <template #default="{ node, data }">
               <div class="tree-node">
@@ -35,30 +42,83 @@
 
       <!-- 右侧文档列表 -->
       <el-col :span="19">
-        <el-card shadow="never" class="list-card">
+        <el-card
+          shadow="never"
+          class="list-card"
+        >
           <!-- 搜索和筛选 -->
           <div class="filter-bar">
             <el-input
               v-model="searchKeyword"
               placeholder="搜索文档名称、描述..."
               clearable
+              class="search-input"
               @clear="handleSearch"
               @keyup.enter="handleSearch"
-              class="search-input"
             >
               <template #prefix>
                 <el-icon><Search /></el-icon>
               </template>
             </el-input>
 
-            <el-button type="primary" @click="handleSearch">
+            <el-select
+              v-model="statusFilter"
+              placeholder="文档状态"
+              clearable
+              class="status-select status-filter"
+              @change="handleSearch"
+            >
+              <el-option
+                label="全部状态"
+                value=""
+              />
+              <el-option
+                label="已审批"
+                value="approved"
+              />
+              <el-option
+                label="待审批"
+                value="pending_approval"
+              />
+              <el-option
+                label="已驳回"
+                value="rejected"
+              />
+              <el-option
+                label="草稿"
+                value="draft"
+              />
+            </el-select>
+
+            <el-button
+              type="primary"
+              @click="handleSearch"
+            >
               <el-icon><Search /></el-icon>
               搜索
             </el-button>
           </div>
 
+          <!-- 当前选中项目 -->
+          <div
+            v-if="selectedProject"
+            class="selected-project-info"
+          >
+            <el-tag
+              type="info"
+              closable
+              @close="clearProjectFilter"
+            >
+              当前项目: {{ selectedProject.name }}
+            </el-tag>
+            <span class="project-desc">{{ selectedProject.description }}</span>
+          </div>
+
           <!-- 文档列表 -->
-          <div v-loading="loading" class="document-list">
+          <div
+            v-loading="loading"
+            class="document-list"
+          >
             <el-row :gutter="20">
               <el-col
                 v-for="doc in documents"
@@ -66,24 +126,38 @@
                 :span="8"
                 class="document-col"
               >
-                <el-card shadow="hover" class="document-card" @click="handleDocumentClick(doc)">
+                <el-card
+                  shadow="hover"
+                  class="document-card document-item"
+                  @click="handleDocumentClick(doc)"
+                >
                   <div class="document-header">
-                    <el-icon :size="40" color="#409EFF">
+                    <el-icon
+                      :size="40"
+                      color="#409EFF"
+                    >
                       <Document />
                     </el-icon>
                     <el-tag
-                      v-if="doc.status === 'published'"
+                      v-if="doc.status === 'approved'"
                       type="success"
                       size="small"
                     >
-                      已发布
+                      已审批
                     </el-tag>
                     <el-tag
-                      v-else-if="doc.status === 'pending'"
+                      v-else-if="doc.status === 'pending_approval'"
                       type="warning"
                       size="small"
                     >
                       待审批
+                    </el-tag>
+                    <el-tag
+                      v-else-if="doc.status === 'rejected'"
+                      type="danger"
+                      size="small"
+                    >
+                      已驳回
                     </el-tag>
                     <el-tag
                       v-else-if="doc.status === 'draft'"
@@ -92,10 +166,21 @@
                     >
                       草稿
                     </el-tag>
+                    <el-tag
+                      v-if="doc.is_backed_up"
+                      type="success"
+                      size="small"
+                      effect="plain"
+                    >
+                      已备份
+                    </el-tag>
                   </div>
 
                   <div class="document-info">
-                    <h3 class="document-title" :title="doc.title">
+                    <h3
+                      class="document-title"
+                      :title="doc.title"
+                    >
                       {{ doc.title }}
                     </h3>
                     <p class="document-description">
@@ -105,7 +190,7 @@
                     <div class="document-meta">
                       <div class="meta-item">
                         <el-icon><Folder /></el-icon>
-                        <span>{{ doc.category_name || '未分类' }}</span>
+                        <span>{{ doc.project_name || '未分配项目' }}</span>
                       </div>
                       <div class="meta-item">
                         <el-icon><User /></el-icon>
@@ -115,6 +200,10 @@
                         <el-icon><Calendar /></el-icon>
                         <span>{{ formatDate(doc.upload_time) }}</span>
                       </div>
+                      <div class="meta-item">
+                        <el-icon><DocumentCopy /></el-icon>
+                        <span>{{ doc.is_backed_up ? `已备份${doc.backup_disk_name ? ` · ${doc.backup_disk_name}` : ''}` : '未备份' }}</span>
+                      </div>
                     </div>
                   </div>
 
@@ -123,7 +212,6 @@
                       type="primary"
                       size="small"
                       @click.stop="handleDownload(doc)"
-                      :disabled="!canDownload(doc)"
                     >
                       <el-icon><Download /></el-icon>
                       下载
@@ -135,6 +223,14 @@
                       <el-icon><View /></el-icon>
                       详情
                     </el-button>
+                    <el-button
+                      v-if="canManualBackup"
+                      size="small"
+                      @click.stop="showBackupDialog(doc)"
+                    >
+                      <el-icon><DocumentCopy /></el-icon>
+                      备份
+                    </el-button>
                   </div>
                 </el-card>
               </el-col>
@@ -142,12 +238,15 @@
 
             <!-- 空状态 -->
             <el-empty
-              v-if="!loading && documents.length === 0"
+              v-if="!loading && (documents?.length ?? 0) === 0"
               description="暂无文档"
             />
 
             <!-- 分页 -->
-            <div class="pagination-wrapper" v-if="total > 0">
+            <div
+              v-if="total > 0"
+              class="pagination-wrapper"
+            >
               <el-pagination
                 v-model:current-page="currentPage"
                 v-model:page-size="pageSize"
@@ -162,34 +261,82 @@
         </el-card>
       </el-col>
     </el-row>
+
+    <el-dialog
+      v-model="backupDialogVisible"
+      title="手动备份文档"
+      width="520px"
+    >
+      <el-form
+        label-width="100px"
+        class="backup-form"
+      >
+        <el-form-item label="文档">
+          <span>{{ backupTargetDocument?.title || '-' }}</span>
+        </el-form-item>
+        <el-form-item label="目标备份盘">
+          <el-select
+            v-model="backupForm.diskId"
+            class="backup-disk-select"
+            placeholder="请选择备份盘"
+            :loading="loadingBackupDisks"
+          >
+            <el-option
+              v-for="disk in activeBackupDisks"
+              :key="disk.id"
+              :label="`${disk.name} (${disk.mount_path})`"
+              :value="disk.id"
+            />
+          </el-select>
+        </el-form-item>
+      </el-form>
+
+      <template #footer>
+        <el-button @click="backupDialogVisible = false">
+          取消
+        </el-button>
+        <el-button
+          type="primary"
+          :loading="backupSubmitting"
+          @click="handleConfirmBackup"
+        >
+          确认备份
+        </el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, reactive } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import {
   Refresh,
   Folder,
   Document,
+  DocumentCopy,
   Search,
   User,
   Calendar,
   Download,
   View
 } from '@element-plus/icons-vue'
-import { getAccessibleCategories, getDocumentList, downloadDocument } from '@/api/document'
+import { getDocumentList, downloadDocument } from '@/api/document'
+import backupsApi, { type BackupDisk } from '@/api/backups'
+import projectsApi, { type Project } from '@/api/projects'
+import { useAuthStore } from '@/stores/auth'
 
 const router = useRouter()
+const authStore = useAuthStore()
 
-// 分类树数据
-const categoryTree = ref<any[]>([])
+// 项目树数据
+const projectTree = ref<Project[]>([])
 const treeProps = {
   children: 'children',
   label: 'name'
 }
-const categoryTreeRef = ref()
+const projectTreeRef = ref()
 
 // 文档列表数据
 const documents = ref<any[]>([])
@@ -201,71 +348,91 @@ const total = ref(0)
 // 搜索关键词
 const searchKeyword = ref('')
 
-// 当前选中的分类
-const selectedCategoryId = ref<number | null>(null)
+// 状态过滤
+const statusFilter = ref('')
 
-// 用户权限
-const userPermissions = ref<Map<number, any>>(new Map())
+// 当前选中的项目
+const selectedProjectId = ref<number | null>(null)
+const selectedProject = ref<Project | null>(null)
+const backupDialogVisible = ref(false)
+const backupSubmitting = ref(false)
+const loadingBackupDisks = ref(false)
+const backupDisks = ref<BackupDisk[]>([])
+const backupTargetDocument = ref<any | null>(null)
+const backupForm = ref({
+  diskId: null as number | null
+})
+const canManualBackup = computed(() => authStore.isSuperAdminOrHigher())
+const activeBackupDisks = computed(() => backupDisks.value.filter((disk) => disk.is_active))
 
-/**
- * 加载可访问的分类
- */
-const loadAccessibleCategories = async () => {
+const extractErrorMessage = (error: unknown, fallback: string) => {
+  const payload = (error as any)?.response?.data
+  if (payload?.error?.message) return payload.error.message as string
+  if (payload?.message) return payload.message as string
+  if (payload?.detail) return payload.detail as string
+  if (typeof (error as any)?.message === 'string' && (error as any).message) {
+    return (error as any).message as string
+  }
+  return fallback
+}
+
+const loadBackupDisks = async () => {
+  if (!canManualBackup.value) {
+    backupDisks.value = []
+    return
+  }
+
+  loadingBackupDisks.value = true
   try {
-    const data: any = await getAccessibleCategories()
-
-    // 构建分类树
-    categoryTree.value = buildCategoryTree(data)
-
-    // 加载权限信息
-    data.forEach((category: any) => {
-      if (category.permissions) {
-        userPermissions.value.set(category.id, category.permissions)
-      }
-    })
+    const data = await backupsApi.listDisks()
+    backupDisks.value = data.items || []
   } catch (error) {
-    console.error('加载分类失败:', error)
-    ElMessage.error('加载分类失败')
+    console.error('加载备份盘失败:', error)
+    ElMessage.error('加载备份盘失败')
+    backupDisks.value = []
+  } finally {
+    loadingBackupDisks.value = false
   }
 }
 
 /**
- * 构建分类树
+ * 加载可访问的项目
  */
-const buildCategoryTree = (categories: any[]) => {
-  const map = new Map()
-  const roots: any[] = []
-
-  // 先创建映射
-  categories.forEach((category) => {
-    map.set(category.id, { ...category, children: [] })
-  })
-
-  // 构建树形结构
-  categories.forEach((category) => {
-    const node = map.get(category.id)
-    if (category.parent_id && map.has(category.parent_id)) {
-      map.get(category.parent_id).children.push(node)
-    } else {
-      roots.push(node)
-    }
-  })
-
-  return roots
+const loadAccessibleProjects = async () => {
+  try {
+    const data = await projectsApi.list({ page_size: 100 })
+    projectTree.value = canManualBackup.value
+      ? data.items
+      : data.items.filter((p: Project) => p.is_member)
+  } catch (error) {
+    console.error('加载项目列表失败:', error)
+    ElMessage.error('加载项目列表失败')
+  }
 }
 
 /**
- * 刷新分类列表
+ * 刷新项目列表
  */
-const refreshCategories = () => {
-  loadAccessibleCategories()
+const refreshProjects = () => {
+  loadAccessibleProjects()
 }
 
 /**
- * 分类点击事件
+ * 项目点击事件
  */
-const handleCategoryClick = (data: any) => {
-  selectedCategoryId.value = data.id
+const handleProjectClick = (data: Project) => {
+  selectedProjectId.value = data.id
+  selectedProject.value = data
+  currentPage.value = 1
+  loadDocuments()
+}
+
+/**
+ * 清除项目过滤
+ */
+const clearProjectFilter = () => {
+  selectedProjectId.value = null
+  selectedProject.value = null
   currentPage.value = 1
   loadDocuments()
 }
@@ -281,17 +448,21 @@ const loadDocuments = async () => {
       page_size: pageSize.value
     }
 
-    if (selectedCategoryId.value) {
-      params.category_id = selectedCategoryId.value
+    if (selectedProjectId.value) {
+      params.project_id = selectedProjectId.value
     }
 
     if (searchKeyword.value) {
       params.keyword = searchKeyword.value
     }
 
-    const response: any = await getDocumentList(params)
-    documents.value = response.items || response.data || []
-    total.value = response.total || 0
+    if (statusFilter.value) {
+      params.status = statusFilter.value
+    }
+
+    const response = await getDocumentList(params) as { items: any[], total: number }
+    documents.value = response.items
+    total.value = response.total
   } catch (error) {
     console.error('加载文档失败:', error)
     ElMessage.error('加载文档失败')
@@ -346,15 +517,9 @@ const handleViewDetail = (doc: any) => {
  * 下载文档
  */
 const handleDownload = async (doc: any) => {
-  if (!canDownload(doc)) {
-    ElMessage.warning('您没有下载此文档的权限')
-    return
-  }
-
   try {
     const blob = await downloadDocument(doc.id)
 
-    // 创建下载链接
     const url = window.URL.createObjectURL(blob as Blob)
     const link = document.createElement('a')
     link.href = url
@@ -369,14 +534,39 @@ const handleDownload = async (doc: any) => {
   }
 }
 
-/**
- * 检查是否有下载权限
- */
-const canDownload = (doc: any) => {
-  if (!doc.category_id) return false
+const showBackupDialog = async (doc: any) => {
+  backupTargetDocument.value = doc
+  await loadBackupDisks()
+  if (!activeBackupDisks.value.length) {
+    ElMessage.warning('当前没有可用的备份盘')
+    return
+  }
 
-  const permissions = userPermissions.value.get(doc.category_id)
-  return permissions && permissions.can_download
+  backupForm.value.diskId =
+    activeBackupDisks.value.find((disk) => disk.is_default)?.id || activeBackupDisks.value[0]?.id || null
+  backupDialogVisible.value = true
+}
+
+const handleConfirmBackup = async () => {
+  if (!backupTargetDocument.value) return
+  if (!backupForm.value.diskId) {
+    ElMessage.warning('请选择备份盘')
+    return
+  }
+
+  backupSubmitting.value = true
+  try {
+    await backupsApi.backupDocument(backupTargetDocument.value.id, backupForm.value.diskId)
+    ElMessage.success('文档备份成功')
+    backupDialogVisible.value = false
+    backupTargetDocument.value = null
+    await loadDocuments()
+  } catch (error) {
+    console.error('文档备份失败:', error)
+    ElMessage.error(extractErrorMessage(error, '文档备份失败'))
+  } finally {
+    backupSubmitting.value = false
+  }
 }
 
 /**
@@ -390,8 +580,11 @@ const formatDate = (dateStr: string) => {
 
 // 初始化
 onMounted(() => {
-  loadAccessibleCategories()
+  loadAccessibleProjects()
   loadDocuments()
+  if (canManualBackup.value) {
+    loadBackupDisks()
+  }
 })
 </script>
 
@@ -455,6 +648,25 @@ onMounted(() => {
 .search-input {
   flex: 1;
   max-width: 400px;
+}
+
+.status-select {
+  width: 140px;
+}
+
+.selected-project-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background-color: #f5f7fa;
+  border-radius: 4px;
+}
+
+.project-desc {
+  font-size: 13px;
+  color: #909399;
 }
 
 .document-list {
@@ -529,6 +741,14 @@ onMounted(() => {
   gap: 8px;
   padding-top: 12px;
   border-top: 1px solid #ebeef5;
+}
+
+.backup-form {
+  padding-top: 8px;
+}
+
+.backup-disk-select {
+  width: 100%;
 }
 
 .pagination-wrapper {

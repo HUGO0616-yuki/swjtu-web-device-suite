@@ -4,7 +4,10 @@
       <template #header>
         <div class="card-header">
           <span>我的收藏</span>
-          <el-button @click="refreshFavorites" :loading="loading">
+          <el-button
+            :loading="loading"
+            @click="refreshFavorites"
+          >
             <el-icon><Refresh /></el-icon>
             刷新
           </el-button>
@@ -12,21 +15,33 @@
       </template>
 
       <!-- 收藏列表 -->
-      <div v-loading="loading" class="favorites-content">
+      <div
+        v-loading="loading"
+        class="favorites-content"
+      >
         <!-- 网格视图 -->
-        <el-row :gutter="20" v-if="viewMode === 'grid'">
+        <el-row
+          v-if="viewMode === 'grid'"
+          :gutter="20"
+        >
           <el-col
             v-for="item in favorites"
             :key="item.id"
             :span="8"
             class="favorite-col"
           >
-            <el-card shadow="hover" class="favorite-card">
+            <el-card
+              shadow="hover"
+              class="favorite-card"
+            >
               <div class="favorite-header">
-                <el-icon :size="40" color="#F7BA2A">
+                <el-icon
+                  :size="40"
+                  color="#F7BA2A"
+                >
                   <StarFilled />
                 </el-icon>
-                <el-dropdown @command="(cmd) => handleCommand(cmd, item)">
+                <el-dropdown @command="handleCommand($event, item)">
                   <el-icon class="more-icon">
                     <MoreFilled />
                   </el-icon>
@@ -40,7 +55,10 @@
                         <el-icon><Download /></el-icon>
                         下载
                       </el-dropdown-item>
-                      <el-dropdown-item command="unfavorite" divided>
+                      <el-dropdown-item
+                        command="unfavorite"
+                        divided
+                      >
                         <el-icon><Star /></el-icon>
                         取消收藏
                       </el-dropdown-item>
@@ -49,8 +67,14 @@
                 </el-dropdown>
               </div>
 
-              <div class="favorite-body" @click="handleViewDetail(item.document)">
-                <h3 class="document-title" :title="item.document.title">
+              <div
+                class="favorite-body"
+                @click="handleViewDetail(item.document)"
+              >
+                <h3
+                  class="document-title"
+                  :title="item.document.title"
+                >
                   {{ item.document.title }}
                 </h3>
                 <p class="document-description">
@@ -60,7 +84,7 @@
                 <div class="document-meta">
                   <div class="meta-item">
                     <el-icon><Folder /></el-icon>
-                    <span>{{ item.document.category_name || '未分类' }}</span>
+                    <span>{{ item.document.project_name || '未分配项目' }}</span>
                   </div>
                   <div class="meta-item">
                     <el-icon><User /></el-icon>
@@ -78,7 +102,6 @@
                   type="primary"
                   size="small"
                   @click="handleDownload(item.document)"
-                  :disabled="!canDownload(item.document)"
                 >
                   <el-icon><Download /></el-icon>
                   下载
@@ -100,13 +123,19 @@
           v-if="!loading && favorites.length === 0"
           description="暂无收藏的文档"
         >
-          <el-button type="primary" @click="goToBrowse">
+          <el-button
+            type="primary"
+            @click="goToBrowse"
+          >
             去浏览文档
           </el-button>
         </el-empty>
 
         <!-- 分页 -->
-        <div class="pagination-wrapper" v-if="total > 0">
+        <div
+          v-if="total > 0"
+          class="pagination-wrapper"
+        >
           <el-pagination
             v-model:current-page="currentPage"
             v-model:page-size="pageSize"
@@ -121,39 +150,86 @@
     </el-card>
 
     <!-- 统计卡片 -->
-    <el-row :gutter="20" class="stats-row">
+    <el-row
+      :gutter="20"
+      class="stats-row"
+    >
       <el-col :span="6">
-        <el-card shadow="hover" class="stat-card">
-          <el-statistic title="收藏总数" :value="total">
+        <el-card
+          shadow="hover"
+          class="stat-card"
+        >
+          <el-statistic
+            title="收藏总数"
+            :value="total"
+          >
             <template #prefix>
-              <el-icon :size="20" color="#F7BA2A"><StarFilled /></el-icon>
+              <el-icon
+                :size="20"
+                color="#F7BA2A"
+              >
+                <StarFilled />
+              </el-icon>
             </template>
           </el-statistic>
         </el-card>
       </el-col>
       <el-col :span="6">
-        <el-card shadow="hover" class="stat-card">
-          <el-statistic title="今日新增" :value="todayCount">
+        <el-card
+          shadow="hover"
+          class="stat-card"
+        >
+          <el-statistic
+            title="今日新增"
+            :value="todayCount"
+          >
             <template #prefix>
-              <el-icon :size="20" color="#67C23A"><CirclePlusFilled /></el-icon>
+              <el-icon
+                :size="20"
+                color="#67C23A"
+              >
+                <CirclePlusFilled />
+              </el-icon>
             </template>
           </el-statistic>
         </el-card>
       </el-col>
       <el-col :span="6">
-        <el-card shadow="hover" class="stat-card">
-          <el-statistic title="本周新增" :value="weekCount">
+        <el-card
+          shadow="hover"
+          class="stat-card"
+        >
+          <el-statistic
+            title="本周新增"
+            :value="weekCount"
+          >
             <template #prefix>
-              <el-icon :size="20" color="#409EFF"><TrendCharts /></el-icon>
+              <el-icon
+                :size="20"
+                color="#409EFF"
+              >
+                <TrendCharts />
+              </el-icon>
             </template>
           </el-statistic>
         </el-card>
       </el-col>
       <el-col :span="6">
-        <el-card shadow="hover" class="stat-card">
-          <el-statistic title="最近收藏" :value="recentCount">
+        <el-card
+          shadow="hover"
+          class="stat-card"
+        >
+          <el-statistic
+            title="最近收藏"
+            :value="recentCount"
+          >
             <template #prefix>
-              <el-icon :size="20" color="#E6A23C"><Clock /></el-icon>
+              <el-icon
+                :size="20"
+                color="#E6A23C"
+              >
+                <Clock />
+              </el-icon>
             </template>
           </el-statistic>
         </el-card>
@@ -183,8 +259,7 @@ import {
 import {
   getFavoriteDocuments,
   unfavoriteDocument,
-  downloadDocument,
-  checkPermission
+  downloadDocument
 } from '@/api/document'
 
 const router = useRouter()
@@ -198,9 +273,6 @@ const total = ref(0)
 
 // 视图模式
 const viewMode = ref<'grid' | 'list'>('grid')
-
-// 用户权限
-const userPermissions = ref<Map<number, any>>(new Map())
 
 // 统计数据
 const todayCount = ref(0)
@@ -221,32 +293,12 @@ const loadFavorites = async () => {
     const response: any = await getFavoriteDocuments(params)
     favorites.value = response.items || response.data || []
     total.value = response.total || 0
-
-    // 加载权限
-    favorites.value.forEach((item: any) => {
-      if (item.document.category_id) {
-        loadPermissionForDocument(item.document)
-      }
-    })
+    calculateStats()
   } catch (error) {
     console.error('加载收藏失败:', error)
     ElMessage.error('加载收藏失败')
   } finally {
     loading.value = false
-  }
-}
-
-/**
- * 加载文档权限
- */
-const loadPermissionForDocument = async (document: any) => {
-  if (!document.category_id) return
-
-  try {
-    const permission: any = await checkPermission(document.category_id, 'download')
-    userPermissions.value.set(document.id, permission.has_permission || false)
-  } catch (error) {
-    console.error('检查权限失败:', error)
   }
 }
 
@@ -305,16 +357,11 @@ const handleViewDetail = (document: any) => {
  * 下载文档
  */
 const handleDownload = async (document: any) => {
-  if (!canDownload(document)) {
-    ElMessage.warning('您没有下载此文档的权限')
-    return
-  }
-
   try {
     const blob = await downloadDocument(document.id)
 
     const url = window.URL.createObjectURL(blob as Blob)
-    const link = document.createElement('a')
+    const link = window.document.createElement('a')
     link.href = url
     link.download = document.filename || document.title
     link.click()
@@ -339,13 +386,6 @@ const handleUnfavorite = async (item: any) => {
     console.error('取消收藏失败:', error)
     ElMessage.error('取消收藏失败')
   }
-}
-
-/**
- * 检查是否有下载权限
- */
-const canDownload = (document: any) => {
-  return userPermissions.value.get(document.id) || false
 }
 
 /**
@@ -397,7 +437,6 @@ const calculateStats = () => {
 // 初始化
 onMounted(() => {
   loadFavorites()
-  calculateStats()
 })
 </script>
 

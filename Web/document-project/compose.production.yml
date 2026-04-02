@@ -1,0 +1,98 @@
+services:
+  mysql:
+    ports: []
+    volumes:
+      - ${MYSQL_DATA_DIR:-/srv/document/mysql}:/var/lib/mysql
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  redis:
+    ports: []
+    volumes:
+      - ${REDIS_DATA_DIR:-/srv/document/redis}:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  shared-service:
+    ports:
+      - "127.0.0.1:8011:8001"
+    environment:
+      - APP_ENV=${APP_ENV:-production}
+      - DEBUG=${DEBUG:-false}
+      - DATABASE_URL=mysql+pymysql://document_shared_user:${MYSQL_PASSWORD}@mysql:3306/document_shared_db
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=${SECRET_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS:-https://docs.example.com}
+      - ALLOW_DEV_VERIFICATION_CODE_EXPOSURE=${ALLOW_DEV_VERIFICATION_CODE_EXPOSURE:-false}
+      - ALLOW_IN_MEMORY_CACHE_FALLBACK=${ALLOW_IN_MEMORY_CACHE_FALLBACK:-false}
+      - LOGIN_MAX_FAILURES=${LOGIN_MAX_FAILURES:-5}
+      - LOGIN_LOCK_MINUTES=${LOGIN_LOCK_MINUTES:-15}
+      - SMS_ENABLED=${SMS_ENABLED:-false}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-}
+      - BOOTSTRAP_ADMIN_USERNAME=${BOOTSTRAP_ADMIN_USERNAME:-}
+      - BOOTSTRAP_ADMIN_PASSWORD=${BOOTSTRAP_ADMIN_PASSWORD:-}
+      - BOOTSTRAP_ADMIN_EMAIL=${BOOTSTRAP_ADMIN_EMAIL:-}
+      - BOOTSTRAP_ADMIN_NICKNAME=${BOOTSTRAP_ADMIN_NICKNAME:-}
+      - BOOTSTRAP_ROOT_USERNAME=${BOOTSTRAP_ROOT_USERNAME:-}
+      - BOOTSTRAP_ROOT_PASSWORD=${BOOTSTRAP_ROOT_PASSWORD:-}
+      - BOOTSTRAP_ROOT_EMAIL=${BOOTSTRAP_ROOT_EMAIL:-}
+      - BOOTSTRAP_ROOT_NICKNAME=${BOOTSTRAP_ROOT_NICKNAME:-}
+    volumes:
+      - ${SHARED_LOG_DIR:-/srv/document/logs/shared}:/app/logs
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  document-service:
+    ports:
+      - "127.0.0.1:8003:8003"
+    environment:
+      - APP_ENV=${APP_ENV:-production}
+      - DEBUG=${DEBUG:-false}
+      - DATABASE_URL=mysql+pymysql://document_user:${DOCUMENT_DB_PASSWORD:-document_password}@mysql:3306/document_db
+      - REDIS_URL=redis://redis:6379/2
+      - SHARED_SERVICE_URL=http://shared-service:8001/internal
+      - SECRET_KEY=${SECRET_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS:-https://docs.example.com}
+      - ALLOW_IN_MEMORY_CACHE_FALLBACK=${ALLOW_IN_MEMORY_CACHE_FALLBACK:-false}
+      - MAX_UPLOAD_SIZE_MB=${MAX_UPLOAD_SIZE_MB:-500}
+      - ALLOWED_FILE_TYPES=${ALLOWED_FILE_TYPES:-pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png,gif,bmp,webp,txt}
+      - UPLOAD_DIR=/__fallback_disabled__
+    volumes:
+      - ${DOCUMENT_LOG_DIR:-/srv/document/logs/document}:/app/logs
+      - ${UPLOAD_TMP_DIR:-/srv/document/tmp-uploads}:/app/uploads
+      - ${DISK1_HOST_PATH}:/disk1
+      - ${DISK2_HOST_PATH}:/disk2
+      - ${DISK3_HOST_PATH}:/disk3
+      - ${DISK4_HOST_PATH}:/disk4
+      - ${DISK5_HOST_PATH}:/disk5
+      - ${DISK6_HOST_PATH}:/disk6
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  document-ui:
+    ports:
+      - "127.0.0.1:3002:80"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"

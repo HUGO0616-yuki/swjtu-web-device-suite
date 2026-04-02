@@ -16,6 +16,7 @@ redis==5.0.1
 # 认证和安全
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
+bcrypt==3.2.2
 python-dotenv==1.0.0
 
 # 数据验证
@@ -28,3 +29,6 @@ httpx==0.25.2
 
 # 工具
 python-dateutil==2.8.2
+
+# 速率限制
+slowapi==0.1.9

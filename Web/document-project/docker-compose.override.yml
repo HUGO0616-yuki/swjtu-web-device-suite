@@ -1,0 +1,18 @@
+services:
+  document-service:
+    environment:
+      DATABASE_URL: mysql+pymysql://document_user:document_password@mysql:3306/document_db
+      REDIS_URL: redis://redis:6379/2
+      SHARED_SERVICE_URL: http://shared-service:8001/internal
+      UPLOAD_DIR: /__fallback_disabled__
+    volumes:
+      - C:/Users/31314/Desktop/document-server-disks/disk1:/disk1
+      - C:/Users/31314/Desktop/document-server-disks/disk2:/disk2
+      - C:/Users/31314/Desktop/document-server-disks/disk3:/disk3
+      - C:/Users/31314/Desktop/document-server-disks/disk4:/disk4
+      - C:/Users/31314/Desktop/document-server-disks/disk5:/disk5
+      - C:/Users/31314/Desktop/document-server-disks/disk6:/disk6
+
+  document-ui:
+    volumes:
+      - ./scripts/deploy/nginx.6disk.conf:/etc/nginx/conf.d/default.conf:ro

@@ -4,30 +4,71 @@
       <template #header>
         <div class="card-header">
           <span>我的文档</span>
-          <el-button type="primary" @click="handleUpload">
-            <el-icon><Upload /></el-icon>
-            上传文档
-          </el-button>
+          <div class="header-actions">
+            <el-button
+              v-if="canManualBackup"
+              :disabled="selectedDocumentIds.length === 0"
+              @click="showBatchBackupDialog"
+            >
+              <el-icon><DocumentCopy /></el-icon>
+              批量备份
+            </el-button>
+            <el-button
+              type="primary"
+              @click="handleUpload"
+            >
+              <el-icon><Upload /></el-icon>
+              上传文档
+            </el-button>
+          </div>
         </div>
       </template>
 
       <!-- 筛选器 -->
       <div class="filter-bar">
-        <el-radio-group v-model="statusFilter" @change="handleStatusChange">
-          <el-radio-button label="">全部</el-radio-button>
-          <el-radio-button label="draft">草稿</el-radio-button>
-          <el-radio-button label="pending">待审批</el-radio-button>
-          <el-radio-button label="published">已发布</el-radio-button>
-          <el-radio-button label="rejected">已驳回</el-radio-button>
+        <el-radio-group
+          v-model="statusFilter"
+          @change="handleStatusChange"
+        >
+          <el-radio-button value="">
+            全部
+          </el-radio-button>
+          <el-radio-button value="draft">
+            草稿
+          </el-radio-button>
+          <el-radio-button value="pending_approval">
+            待审批
+          </el-radio-button>
+          <el-radio-button value="approved">
+            已发布
+          </el-radio-button>
+          <el-radio-button value="rejected">
+            已驳回
+          </el-radio-button>
         </el-radio-group>
+
+        <el-select
+          v-model="projectFilter"
+          placeholder="筛选项目"
+          clearable
+          style="width: 200px"
+          @change="handleProjectFilterChange"
+        >
+          <el-option
+            v-for="project in myProjects"
+            :key="project.id"
+            :label="project.name"
+            :value="project.id"
+          />
+        </el-select>
 
         <el-input
           v-model="searchKeyword"
           placeholder="搜索文档名称..."
           clearable
+          class="search-input"
           @clear="handleSearch"
           @keyup.enter="handleSearch"
-          class="search-input"
         >
           <template #prefix>
             <el-icon><Search /></el-icon>
@@ -37,14 +78,28 @@
 
       <!-- 文档表格 -->
       <el-table
+        ref="tableRef"
         v-loading="loading"
         :data="documents"
         style="width: 100%; margin-top: 20px"
+        @selection-change="handleSelectionChange"
       >
-        <el-table-column prop="title" label="文档标题" min-width="200">
+        <el-table-column
+          v-if="canManualBackup"
+          type="selection"
+          width="48"
+        />
+        <el-table-column
+          prop="title"
+          label="文档标题"
+          min-width="200"
+        >
           <template #default="{ row }">
             <div class="document-title-cell">
-              <el-icon :size="24" color="#409EFF">
+              <el-icon
+                :size="24"
+                color="#409EFF"
+              >
                 <Document />
               </el-icon>
               <span class="title">{{ row.title }}</span>
@@ -52,42 +107,124 @@
           </template>
         </el-table-column>
 
-        <el-table-column prop="category_name" label="分类" width="150">
+        <el-table-column
+          prop="project_name"
+          label="所属项目"
+          width="150"
+        >
           <template #default="{ row }">
-            {{ row.category_name || '未分类' }}
+            <el-tag
+              v-if="row.project_name"
+              type="primary"
+              size="small"
+            >
+              {{ row.project_name }}
+            </el-tag>
+            <span
+              v-else
+              class="no-project"
+            >未分配</span>
           </template>
         </el-table-column>
 
-        <el-table-column prop="status" label="状态" width="100">
+        <el-table-column
+          prop="template_name"
+          label="模板"
+          width="120"
+        >
           <template #default="{ row }">
-            <el-tag v-if="row.status === 'draft'" type="info">
+            <el-tag
+              v-if="row.template_name"
+              type="info"
+              size="small"
+            >
+              {{ row.template_name }}
+            </el-tag>
+            <span v-else>-</span>
+          </template>
+        </el-table-column>
+
+        <el-table-column
+          prop="status"
+          label="状态"
+          width="100"
+        >
+          <template #default="{ row }">
+            <el-tag
+              v-if="row.status === 'draft'"
+              type="info"
+            >
               草稿
             </el-tag>
-            <el-tag v-else-if="row.status === 'pending'" type="warning">
+            <el-tag
+              v-else-if="row.status === 'pending_approval'"
+              type="warning"
+            >
               待审批
             </el-tag>
-            <el-tag v-else-if="row.status === 'published'" type="success">
+            <el-tag
+              v-else-if="row.status === 'approved'"
+              type="success"
+            >
               已发布
             </el-tag>
-            <el-tag v-else-if="row.status === 'rejected'" type="danger">
+            <el-tag
+              v-else-if="row.status === 'rejected'"
+              type="danger"
+            >
               已驳回
             </el-tag>
           </template>
         </el-table-column>
 
-        <el-table-column prop="upload_time" label="上传时间" width="180">
+        <el-table-column
+          prop="upload_time"
+          label="上传时间"
+          width="180"
+        >
           <template #default="{ row }">
             {{ formatDate(row.upload_time) }}
           </template>
         </el-table-column>
 
-        <el-table-column prop="version" label="版本" width="80" align="center">
+        <el-table-column
+          prop="version"
+          label="版本"
+          width="80"
+          align="center"
+        >
           <template #default="{ row }">
             v{{ row.version || 1 }}
           </template>
         </el-table-column>
 
-        <el-table-column label="操作" width="280" fixed="right">
+        <el-table-column
+          label="备份"
+          width="180"
+        >
+          <template #default="{ row }">
+            <div class="backup-cell">
+              <el-tag
+                :type="row.is_backed_up ? 'success' : 'info'"
+                size="small"
+              >
+                {{ row.is_backed_up ? '已备份' : '未备份' }}
+              </el-tag>
+              <span
+                v-if="row.backup_disk_name"
+                class="backup-disk-name"
+              >
+                {{ row.backup_disk_name }}
+              </span>
+            </div>
+          </template>
+        </el-table-column>
+
+        <el-table-column
+          label="操作"
+          width="280"
+          fixed="right"
+        >
           <template #default="{ row }">
             <el-button-group>
               <el-button
@@ -98,37 +235,46 @@
               </el-button>
               <el-button
                 size="small"
-                @click="handleEdit(row)"
                 :disabled="row.status !== 'draft'"
+                @click="handleEdit(row)"
               >
                 编辑
               </el-button>
-              <el-dropdown @command="(cmd) => handleDropdownCommand(cmd, row)">
+              <el-dropdown @command="handleDropdownCommand($event, row)">
                 <el-button size="small">
-                  更多<el-icon class="el-icon--right"><ArrowDown /></el-icon>
+                  更多<el-icon class="el-icon--right">
+                    <ArrowDown />
+                  </el-icon>
                 </el-button>
                 <template #dropdown>
                   <el-dropdown-menu>
                     <el-dropdown-item
-                      command="submit"
                       v-if="row.status === 'draft'"
+                      command="submit"
                     >
                       <el-icon><Check /></el-icon>
                       提交审批
                     </el-dropdown-item>
                     <el-dropdown-item
-                      command="favorite"
                       v-if="!row.is_favorite"
+                      command="favorite"
                     >
                       <el-icon><Star /></el-icon>
                       收藏
                     </el-dropdown-item>
                     <el-dropdown-item
-                      command="unfavorite"
                       v-if="row.is_favorite"
+                      command="unfavorite"
                     >
                       <el-icon><StarFilled /></el-icon>
                       取消收藏
+                    </el-dropdown-item>
+                    <el-dropdown-item
+                      v-if="canManualBackup"
+                      command="backup"
+                    >
+                      <el-icon><DocumentCopy /></el-icon>
+                      手动备份
                     </el-dropdown-item>
                     <el-dropdown-item
                       command="delete"
@@ -147,7 +293,10 @@
       </el-table>
 
       <!-- 分页 -->
-      <div class="pagination-wrapper" v-if="total > 0">
+      <div
+        v-if="total > 0"
+        class="pagination-wrapper"
+      >
         <el-pagination
           v-model:current-page="currentPage"
           v-model:page-size="pageSize"
@@ -160,28 +309,77 @@
       </div>
     </el-card>
 
+    <!-- 手动备份对话框 -->
+    <el-dialog
+      v-model="backupDialogVisible"
+      :title="backupDialogTitle"
+      width="520px"
+    >
+      <el-form
+        label-width="100px"
+        class="backup-form"
+      >
+        <el-form-item label="备份范围">
+          <span>{{ backupTargetSummary }}</span>
+        </el-form-item>
+        <el-form-item label="目标备份盘">
+          <el-select
+            v-model="backupForm.diskId"
+            class="backup-disk-select"
+            placeholder="请选择备份盘"
+            :loading="loadingBackupDisks"
+          >
+            <el-option
+              v-for="disk in activeBackupDisks"
+              :key="disk.id"
+              :label="`${disk.name} (${disk.mount_path})`"
+              :value="disk.id"
+            />
+          </el-select>
+        </el-form-item>
+      </el-form>
+
+      <template #footer>
+        <el-button @click="backupDialogVisible = false">
+          取消
+        </el-button>
+        <el-button
+          type="primary"
+          :loading="backupSubmitting"
+          @click="handleConfirmBackup"
+        >
+          确认备份
+        </el-button>
+      </template>
+    </el-dialog>
+
     <!-- 编辑对话框 -->
     <el-dialog
       v-model="editDialogVisible"
       title="编辑文档"
       width="600px"
     >
-      <el-form :model="editForm" label-width="100px">
+      <el-form
+        :model="editForm"
+        label-width="100px"
+      >
         <el-form-item label="文档标题">
-          <el-input v-model="editForm.title" placeholder="请输入文档标题" />
+          <el-input
+            v-model="editForm.title"
+            placeholder="请输入文档标题"
+          />
         </el-form-item>
-        <el-form-item label="文档分类">
+        <el-form-item label="所属项目">
           <el-select
-            v-model="editForm.category_id"
-            placeholder="请选择分类"
+            v-model="editForm.project_id"
+            placeholder="请选择项目"
             style="width: 100%"
           >
             <el-option
-              v-for="category in accessibleCategories"
-              :key="category.id"
-              :label="category.name"
-              :value="category.id"
-              :disabled="!category.permissions?.can_upload"
+              v-for="project in myProjects"
+              :key="project.id"
+              :label="project.name"
+              :value="project.id"
             />
           </el-select>
         </el-form-item>
@@ -196,21 +394,29 @@
       </el-form>
 
       <template #footer>
-        <el-button @click="editDialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="handleSaveEdit">保存</el-button>
+        <el-button @click="editDialogVisible = false">
+          取消
+        </el-button>
+        <el-button
+          type="primary"
+          @click="handleSaveEdit"
+        >
+          保存
+        </el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Upload,
   Search,
   Document,
+  DocumentCopy,
   ArrowDown,
   Check,
   Star,
@@ -223,11 +429,14 @@ import {
   deleteDocument,
   submitForApproval,
   favoriteDocument,
-  unfavoriteDocument,
-  getAccessibleCategories
+  unfavoriteDocument
 } from '@/api/document'
+import backupsApi, { type BackupDisk } from '@/api/backups'
+import projectsApi, { type Project } from '@/api/projects'
+import { useAuthStore } from '@/stores/auth'
 
 const router = useRouter()
+const authStore = useAuthStore()
 
 // 数据
 const documents = ref<any[]>([])
@@ -235,13 +444,24 @@ const loading = ref(false)
 const currentPage = ref(1)
 const pageSize = ref(10)
 const total = ref(0)
+const tableRef = ref()
+const selectedRows = ref<any[]>([])
+const backupDialogVisible = ref(false)
+const backupSubmitting = ref(false)
+const loadingBackupDisks = ref(false)
+const backupDisks = ref<BackupDisk[]>([])
+const backupForm = ref({
+  diskId: null as number | null,
+  documentIds: [] as number[]
+})
 
 // 筛选
 const statusFilter = ref('')
+const projectFilter = ref<number | null>(null)
 const searchKeyword = ref('')
 
-// 可访问的分类
-const accessibleCategories = ref<any[]>([])
+// 我的项目列表
+const myProjects = ref<Project[]>([])
 
 // 编辑对话框
 const editDialogVisible = ref(false)
@@ -249,8 +469,81 @@ const editForm = ref({
   id: 0,
   title: '',
   description: '',
-  category_id: null
+  project_id: null as number | null
 })
+const canManualBackup = computed(() => authStore.isSuperAdminOrHigher())
+const selectedDocumentIds = computed(() => selectedRows.value.map((row) => row.id))
+const activeBackupDisks = computed(() => backupDisks.value.filter((disk) => disk.is_active))
+const backupDialogTitle = computed(() => {
+  return backupForm.value.documentIds.length > 1 ? '批量手动备份' : '手动备份文档'
+})
+const backupTargetSummary = computed(() => {
+  if (backupForm.value.documentIds.length > 1) {
+    return `已选择 ${backupForm.value.documentIds.length} 个文档`
+  }
+  const target = documents.value.find((doc) => doc.id === backupForm.value.documentIds[0])
+  return target?.title || '-'
+})
+
+const extractErrorMessage = (error: unknown, fallback: string) => {
+  const payload = (error as any)?.response?.data
+  if (payload?.error?.message) return payload.error.message as string
+  if (payload?.message) return payload.message as string
+  if (payload?.detail) return payload.detail as string
+  if (typeof (error as any)?.message === 'string' && (error as any).message) {
+    return (error as any).message as string
+  }
+  return fallback
+}
+
+const loadBackupDisks = async () => {
+  if (!canManualBackup.value) {
+    backupDisks.value = []
+    return
+  }
+
+  loadingBackupDisks.value = true
+  try {
+    const data = await backupsApi.listDisks()
+    backupDisks.value = data.items || []
+  } catch (error) {
+    console.error('加载备份盘失败:', error)
+    ElMessage.error('加载备份盘失败')
+    backupDisks.value = []
+  } finally {
+    loadingBackupDisks.value = false
+  }
+}
+
+const openBackupDialog = async (documentIds: number[]) => {
+  if (!documentIds.length) {
+    ElMessage.warning('请先选择要备份的文档')
+    return
+  }
+
+  await loadBackupDisks()
+  if (!activeBackupDisks.value.length) {
+    ElMessage.warning('当前没有可用的备份盘')
+    return
+  }
+
+  backupForm.value.documentIds = [...documentIds]
+  backupForm.value.diskId =
+    activeBackupDisks.value.find((disk) => disk.is_default)?.id || activeBackupDisks.value[0]?.id || null
+  backupDialogVisible.value = true
+}
+
+/**
+ * 加载我的项目列表
+ */
+const loadMyProjects = async () => {
+  try {
+    const data = await projectsApi.list({ page_size: 100 })
+    myProjects.value = data.items.filter((p: Project) => p.is_member)
+  } catch (error) {
+    console.error('加载项目列表失败:', error)
+  }
+}
 
 /**
  * 加载我的文档
@@ -267,13 +560,18 @@ const loadMyDocuments = async () => {
       params.status = statusFilter.value
     }
 
+    if (projectFilter.value) {
+      params.project_id = projectFilter.value
+    }
+
     if (searchKeyword.value) {
       params.keyword = searchKeyword.value
     }
 
-    const response: any = await getMyDocuments(params)
-    documents.value = response.items || response.data || []
-    total.value = response.total || 0
+    const response = await getMyDocuments(params) as { items: any[], total: number }
+    documents.value = response.items
+    total.value = response.total
+    selectedRows.value = []
   } catch (error) {
     console.error('加载文档失败:', error)
     ElMessage.error('加载文档失败')
@@ -283,21 +581,17 @@ const loadMyDocuments = async () => {
 }
 
 /**
- * 加载可访问的分类
- */
-const loadAccessibleCategories = async () => {
-  try {
-    const data: any = await getAccessibleCategories()
-    accessibleCategories.value = data || []
-  } catch (error) {
-    console.error('加载分类失败:', error)
-  }
-}
-
-/**
  * 状态筛选
  */
 const handleStatusChange = () => {
+  currentPage.value = 1
+  loadMyDocuments()
+}
+
+/**
+ * 项目筛选
+ */
+const handleProjectFilterChange = () => {
   currentPage.value = 1
   loadMyDocuments()
 }
@@ -334,6 +628,10 @@ const handleUpload = () => {
   router.push('/documents/upload')
 }
 
+const handleSelectionChange = (rows: any[]) => {
+  selectedRows.value = rows
+}
+
 /**
  * 查看文档
  */
@@ -352,7 +650,7 @@ const handleEdit = (doc: any) => {
     id: doc.id,
     title: doc.title,
     description: doc.description || '',
-    category_id: doc.category_id
+    project_id: doc.project_id
   }
   editDialogVisible.value = true
 }
@@ -365,7 +663,7 @@ const handleSaveEdit = async () => {
     await updateDocument(editForm.value.id, {
       title: editForm.value.title,
       description: editForm.value.description,
-      category_id: editForm.value.category_id
+      project_id: editForm.value.project_id ?? undefined
     })
 
     ElMessage.success('保存成功')
@@ -391,9 +689,45 @@ const handleDropdownCommand = async (command: string, doc: any) => {
     case 'unfavorite':
       await handleUnfavorite(doc)
       break
+    case 'backup':
+      await openBackupDialog([doc.id])
+      break
     case 'delete':
       await handleDelete(doc)
       break
+  }
+}
+
+const showBatchBackupDialog = async () => {
+  await openBackupDialog(selectedDocumentIds.value)
+}
+
+const handleConfirmBackup = async () => {
+  if (!backupForm.value.diskId) {
+    ElMessage.warning('请选择备份盘')
+    return
+  }
+
+  backupSubmitting.value = true
+  try {
+    if (backupForm.value.documentIds.length > 1) {
+      await backupsApi.backupDocuments(backupForm.value.documentIds, backupForm.value.diskId)
+      ElMessage.success(`已提交 ${backupForm.value.documentIds.length} 个文档的备份`)
+    } else {
+      await backupsApi.backupDocument(backupForm.value.documentIds[0], backupForm.value.diskId)
+      ElMessage.success('文档备份成功')
+    }
+
+    backupDialogVisible.value = false
+    backupForm.value.documentIds = []
+    selectedRows.value = []
+    tableRef.value?.clearSelection?.()
+    await loadMyDocuments()
+  } catch (error) {
+    console.error('备份失败:', error)
+    ElMessage.error(extractErrorMessage(error, '备份失败'))
+  } finally {
+    backupSubmitting.value = false
   }
 }
 
@@ -476,8 +810,11 @@ const formatDate = (dateStr: string) => {
 
 // 初始化
 onMounted(() => {
+  loadMyProjects()
   loadMyDocuments()
-  loadAccessibleCategories()
+  if (canManualBackup.value) {
+    loadBackupDisks()
+  }
 })
 </script>
 
@@ -492,11 +829,17 @@ onMounted(() => {
   align-items: center;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .filter-bar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 .search-input {
@@ -516,9 +859,33 @@ onMounted(() => {
   white-space: nowrap;
 }
 
+.backup-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.backup-disk-name {
+  font-size: 12px;
+  color: #909399;
+}
+
+.no-project {
+  color: #909399;
+  font-size: 12px;
+}
+
 .pagination-wrapper {
   display: flex;
   justify-content: center;
   margin-top: 20px;
+}
+
+.backup-form {
+  padding-top: 8px;
+}
+
+.backup-disk-select {
+  width: 100%;
 }
 </style>

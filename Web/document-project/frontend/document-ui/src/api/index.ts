@@ -1,30 +1,66 @@
 /**
  * Axios 配置
  * 支持 Token 自动刷新
+ * 支持多服务调用（shared-service 和 document-service）
  */
-import axios, { AxiosError } from 'axios'
+import axios, {
+  AxiosError,
+  type AxiosInstance,
+  type AxiosRequestConfig,
+  type AxiosResponse,
+  type InternalAxiosRequestConfig
+} from 'axios'
 import { ElMessage } from 'element-plus'
 import router from '@/router'
+import type { ApiResponse } from '@/types'
+import { ApiError, ErrorCodes, httpStatusToErrorCode } from './response'
 
-// 扩展 axios 配置类型
-interface ExtendedAxiosRequestConfig {
-  headers?: any
+interface ExtendedAxiosRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean
 }
 
-const request = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8001',
+interface RefreshTokenResponse {
+  access_token: string
+  refresh_token?: string
+}
+
+type RefreshTokenEnvelope = {
+  success: boolean
+  data?: RefreshTokenResponse | null
+  error?: {
+    message?: string
+  } | null
+}
+
+type ResponseEnvelope<T> = ApiResponse<T> & {
+  detail?: string
+}
+
+type ApiRequestClient = {
+  get<T = any, R = T, D = any>(url: string, config?: AxiosRequestConfig<D>): Promise<R>
+  post<T = any, R = T, D = any>(url: string, data?: D, config?: AxiosRequestConfig<D>): Promise<R>
+  put<T = any, R = T, D = any>(url: string, data?: D, config?: AxiosRequestConfig<D>): Promise<R>
+  patch<T = any, R = T, D = any>(url: string, data?: D, config?: AxiosRequestConfig<D>): Promise<R>
+  delete<T = any, R = T, D = any>(url: string, config?: AxiosRequestConfig<D>): Promise<R>
+}
+
+const sharedAxios = axios.create({
+  baseURL: import.meta.env.VITE_SHARED_API_URL || '/api',
   timeout: 30000
 })
 
-// Token 刷新状态管理
+const documentAxios = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  timeout: 30000
+})
+
 let isRefreshing = false
 let failedQueue: Array<{
-  resolve: (value?: any) => void
-  reject: (reason?: any) => void
+  resolve: (value?: string | null) => void
+  reject: (reason?: unknown) => void
 }> = []
 
-const processQueue = (error: any, token: string | null = null) => {
+const processQueue = (error: unknown, token: string | null = null) => {
   failedQueue.forEach((prom) => {
     if (error) {
       prom.reject(error)
@@ -35,86 +71,115 @@ const processQueue = (error: any, token: string | null = null) => {
   failedQueue = []
 }
 
-// 刷新 Token 函数
-const refreshToken = async (refreshToken: string) => {
-  const response = await axios.post(
-    `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:8001'}/v1/auth/refresh`,
-    { refresh_token: refreshToken }
+const refreshToken = async (refreshTokenValue: string): Promise<RefreshTokenResponse> => {
+  const response = await axios.post<RefreshTokenResponse | RefreshTokenEnvelope>(
+    `${import.meta.env.VITE_SHARED_API_URL || '/api'}/v1/auth/refresh`,
+    { refresh_token: refreshTokenValue }
   )
-  return response.data
+  const payload = response.data as RefreshTokenResponse | RefreshTokenEnvelope
+
+  if (payload && typeof payload === 'object' && 'success' in payload) {
+    if (!payload.success || !payload.data?.access_token) {
+      throw new Error(payload.error?.message || '刷新登录状态失败')
+    }
+    return payload.data
+  }
+
+  if (!payload || typeof payload !== 'object' || !('access_token' in payload)) {
+    throw new Error('刷新登录状态失败')
+  }
+
+  return payload
 }
 
-// 请求拦截器
-request.interceptors.request.use(
-  (config) => {
+const createRequestInterceptor = () => {
+  return (config: InternalAxiosRequestConfig) => {
     const token = localStorage.getItem('access_token')
-    if (token && config.headers) {
+    if ((token === 'undefined' || token === 'null') && config.headers) {
+      localStorage.removeItem('access_token')
+    }
+
+    if (token && token !== 'undefined' && token !== 'null' && config.headers) {
       config.headers.Authorization = `Bearer ${token}`
     }
     return config
-  },
-  (error) => {
-    return Promise.reject(error)
   }
-)
+}
 
-// 响应拦截器
-request.interceptors.response.use(
-  (response) => {
-    // 直接返回数据
-    return response.data
-  },
-  async (error: AxiosError) => {
-    const originalRequest = error.config as ExtendedAxiosRequestConfig
+/**
+ * 响应成功拦截器 - 解包响应信封
+ */
+const createSuccessInterceptor = () => {
+  return (response: AxiosResponse<ResponseEnvelope<unknown> | unknown>) => {
+    const payload = response.data
 
-    // 处理 401 错误 - Token 过期
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    // 旧格式兼容：直接返回 payload
+    if (!payload || typeof payload !== 'object' || !('success' in payload)) {
+      return payload
+    }
+
+    const standardResponse = payload as ResponseEnvelope<unknown>
+
+    if (!standardResponse.success) {
+      const errorMessage = standardResponse.error?.message || standardResponse.detail || '请求失败'
+      const errorCode = standardResponse.error?.code || 'RESPONSE_ERROR'
+      ElMessage.error(errorMessage)
+      throw ApiError.fromResponse(errorCode, errorMessage)
+    }
+
+    return standardResponse.data
+  }
+}
+
+/**
+ * 响应错误拦截器 - 处理标准错误格式
+ */
+const createErrorInterceptor = (request: AxiosInstance) => {
+  return async (error: AxiosError) => {
+    const originalRequest = error.config as ExtendedAxiosRequestConfig | undefined
+
+    if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
       const refreshTokenValue = localStorage.getItem('refresh_token')
+      const hasValidRefreshToken = !!refreshTokenValue && refreshTokenValue !== 'undefined' && refreshTokenValue !== 'null'
 
-      if (refreshTokenValue) {
+      if (hasValidRefreshToken) {
         if (isRefreshing) {
-          // 如果正在刷新，将请求加入队列
           return new Promise((resolve, reject) => {
             failedQueue.push({ resolve, reject })
           })
             .then((token) => {
-              if (originalRequest.headers) {
+              if (originalRequest.headers && token) {
                 originalRequest.headers.Authorization = `Bearer ${token}`
               }
               return request(originalRequest)
             })
-            .catch((err) => {
-              return Promise.reject(err)
-            })
+            .catch((err) => Promise.reject(err))
         }
 
         originalRequest._retry = true
         isRefreshing = true
 
         try {
-          // 尝试刷新 token
-          const res = await refreshToken(refreshTokenValue)
+          const res = await refreshToken(refreshTokenValue as string)
           const newAccessToken = res.access_token
           const newRefreshToken = res.refresh_token
 
-          // 更新 localStorage
+          if (!newAccessToken) {
+            throw new Error('刷新登录状态失败')
+          }
+
           localStorage.setItem('access_token', newAccessToken)
           if (newRefreshToken) {
             localStorage.setItem('refresh_token', newRefreshToken)
           }
 
-          // 更新原始请求的 token
           if (originalRequest.headers) {
             originalRequest.headers.Authorization = `Bearer ${newAccessToken}`
           }
 
-          // 处理队列中的请求
           processQueue(null, newAccessToken)
-
-          // 重试原始请求
           return request(originalRequest)
         } catch (refreshError) {
-          // 刷新失败，清除 token 并跳转登录页
           processQueue(refreshError, null)
           localStorage.removeItem('access_token')
           localStorage.removeItem('refresh_token')
@@ -125,19 +190,32 @@ request.interceptors.response.use(
         } finally {
           isRefreshing = false
         }
-      } else {
-        // 没有 refresh token，直接跳转登录页
-        localStorage.removeItem('access_token')
-        router.push('/login')
       }
-    } else {
-      // 其他错误
-      const message = error.response?.data?.detail || error.message || '请求失败'
-      ElMessage.error(message)
+
+      localStorage.removeItem('access_token')
+      localStorage.removeItem('refresh_token')
+      router.push('/login')
     }
 
     return Promise.reject(error)
   }
+}
+
+sharedAxios.interceptors.request.use(createRequestInterceptor(), (error) => Promise.reject(error))
+sharedAxios.interceptors.response.use(
+  createSuccessInterceptor() as any,
+  createErrorInterceptor(sharedAxios)
 )
 
+documentAxios.interceptors.request.use(createRequestInterceptor(), (error) => Promise.reject(error))
+documentAxios.interceptors.response.use(
+  createSuccessInterceptor() as any,
+  createErrorInterceptor(documentAxios)
+)
+
+const sharedRequest = sharedAxios as unknown as ApiRequestClient
+const documentRequest = documentAxios as unknown as ApiRequestClient
+const request = documentRequest
+
+export { sharedRequest, documentRequest }
 export default request

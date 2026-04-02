@@ -5,10 +5,10 @@ services:
     container_name: document-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-document_root_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: document_shared_db
-      MYSQL_USER: ${MYSQL_USER:-document_shared_user}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-document_shared_password}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
       - document_mysql_data:/var/lib/mysql
       - ./sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql
@@ -61,8 +61,8 @@ services:
       - DB_HOST=mysql
       - DB_PORT=3306
       - DB_USER=root
-      - DB_PASSWORD=${MYSQL_ROOT_PASSWORD:-document_root_password}
-      - DATABASE_URL=mysql+pymysql://document_shared_user:${MYSQL_PASSWORD:-document_shared_password}@mysql:3306/document_shared_db
+      - DB_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - DATABASE_URL=mysql+pymysql://document_shared_user:${MYSQL_PASSWORD}@mysql:3306/document_shared_db
       - REDIS_URL=redis://redis:6379/0
     depends_on:
       mysql:
@@ -89,7 +89,7 @@ services:
       - APP_ENV=${APP_ENV:-production}
       - DEBUG=${DEBUG:-false}
       - ENABLE_STARTUP_COMPAT_REPAIR=${ENABLE_STARTUP_COMPAT_REPAIR:-false}
-      - DATABASE_URL=mysql+pymysql://document_shared_user:${MYSQL_PASSWORD:-document_shared_password}@mysql:3306/document_shared_db
+      - DATABASE_URL=mysql+pymysql://document_shared_user:${MYSQL_PASSWORD}@mysql:3306/document_shared_db
       - REDIS_URL=redis://redis:6379/0
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}
       - SECRET_KEY=${SECRET_KEY}
@@ -147,9 +147,10 @@ services:
       - APP_ENV=${APP_ENV:-production}
       - DEBUG=${DEBUG:-false}
       - ENABLE_STARTUP_COMPAT_REPAIR=${ENABLE_STARTUP_COMPAT_REPAIR:-false}
-      - DATABASE_URL=mysql+pymysql://document_user:${DOCUMENT_DB_PASSWORD:-document_password}@mysql:3306/document_db
+      - DATABASE_URL=mysql+pymysql://document_user:${DOCUMENT_DB_PASSWORD}@mysql:3306/document_db
       - REDIS_URL=redis://redis:6379/2
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - DOCUMENT_DB_PASSWORD=${DOCUMENT_DB_PASSWORD}
       - SHARED_SERVICE_URL=http://shared-service:8001
       - INTERNAL_API_KEY=${INTERNAL_API_KEY:-}
       - SECRET_KEY=${SECRET_KEY}

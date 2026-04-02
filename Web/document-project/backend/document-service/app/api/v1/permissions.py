@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from typing import List
 
 from app.database import get_db
-from app.core.deps import get_current_user, require_admin
+from app.core.deps import auth_client, get_current_user, require_admin
 from app.models.category import CategoryPermission, DocumentCategory
 from app.schemas import DocumentCategoryResponse
 
@@ -53,7 +53,7 @@ async def get_accessible_categories(
     user_roles = current_user.get("roles", [])
 
     # 超级管理员访问所有分类
-    if "super_admin" in user_roles or "admin" in user_roles:
+    if any(role in user_roles for role in {"root_super_admin", "super_admin", "admin"}):
         return db.query(DocumentCategory).all()
 
     # 获取有权限的分类
@@ -68,18 +68,16 @@ async def get_accessible_categories(
     accessible_ids.extend([p.category_id for p in user_perms])
 
     # 角色级权限
-    from app.models.user import Role, UserRole
-    role_ids = db.query(Role).join(UserRole).filter(
-        UserRole.user_id == user_id
-    ).all()
-    role_id_list = [r.id for r in role_ids]
+    role_details = await auth_client.get_user_role_details(user_id)
+    role_id_list = [role["id"] for role in role_details if role.get("id") is not None]
 
-    role_perms = db.query(CategoryPermission).filter(
-        CategoryPermission.permission_type == "role",
-        CategoryPermission.target_id.in_(role_id_list),
-        CategoryPermission.can_view == 1
-    ).all()
-    accessible_ids.extend([p.category_id for p in role_perms])
+    if role_id_list:
+        role_perms = db.query(CategoryPermission).filter(
+            CategoryPermission.permission_type == "role",
+            CategoryPermission.target_id.in_(role_id_list),
+            CategoryPermission.can_view == 1
+        ).all()
+        accessible_ids.extend([p.category_id for p in role_perms])
 
     # 去重并查询
     accessible_ids = list(set(accessible_ids))
@@ -89,7 +87,7 @@ async def get_accessible_categories(
     ).all()
 
 
-@router.post("/permissions")
+@router.post("")
 async def add_permission(
     category_id: int,
     permission_type: str,  # role or user

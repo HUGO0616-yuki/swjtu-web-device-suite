@@ -1,0 +1,10 @@
+# Default owner
+* @HUGO0616-yuki
+
+# Document project
+/Web/document-project/ @HUGO0616-yuki
+/Web/document-project/frontend/document-ui/ @HUGO0616-yuki
+/Web/document-project/backend/document-service/ @HUGO0616-yuki
+/Web/document-project/backend/shared-service/ @HUGO0616-yuki
+/Web/document-project/scripts/deploy/ @HUGO0616-yuki
+/Web/document-project/docs/ @HUGO0616-yuki

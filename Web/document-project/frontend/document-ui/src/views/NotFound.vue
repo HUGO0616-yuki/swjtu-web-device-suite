@@ -2,7 +2,12 @@
   <div class="not-found">
     <h1>404</h1>
     <p>页面未找到</p>
-    <el-button type="primary" @click="$router.push('/documents')">返回首页</el-button>
+    <el-button
+      type="primary"
+      @click="$router.push('/documents')"
+    >
+      返回首页
+    </el-button>
   </div>
 </template>
 

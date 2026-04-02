@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / frontend build artifacts
+frontend/document-ui/node_modules/
+frontend/document-ui/dist/
+frontend/document-ui/playwright-report/
+frontend/document-ui/test-results/
+frontend/document-ui/test-results.json
+frontend/document-ui/.eslintcache
+
+# Logs and runtime files
+logs/
+*.log
+backend/document-service/run_bg.log
+backend/document-service/uvicorn.out.log
+backend/document-service/uvicorn.err.log
+
+# Local environment overrides
+.env
+backend/document-service/.env
+backend/shared-service/.env
+
+# Security - never commit tokens or credentials
+token.json
+*.token
+credentials.json
+secrets/
+
+# OS/editor artifacts
+.DS_Store
+Thumbs.db
+nul
