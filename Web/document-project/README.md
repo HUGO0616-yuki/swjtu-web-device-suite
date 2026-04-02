@@ -282,14 +282,17 @@ npm run build
 
 ## 文档
 
+### 部署文档
+- [📘 Ubuntu 部署完整指南](docs/UBUNTU_DEPLOYMENT_GUIDE.md) - **推荐：详细的分步部署指南，包含每一步的原理说明**
+- [Ubuntu 部署快速参考](docs/DEPLOYMENT_UBUNTU.md) - 快速部署参考手册
+- [发布 Runbook](docs/DEPLOY_RUNBOOK.md) - 发布流程和检查清单
+- [部署报告约定](docs/DEPLOY_REPORTS.md) - 部署报告格式规范
+- [CI/CD 示例](docs/CI_CD_EXAMPLE.md) - 持续集成示例配置
+
+### 其他文档
 - [技术规格说明书](技术规格说明书.md)
 - [API文档](http://localhost:8003/docs)
 - [工作总结](WORK_SUMMARY.md)
-- [Ubuntu 部署指南](docs/DEPLOYMENT_UBUNTU.md)
-- [部署指南](docs/DEPLOYMENT.md)
-- [发布 Runbook](docs/DEPLOY_RUNBOOK.md)
-- [部署报告约定](docs/DEPLOY_REPORTS.md)
-- [CI/CD 示例](docs/CI_CD_EXAMPLE.md)
 
 ## 部署脚本说明
 
@@ -329,11 +332,6 @@ npm run build
 
 ## 更新历史
 
-- 2026-04-02: 全面安全加固 (P0/P1/P2) + 技术债务修复 + 部署优化
-- 2026-03-17: 完成项目管理增强、API响应格式标准化
-- 2026-02-07: 项目从Monitor-webAPI分离，成为独立项目
-
-## 更新历史
-
+- 2026-04-02: 全面安全加固 (P0/P1/P2) + 技术债务修复 + 部署优化 + 文档整理
 - 2026-03-17: 完成项目管理增强、API响应格式标准化
 - 2026-02-07: 项目从Monitor-webAPI分离，成为独立项目
