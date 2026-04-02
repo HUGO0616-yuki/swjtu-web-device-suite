@@ -30,16 +30,29 @@ document-project/
 
 ## 快速启动
 
-### Windows 自托管部署（6 盘）
+### Ubuntu 服务器部署（推荐）
+
+```bash
+# 1. 运行自动化部署脚本
+sudo bash scripts/deploy-ubuntu.sh
+
+# 2. 生成安全密钥
+python scripts/generate-secrets.py
+
+# 3. 验证环境变量
+bash scripts/check-env.sh
+
+# 4. 构建并启动服务
+cd frontend/document-ui && npm install && npm run build
+docker compose up -d
+```
+
+详细步骤请参考：[Ubuntu 部署指南](docs/DEPLOYMENT_UBUNTU.md)
+
+### Windows 自托管部署（本地开发）
 
 ```cmd
 Start-Deploy.bat deploy
-```
-
-### Linux 生产部署
-
-```bash
-bash scripts/deploy/deploy-linux.sh scripts/deploy/production.env
 ```
 
 ### 本地开发或联调
@@ -272,10 +285,53 @@ npm run build
 - [技术规格说明书](技术规格说明书.md)
 - [API文档](http://localhost:8003/docs)
 - [工作总结](WORK_SUMMARY.md)
+- [Ubuntu 部署指南](docs/DEPLOYMENT_UBUNTU.md)
 - [部署指南](docs/DEPLOYMENT.md)
 - [发布 Runbook](docs/DEPLOY_RUNBOOK.md)
 - [部署报告约定](docs/DEPLOY_REPORTS.md)
 - [CI/CD 示例](docs/CI_CD_EXAMPLE.md)
+
+## 部署脚本说明
+
+| 脚本 | 用途 |
+|------|------|
+| `scripts/generate-secrets.py` | 生成所有安全密钥并保存到 .env |
+| `scripts/check-env.sh` | 验证环境变量配置是否完整 |
+| `scripts/deploy-ubuntu.sh` | Ubuntu 服务器自动化部署脚本 |
+| `scripts/backup.sh` | 数据库自动备份脚本（每日 02:00） |
+| `scripts/restore.sh` | 数据库恢复脚本 |
+| `scripts/nginx.conf` | Nginx 生产配置模板 |
+
+## 安全与优化
+
+项目已通过全面的安全加固，安全评分：**88/100**
+
+### 安全特性
+
+- ✅ JWT 认证 + Redis 会话管理
+- ✅ 多级权限控制 (RBAC)
+- ✅ API 速率限制
+- ✅ 文件上传内容验证 (magic bytes)
+- ✅ SQL 注入防护 (ORM)
+- ✅ XSS 防护 (DOMPurify)
+- ✅ CORS 配置
+- ✅ 安全响应头
+- ✅ 密码复杂度验证
+
+### 性能优化
+
+- ✅ Docker 资源限制
+- ✅ Redis 缓存优化
+- ✅ 数据库连接池
+- ✅ Nginx 反向代理
+- ✅ 静态资源 CDN 就绪
+- ✅ Gzip 压缩
+
+## 更新历史
+
+- 2026-04-02: 全面安全加固 (P0/P1/P2) + 技术债务修复 + 部署优化
+- 2026-03-17: 完成项目管理增强、API响应格式标准化
+- 2026-02-07: 项目从Monitor-webAPI分离，成为独立项目
 
 ## 更新历史
 

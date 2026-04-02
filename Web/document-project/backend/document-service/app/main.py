@@ -160,9 +160,15 @@ async def root():
 
 @app.get("/health")
 async def health_check(response: Response):
+    """
+    健康检查端点
+
+    用于负载均衡器健康检查和服务监控
+    """
     checks = {
         "database": check_db_connection(),
         "redis": check_redis_connection(),
+        "shared_service": check_shared_service_connection(),
     }
     healthy = all(checks.values())
     if not healthy:
@@ -172,6 +178,58 @@ async def health_check(response: Response):
         "status": "healthy" if healthy else "unhealthy",
         "checks": checks,
     }
+
+
+@app.get("/metrics")
+async def metrics():
+    """
+    简单的监控指标端点
+
+    提供基本的系统监控信息
+    """
+    import psutil
+    from datetime import datetime, timezone
+
+    # 系统资源使用情况
+    cpu_percent = psutil.cpu_percent(interval=1)
+    memory = psutil.virtual_memory()
+    disk = psutil.disk_usage('/app')
+
+    # 服务运行时间（通过计算进程启动时间）
+    uptime = datetime.now(timezone.utc).timestamp() - psutil.boot_time()
+
+    return {
+        "service": settings.SERVICE_NAME,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "uptime_seconds": uptime,
+        "system": {
+            "cpu_percent": cpu_percent,
+            "memory": {
+                "total_gb": round(memory.total / 1024**3, 2),
+                "available_gb": round(memory.available / 1024**3, 2),
+                "used_percent": memory.percent,
+            },
+            "disk": {
+                "total_gb": round(disk.total / 1024**3, 2),
+                "used_gb": round(disk.used / 1024**3, 2),
+                "free_gb": round(disk.free / 1024**3, 2),
+                "used_percent": disk.percent,
+            },
+        },
+    }
+
+
+def check_shared_service_connection() -> bool:
+    """检查共享服务连接"""
+    import httpx
+    try:
+        response = httpx.get(
+            f"{settings.SHARED_SERVICE_URL}/health",
+            timeout=2.0
+        )
+        return response.status_code == 200
+    except:
+        return False
 
 
 if __name__ == "__main__":

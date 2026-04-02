@@ -83,6 +83,15 @@ services:
     restart: unless-stopped
     ports:
       - "8011:8001"  # 避免与Monitor项目冲突
+    # 资源限制
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
     environment:
       - SERVICE_NAME=shared
       - SERVICE_PORT=8001
@@ -141,6 +150,15 @@ services:
     restart: unless-stopped
     ports:
       - "8003:8003"
+    # 资源限制
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 256M
     environment:
       - SERVICE_NAME=document
       - SERVICE_PORT=8003
@@ -187,6 +205,15 @@ services:
     restart: unless-stopped
     ports:
       - "3002:80"
+    # 资源限制
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
     environment:
       - VITE_API_BASE_URL=${VITE_API_BASE_URL:-}
     depends_on:
