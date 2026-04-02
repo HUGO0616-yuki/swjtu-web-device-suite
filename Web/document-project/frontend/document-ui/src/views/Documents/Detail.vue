@@ -740,6 +740,7 @@
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import DOMPurify from 'dompurify'
 import {
   Download,
   View,
@@ -833,11 +834,24 @@ const previewUrl = computed(() => {
 
 type PreviewDisplayKind = 'pdf' | 'image' | 'markdown' | 'word' | 'cad'
 
-// Markdown渲染
+// Markdown渲染 - 允许的安全标签和属性
+const MARKDOWN_ALLOWED_TAGS = [
+  'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+  'p', 'br', 'hr',
+  'ul', 'ol', 'li',
+  'strong', 'em', 'del', 's',
+  'code', 'pre',
+  'blockquote',
+  'a', 'img',
+  'table', 'thead', 'tbody', 'tr', 'th', 'td',
+  'span', 'div'
+]
+const MARKDOWN_ALLOWED_ATTR = ['href', 'src', 'alt', 'title', 'class', 'target', 'rel']
+
 const renderedMarkdown = computed(() => {
   if (!markdownContent.value) return ''
   // 简单的Markdown渲染（生产环境应使用marked等库）
-  return markdownContent.value
+  const rawHtml = markdownContent.value
     .replace(/^### (.*$)/gim, '<h3>$1</h3>')
     .replace(/^## (.*$)/gim, '<h2>$1</h2>')
     .replace(/^# (.*$)/gim, '<h1>$1</h1>')
@@ -845,6 +859,10 @@ const renderedMarkdown = computed(() => {
     .replace(/\*(.*?)\*/g, '<em>$1</em>')
     .replace(/`(.*?)`/g, '<code>$1</code>')
     .replace(/\n/g, '<br>')
+  return DOMPurify.sanitize(rawHtml, {
+    ALLOWED_TAGS: MARKDOWN_ALLOWED_TAGS,
+    ALLOWED_ATTR: MARKDOWN_ALLOWED_ATTR
+  })
 })
 
 // 是否可以预览文件
