@@ -30,6 +30,7 @@ class DocumentCreate(BaseModel):
     category_id: Optional[int] = Field(None, description="分类ID")
     description: Optional[str] = Field(None, description="文档描述")
     visibility: DocumentVisibility = Field(DocumentVisibility.PRIVATE, description="可见性")
+    cloud_url: Optional[str] = Field(None, max_length=500, description="云盘链接")
 
 
 class DocumentUpdate(BaseModel):
@@ -38,6 +39,7 @@ class DocumentUpdate(BaseModel):
     description: Optional[str] = Field(None, description="文档描述")
     category_id: Optional[int] = Field(None, description="分类ID")
     project_id: Optional[int] = Field(None, description="项目ID")
+    cloud_url: Optional[str] = Field(None, max_length=500, description="云盘链接")
 
 
 class DocumentResponse(BaseModel):
@@ -56,6 +58,7 @@ class DocumentResponse(BaseModel):
     version: str
     status: str
     visibility: str
+    cloud_url: Optional[str] = None
     created_by: int
     approved_by: Optional[int] = None
     approved_at: Optional[datetime] = None
@@ -103,6 +106,7 @@ class DocumentDetailResponse(BaseModel):
     version: str
     status: str
     visibility: str
+    cloud_url: Optional[str] = None
     created_by: int
     approved_by: Optional[int] = None
     approved_at: Optional[datetime] = None

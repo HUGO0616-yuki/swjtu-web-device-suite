@@ -37,28 +37,9 @@ CRITICAL_TABLES = (
     "operation_logs",
 )
 
-from app.models import (  # noqa: E402
-    ApprovalRecord,
-    BackupRecord,
-    CategoryApplication,
-    CategoryPermission,
-    Document,
-    DocumentCategory,
-    DocumentDownload,
-    DocumentFavorite,
-    DocumentFieldValue,
-    DocumentTemplate,
-    DocumentVersion,
-    DocumentView,
-    Folder,
-    MemberRequest,
-    Notification,
-    OperationLog,
-    Project,
-    ProjectMember,
-    StorageDisk,
-    TemplateField,
-)
+def _import_models():
+    """Lazy import models to avoid circular imports (models import Base from this module)."""
+    import app.models  # noqa: F401 — registers all models with Base.metadata
 
 
 def _has_column(inspector, table_name: str, column_name: str) -> bool:
@@ -269,6 +250,7 @@ def get_db() -> Generator[Session, None, None]:
 
 def init_db():
     """初始化数据库（创建所有表）"""
+    _import_models()
     should_run_repairs = settings.ENABLE_STARTUP_COMPAT_REPAIR or not settings.is_production_like()
 
     if not should_run_repairs:

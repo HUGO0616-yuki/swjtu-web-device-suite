@@ -53,14 +53,14 @@ const routes = [
     path: '/documents',
     name: 'Documents',
     component: () => import('@/layouts/DocumentLayout.vue'),
-    redirect: '/documents/list',
+    redirect: '/documents/my-team',
     meta: { requiresAuth: true },
     children: [
       {
-        path: 'list',
-        name: 'DocumentList',
-        component: () => import('@/views/Documents/List.vue'),
-        meta: { title: '文档列表', requiresAuth: true }
+        path: 'my-team',
+        name: 'MyTeam',
+        component: () => import('@/views/Documents/MyTeam.vue'),
+        meta: { title: '我的团队', requiresAuth: true }
       },
       {
         path: ':id',
@@ -73,24 +73,6 @@ const routes = [
         name: 'DocumentUpload',
         component: () => import('@/views/Documents/Upload.vue'),
         meta: { title: '上传文档', requiresAuth: true }
-      },
-      {
-        path: 'my',
-        name: 'MyDocuments',
-        component: () => import('@/views/Documents/My.vue'),
-        meta: { title: '我的文档', requiresAuth: true }
-      },
-      {
-        path: 'applications',
-        name: 'MyApplications',
-        component: () => import('@/views/Documents/Applications.vue'),
-        meta: { title: '我的申请', requiresAuth: true }
-      },
-      {
-        path: 'favorites',
-        name: 'MyFavorites',
-        component: () => import('@/views/Documents/Favorites.vue'),
-        meta: { title: '我的收藏', requiresAuth: true }
       },
       {
         path: 'join-project',
@@ -106,6 +88,18 @@ const routes = [
           title: '团队管理',
           requiresAuth: true
         }
+      },
+      {
+        path: 'profile',
+        name: 'Profile',
+        component: () => import('@/views/Profile.vue'),
+        meta: { title: '个人信息', requiresAuth: true }
+      },
+      {
+        path: 'help',
+        name: 'Help',
+        component: () => import('@/views/Help.vue'),
+        meta: { title: '帮助中心', requiresAuth: true }
       }
     ]
   },

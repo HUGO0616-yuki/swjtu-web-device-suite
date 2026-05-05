@@ -2,7 +2,7 @@
 Document Backend - 数据模型包
 """
 from app.models.category import DocumentCategory, CategoryPermission, CategoryApplication
-from app.models.document import Document, DocumentVersion
+from app.models.document import Document, DocumentVersion, DocumentTag, DocumentTagLink, Feedback, BackupSchedule
 from app.models.log import DocumentDownload, DocumentView, DocumentFavorite
 from app.models.operation_log import OperationLog
 from app.models.project import (
@@ -27,6 +27,10 @@ __all__ = [
     # 文档相关
     "Document",
     "DocumentVersion",
+    "DocumentTag",
+    "DocumentTagLink",
+    "Feedback",
+    "BackupSchedule",
     # 日志相关
     "DocumentDownload",
     "DocumentView",

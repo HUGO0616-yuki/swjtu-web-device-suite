@@ -65,29 +65,55 @@
               v-model="statusFilter"
               placeholder="文档状态"
               clearable
-              class="status-select status-filter"
+              class="status-select"
               @change="handleSearch"
             >
-              <el-option
-                label="全部状态"
-                value=""
-              />
-              <el-option
-                label="已审批"
-                value="approved"
-              />
-              <el-option
-                label="待审批"
-                value="pending_approval"
-              />
-              <el-option
-                label="已驳回"
-                value="rejected"
-              />
-              <el-option
-                label="草稿"
-                value="draft"
-              />
+              <el-option label="全部状态" value="" />
+              <el-option label="已审批" value="approved" />
+              <el-option label="待审批" value="pending_approval" />
+              <el-option label="已驳回" value="rejected" />
+              <el-option label="草稿" value="draft" />
+            </el-select>
+
+            <el-select
+              v-model="fileTypeFilter"
+              placeholder="文件类型"
+              clearable
+              class="type-select"
+              @change="handleSearch"
+            >
+              <el-option label="全部类型" value="" />
+              <el-option label="PDF" value="pdf" />
+              <el-option label="Word" value="doc" />
+              <el-option label="Excel" value="xls" />
+              <el-option label="PPT" value="ppt" />
+              <el-option label="图片" value="img" />
+              <el-option label="视频" value="video" />
+              <el-option label="CAD" value="cad" />
+              <el-option label="压缩包" value="zip" />
+            </el-select>
+
+            <el-date-picker
+              v-model="dateRange"
+              type="daterange"
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              value-format="YYYY-MM-DD"
+              class="date-range"
+              @change="handleSearch"
+            />
+
+            <el-select
+              v-model="sortBy"
+              placeholder="排序"
+              class="sort-select"
+              @change="handleSearch"
+            >
+              <el-option label="最新上传" value="created_at" />
+              <el-option label="文件名" value="title" />
+              <el-option label="文件大小" value="file_size" />
+              <el-option label="下载次数" value="download_count" />
             </el-select>
 
             <el-button
@@ -96,6 +122,29 @@
             >
               <el-icon><Search /></el-icon>
               搜索
+            </el-button>
+          </div>
+
+          <!-- 批量操作栏 -->
+          <div
+            v-if="selectedDocs.length > 0"
+            class="batch-bar"
+          >
+            <span class="batch-info">已选择 {{ selectedDocs.length }} 个文档</span>
+            <el-button
+              type="primary"
+              size="small"
+              :loading="batchDownloading"
+              @click="handleBatchDownload"
+            >
+              <el-icon><Download /></el-icon>
+              批量下载
+            </el-button>
+            <el-button
+              size="small"
+              @click="clearSelection"
+            >
+              取消选择
             </el-button>
           </div>
 
@@ -132,12 +181,19 @@
                   @click="handleDocumentClick(doc)"
                 >
                   <div class="document-header">
-                    <el-icon
-                      :size="40"
-                      color="#409EFF"
-                    >
-                      <Document />
-                    </el-icon>
+                    <div class="header-left">
+                      <el-checkbox
+                        :model-value="isDocSelected(doc.id)"
+                        @change="(val: boolean) => toggleDocSelect(doc, val)"
+                        @click.stop
+                      />
+                      <el-icon
+                        :size="40"
+                        :color="getFileIcon(doc.filename || doc.file_name).color"
+                      >
+                        <component :is="getFileIcon(doc.filename || doc.file_name).icon === 'Picture' ? Picture : getFileIcon(doc.filename || doc.file_name).icon === 'Grid' ? Grid : getFileIcon(doc.filename || doc.file_name).icon === 'VideoPlay' ? VideoPlay : getFileIcon(doc.filename || doc.file_name).icon === 'Headset' ? Headset : getFileIcon(doc.filename || doc.file_name).icon === 'Files' ? Files : getFileIcon(doc.filename || doc.file_name).icon === 'DataBoard' ? DataBoard : getFileIcon(doc.filename || doc.file_name).icon === 'Notebook' ? Notebook : Document" />
+                      </el-icon>
+                    </div>
                     <el-tag
                       v-if="doc.status === 'approved'"
                       type="success"
@@ -310,7 +366,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Refresh,
   Folder,
@@ -320,12 +376,20 @@ import {
   User,
   Calendar,
   Download,
-  View
+  View,
+  Picture,
+  Grid,
+  VideoPlay,
+  Headset,
+  Files,
+  DataBoard,
+  Notebook
 } from '@element-plus/icons-vue'
-import { getDocumentList, downloadDocument } from '@/api/document'
+import { getDocumentList, downloadDocument, batchDownloadDocuments } from '@/api/document'
 import backupsApi, { type BackupDisk } from '@/api/backups'
 import projectsApi, { type Project } from '@/api/projects'
 import { useAuthStore } from '@/stores/auth'
+import { getFileIcon } from '@/utils/fileIcons'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -350,6 +414,19 @@ const searchKeyword = ref('')
 
 // 状态过滤
 const statusFilter = ref('')
+
+// 文件类型过滤
+const fileTypeFilter = ref('')
+
+// 日期范围
+const dateRange = ref<string[]>([])
+
+// 排序
+const sortBy = ref('created_at')
+
+// 批量选择
+const selectedDocs = ref<any[]>([])
+const batchDownloading = ref(false)
 
 // 当前选中的项目
 const selectedProjectId = ref<number | null>(null)
@@ -445,7 +522,9 @@ const loadDocuments = async () => {
   try {
     const params: any = {
       page: currentPage.value,
-      page_size: pageSize.value
+      page_size: pageSize.value,
+      sort_by: sortBy.value,
+      sort_order: 'desc'
     }
 
     if (selectedProjectId.value) {
@@ -458,6 +537,15 @@ const loadDocuments = async () => {
 
     if (statusFilter.value) {
       params.status = statusFilter.value
+    }
+
+    if (fileTypeFilter.value) {
+      params.file_type = fileTypeFilter.value
+    }
+
+    if (dateRange.value && dateRange.value.length === 2) {
+      params.date_from = dateRange.value[0]
+      params.date_to = dateRange.value[1]
     }
 
     const response = await getDocumentList(params) as { items: any[], total: number }
@@ -570,6 +658,54 @@ const handleConfirmBackup = async () => {
 }
 
 /**
+ * 批量选择
+ */
+const isDocSelected = (id: number) => selectedDocs.value.some(d => d.id === id)
+
+const toggleDocSelect = (doc: any, val: boolean) => {
+  if (val) {
+    if (!isDocSelected(doc.id)) selectedDocs.value.push(doc)
+  } else {
+    selectedDocs.value = selectedDocs.value.filter(d => d.id !== doc.id)
+  }
+}
+
+const clearSelection = () => {
+  selectedDocs.value = []
+}
+
+/**
+ * 批量下载
+ */
+const handleBatchDownload = async () => {
+  if (selectedDocs.value.length === 0) {
+    ElMessage.warning('请先选择文档')
+    return
+  }
+
+  try {
+    batchDownloading.value = true
+    const ids = selectedDocs.value.map(d => d.id)
+    const blob = await batchDownloadDocuments(ids)
+
+    const url = window.URL.createObjectURL(blob as Blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `documents_batch_${Date.now()}.zip`
+    link.click()
+    window.URL.revokeObjectURL(url)
+
+    ElMessage.success(`成功下载 ${ids.length} 个文档`)
+    clearSelection()
+  } catch (error) {
+    console.error('批量下载失败:', error)
+    ElMessage.error('批量下载失败')
+  } finally {
+    batchDownloading.value = false
+  }
+}
+
+/**
  * 格式化日期
  */
 const formatDate = (dateStr: string) => {
@@ -643,15 +779,52 @@ onMounted(() => {
   display: flex;
   gap: 12px;
   margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 .search-input {
   flex: 1;
+  min-width: 200px;
   max-width: 400px;
 }
 
 .status-select {
-  width: 140px;
+  width: 130px;
+}
+
+.type-select {
+  width: 120px;
+}
+
+.date-range {
+  width: 260px;
+}
+
+.sort-select {
+  width: 130px;
+}
+
+.batch-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  background-color: #ecf5ff;
+  border-radius: 4px;
+  border: 1px solid #b3d8ff;
+}
+
+.batch-info {
+  font-size: 14px;
+  color: #409eff;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .selected-project-info {
@@ -755,5 +928,23 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   margin-top: 24px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .filter-bar {
+    flex-direction: column;
+  }
+  .filter-bar .el-select,
+  .filter-bar .el-date-editor {
+    width: 100% !important;
+  }
+  .batch-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .document-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 </style>

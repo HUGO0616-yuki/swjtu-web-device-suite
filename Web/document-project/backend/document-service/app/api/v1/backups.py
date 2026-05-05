@@ -15,6 +15,7 @@ from app.core.deps import get_current_user, require_super_admin
 from app.core.response import ErrorCode, paginated, success
 from app.database import get_db
 from app.models import BackupRecord, Document, StorageDisk
+from app.models.document import BackupSchedule
 from app.services.backup import (
     FAILURE_STATUSES,
     SUCCESS_STATUSES,
@@ -438,3 +439,104 @@ async def restore_backup_record(
         "message": "备份恢复成功",
         **result,
     })
+
+
+# ============ 备份计划管理 ============
+
+class BackupScheduleRequest(BaseModel):
+    name: str
+    frequency: str = "daily"  # daily / weekly / monthly
+    backup_disk_id: int
+    project_id: Optional[int] = None
+    is_active: bool = True
+
+
+@router.get("/schedules")
+async def list_backup_schedules(
+    current_user: dict = Depends(require_super_admin),
+    db: Session = Depends(get_db),
+):
+    """获取所有备份计划"""
+    schedules = db.query(BackupSchedule).order_by(BackupSchedule.id.desc()).all()
+    items = []
+    for s in schedules:
+        disk = db.query(StorageDisk).filter(StorageDisk.id == s.backup_disk_id).first()
+        items.append({
+            "id": s.id,
+            "name": s.name,
+            "frequency": s.frequency,
+            "backup_disk_id": s.backup_disk_id,
+            "backup_disk_name": disk.name if disk else "-",
+            "project_id": s.project_id,
+            "is_active": s.is_active,
+            "last_run_at": s.last_run_at,
+            "created_at": s.created_at,
+        })
+    return success(items)
+
+
+@router.post("/schedules")
+async def create_backup_schedule(
+    data: BackupScheduleRequest,
+    current_user: dict = Depends(require_super_admin),
+    db: Session = Depends(get_db),
+):
+    """创建备份计划"""
+    disk = db.query(StorageDisk).filter(StorageDisk.id == data.backup_disk_id).first()
+    if not disk:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="备份盘不存在"
+        )
+
+    schedule = BackupSchedule(
+        name=data.name,
+        frequency=data.frequency,
+        backup_disk_id=data.backup_disk_id,
+        project_id=data.project_id,
+        is_active=data.is_active,
+        created_by=current_user["user_id"],
+    )
+    db.add(schedule)
+    db.commit()
+    db.refresh(schedule)
+    return success({
+        "id": schedule.id,
+        "message": "备份计划已创建",
+    })
+
+
+@router.put("/schedules/{schedule_id}")
+async def update_backup_schedule(
+    schedule_id: int,
+    data: BackupScheduleRequest,
+    current_user: dict = Depends(require_super_admin),
+    db: Session = Depends(get_db),
+):
+    """更新备份计划"""
+    schedule = db.query(BackupSchedule).filter(BackupSchedule.id == schedule_id).first()
+    if not schedule:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="计划不存在")
+
+    schedule.name = data.name
+    schedule.frequency = data.frequency
+    schedule.backup_disk_id = data.backup_disk_id
+    schedule.project_id = data.project_id
+    schedule.is_active = data.is_active
+    db.commit()
+    return success({"message": "备份计划已更新", "id": schedule.id})
+
+
+@router.delete("/schedules/{schedule_id}")
+async def delete_backup_schedule(
+    schedule_id: int,
+    current_user: dict = Depends(require_super_admin),
+    db: Session = Depends(get_db),
+):
+    """删除备份计划"""
+    schedule = db.query(BackupSchedule).filter(BackupSchedule.id == schedule_id).first()
+    if not schedule:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="计划不存在")
+    db.delete(schedule)
+    db.commit()
+    return success({"message": "备份计划已删除"})

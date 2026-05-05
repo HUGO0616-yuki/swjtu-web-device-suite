@@ -11,6 +11,7 @@ from app.api.v1 import (
     disks,
     documents,
     favorites,
+    feedback,
     folders,
     members,
     notifications,
@@ -18,6 +19,7 @@ from app.api.v1 import (
     preview,
     projects,
     statistics,
+    tags,
     templates,
     uploads,
     versions,
@@ -43,5 +45,7 @@ router.include_router(backups.router, prefix="/backups", tags=["备份管理"])
 router.include_router(statistics.router, prefix="/statistics", tags=["统计分析"])
 router.include_router(folders.router, tags=["文件夹管理"])
 router.include_router(preview.router, prefix="/preview", tags=["文档预览"])
+router.include_router(tags.router, prefix="/tags", tags=["标签管理"])
+router.include_router(feedback.router, prefix="/feedback", tags=["用户反馈"])
 
 __all__ = ["router"]

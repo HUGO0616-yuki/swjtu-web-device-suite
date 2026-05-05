@@ -158,10 +158,17 @@ async def get_preview_content(
 
     # Markdown 文件 - 返回纯文本内容
     if mime_type in ["text/markdown", "text/x-markdown"] or document.file_name.endswith('.md'):
-        with open(document.file_path, 'r', encoding='utf-8') as f:
+        with open(document.file_path, 'r', encoding='utf-8', errors='replace') as f:
             content = f.read()
         _record_preview_access(document, db, current_user, "markdown")
         return PlainTextResponse(content=content, media_type="text/markdown")
+
+    # 纯文本文件 - 返回文本内容
+    if preview_service.is_text_file(document.file_path, mime_type):
+        with open(document.file_path, 'r', encoding='utf-8', errors='replace') as f:
+            content = f.read()
+        _record_preview_access(document, db, current_user, "text")
+        return PlainTextResponse(content=content, media_type="text/plain")
 
     # 直接预览的文件类型
     if preview_service.can_preview_direct(mime_type):

@@ -97,6 +97,23 @@
             <el-descriptions-item label="备份盘">
               {{ document?.backup_disk_name || '-' }}
             </el-descriptions-item>
+            <el-descriptions-item v-if="document?.cloud_url" label="云盘链接">
+              <el-link type="primary" :href="document.cloud_url" target="_blank">
+                {{ document.cloud_url }}
+              </el-link>
+              <el-button size="small" link style="margin-left: 8px" @click="copyCloudUrl">复制</el-button>
+            </el-descriptions-item>
+            <el-descriptions-item v-if="documentTags.length > 0" label="标签">
+              <el-tag
+                v-for="tag in documentTags"
+                :key="tag.id"
+                :color="tag.color"
+                style="margin-right: 4px; color: #fff; border: none"
+                size="small"
+              >
+                {{ tag.name }}
+              </el-tag>
+            </el-descriptions-item>
             <el-descriptions-item
               v-if="document?.approved_at"
               label="审批时间"
@@ -291,7 +308,18 @@
           class="version-card"
         >
           <template #header>
-            <span>版本历史</span>
+            <div class="card-header">
+              <span>版本历史</span>
+              <el-button
+                v-if="versions.length >= 2"
+                size="small"
+                type="primary"
+                plain
+                @click="showVersionCompare"
+              >
+                版本对比
+              </el-button>
+            </div>
           </template>
 
           <el-timeline>
@@ -312,6 +340,15 @@
                     >
                       当前版本
                     </el-tag>
+                    <el-button
+                      v-else
+                      type="warning"
+                      size="small"
+                      plain
+                      @click="handleRestoreVersion(version)"
+                    >
+                      恢复此版本
+                    </el-button>
                   </div>
                   <p>{{ version.changelog || '无更新说明' }}</p>
                   <div class="version-meta">
@@ -370,6 +407,14 @@
                 class="markdown-content"
                 v-html="renderedMarkdown"
               />
+            </div>
+
+            <!-- 纯文本预览 -->
+            <div
+              v-else-if="previewType === 'text' && textContent"
+              class="text-preview"
+            >
+              <pre class="text-content">{{ textContent }}</pre>
             </div>
 
             <!-- Word预览 (需要转换) -->
@@ -733,13 +778,90 @@
         </el-button>
       </template>
     </el-dialog>
+
+    <!-- 版本对比对话框 -->
+    <el-dialog
+      v-model="compareDialogVisible"
+      title="版本对比"
+      width="80%"
+      top="5vh"
+    >
+      <div class="compare-header">
+        <div class="compare-selectors">
+          <el-select
+            v-model="compareSourceId"
+            placeholder="选择源版本"
+            style="width: 200px"
+          >
+            <el-option
+              v-for="v in versions"
+              :key="v.id"
+              :label="`v${v.version}`"
+              :value="v.id"
+            />
+          </el-select>
+          <span class="compare-arrow">&rarr;</span>
+          <el-select
+            v-model="compareTargetId"
+            placeholder="选择目标版本"
+            style="width: 200px"
+          >
+            <el-option
+              v-for="v in versions"
+              :key="v.id"
+              :label="`v${v.version}`"
+              :value="v.id"
+            />
+          </el-select>
+          <el-button
+            type="primary"
+            :loading="comparing"
+            :disabled="!compareSourceId || !compareTargetId || compareSourceId === compareTargetId"
+            @click="handleCompare"
+          >
+            对比
+          </el-button>
+        </div>
+      </div>
+
+      <div
+        v-if="compareResult"
+        class="compare-result"
+      >
+        <el-alert
+          :title="`共 ${compareResult.summary.total_changes} 处变更：新增 ${compareResult.summary.added} 行，删除 ${compareResult.summary.removed} 行`"
+          :type="compareResult.summary.total_changes > 0 ? 'warning' : 'success'"
+          :closable="false"
+          show-icon
+          style="margin-bottom: 16px"
+        />
+        <div
+          v-if="compareResult.diff_lines.length > 0"
+          class="diff-viewer"
+        >
+          <pre class="diff-content"><code><template v-for="(line, idx) in compareResult.diff_lines" :key="idx"><span :class="diffLineClass(line)">{{ line }}
+</span></template></code></pre>
+        </div>
+        <el-empty
+          v-else
+          description="两个版本内容完全一致"
+          :image-size="80"
+        />
+      </div>
+
+      <el-empty
+        v-else
+        description="请选择两个版本进行对比"
+        :image-size="80"
+      />
+    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import DOMPurify from 'dompurify'
 import {
   Download,
@@ -757,7 +879,10 @@ import { useAuthStore } from '@/stores/auth'
 import {
   getDocumentDetail,
   downloadDocument,
-  getDocumentVersions
+  getDocumentVersions,
+  restoreDocumentVersion,
+  compareVersions,
+  getDocumentTags
 } from '@/api/document'
 import {
   resubmitDocument,
@@ -784,11 +909,13 @@ const versions = ref<any[]>([])
 const fieldValues = ref<any[]>([])
 const approvalHistory = ref<ApprovalRecord[]>([])
 const loading = ref(false)
+const documentTags = ref<any[]>([])
 
 // 预览
 const previewDialogVisible = ref(false)
 const previewObjectUrl = ref('')
 const markdownContent = ref('')
+const textContent = ref('')
 const wordPreviewUrl = ref('')
 const cadPreviewUrl = ref('')
 const converting = ref(false)
@@ -832,7 +959,7 @@ const previewUrl = computed(() => {
   return previewObjectUrl.value || wordPreviewUrl.value || cadPreviewUrl.value
 })
 
-type PreviewDisplayKind = 'pdf' | 'image' | 'markdown' | 'word' | 'cad'
+type PreviewDisplayKind = 'pdf' | 'image' | 'markdown' | 'text' | 'word' | 'cad'
 
 // Markdown渲染 - 允许的安全标签和属性
 const MARKDOWN_ALLOWED_TAGS = [
@@ -908,6 +1035,10 @@ const resolveDirectPreviewType = (fileType?: string, fileName?: string): Preview
   if (isPdf(fileType)) return 'pdf'
   if (isImage(fileType)) return 'image'
   if (isMarkdown(fileType) || isMarkdown(fileName)) return 'markdown'
+  // 纯文本类型
+  if (fileType?.startsWith('text/') || fileType === 'application/json' || fileType === 'application/xml') return 'text'
+  const textExts = ['.txt', '.csv', '.json', '.xml', '.log', '.yaml', '.yml', '.toml', '.ini', '.cfg']
+  if (fileName && textExts.some(ext => fileName.toLowerCase().endsWith(ext))) return 'text'
   return null
 }
 
@@ -1007,6 +1138,7 @@ const clearPreviewAssets = () => {
   wordPreviewUrl.value = ''
   cadPreviewUrl.value = ''
   markdownContent.value = ''
+  textContent.value = ''
   previewDialogVisible.value = false
   converting.value = false
   convertingCad.value = false
@@ -1125,6 +1257,28 @@ const loadVersions = async (id: number) => {
 }
 
 /**
+ * 加载文档标签
+ */
+const loadDocumentTags = async (id: number) => {
+  try {
+    const data = await getDocumentTags(id) as any
+    documentTags.value = data || []
+  } catch {
+    documentTags.value = []
+  }
+}
+
+/**
+ * 复制云盘链接
+ */
+const copyCloudUrl = () => {
+  if (document.value?.cloud_url) {
+    navigator.clipboard.writeText(document.value.cloud_url)
+    ElMessage.success('链接已复制')
+  }
+}
+
+/**
  * 加载审批历史
  */
 const loadApprovalHistory = async (id: number) => {
@@ -1152,7 +1306,8 @@ const loadPageData = async () => {
   await loadDocumentDetail(id)
   await Promise.all([
     loadVersions(id),
-    loadApprovalHistory(id)
+    loadApprovalHistory(id),
+    loadDocumentTags(id)
   ])
 }
 
@@ -1201,6 +1356,19 @@ const handlePreview = async () => {
       } catch (error) {
         console.error('加载Markdown失败:', error)
         ElMessage.error(await extractPreviewErrorMessage(error, '加载Markdown失败'))
+      }
+      break
+
+    case 'text':
+      try {
+        const blob = await getPreviewContent(document.value.id) as Blob
+        const text = await blob.text()
+        textContent.value = text
+        document.value.view_count = (document.value.view_count || 0) + 1
+        previewDialogVisible.value = true
+      } catch (error) {
+        console.error('加载文本内容失败:', error)
+        ElMessage.error(await extractPreviewErrorMessage(error, '加载文本内容失败'))
       }
       break
 
@@ -1439,6 +1607,71 @@ const formatFileSize = (bytes?: number) => {
   return `${size.toFixed(2)} ${units[unitIndex]}`
 }
 
+/**
+ * 版本对比
+ */
+const compareDialogVisible = ref(false)
+const compareSourceId = ref<number | null>(null)
+const compareTargetId = ref<number | null>(null)
+const comparing = ref(false)
+const compareResult = ref<any>(null)
+
+const showVersionCompare = () => {
+  if (versions.value.length >= 2) {
+    compareSourceId.value = versions.value[versions.value.length - 1].id
+    compareTargetId.value = versions.value[0].id
+  }
+  compareResult.value = null
+  compareDialogVisible.value = true
+}
+
+const diffLineClass = (line: string) => {
+  if (line.startsWith('+++') || line.startsWith('---')) return 'diff-info'
+  if (line.startsWith('+')) return 'diff-add'
+  if (line.startsWith('-')) return 'diff-remove'
+  if (line.startsWith('@@')) return 'diff-hunk'
+  return 'diff-context'
+}
+
+const handleCompare = async () => {
+  if (!compareSourceId.value || !compareTargetId.value) return
+  comparing.value = true
+  try {
+    const docId = Number(route.params.id)
+    compareResult.value = await compareVersions(docId, compareSourceId.value, compareTargetId.value) as any
+  } catch (error: any) {
+    const msg = error?.response?.data?.detail || '版本对比失败'
+    ElMessage.error(msg)
+  } finally {
+    comparing.value = false
+  }
+}
+
+/**
+ * 恢复文档版本
+ */
+const handleRestoreVersion = async (version: any) => {
+  try {
+    await ElMessageBox.confirm(
+      `确定要恢复到版本 v${version.version} 吗？系统将创建一个新版本记录。`,
+      '恢复版本确认',
+      { confirmButtonText: '确认恢复', cancelButtonText: '取消', type: 'warning' }
+    )
+  } catch {
+    return
+  }
+
+  try {
+    const docId = Number(route.params.id)
+    await restoreDocumentVersion(docId, version.id)
+    ElMessage.success('版本恢复成功')
+    await loadPageData()
+  } catch (error) {
+    console.error('版本恢复失败:', error)
+    ElMessage.error('版本恢复失败')
+  }
+}
+
 watch(
   () => route.params.id,
   () => {
@@ -1582,6 +1815,24 @@ onBeforeUnmount(() => {
   min-height: calc(100vh - 160px);
 }
 
+.text-preview {
+  background-color: #f5f7fa;
+  border-radius: 4px;
+  padding: 16px;
+  max-height: 500px;
+  overflow: auto;
+}
+
+.text-content {
+  margin: 0;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #303133;
+}
+
 .image-error {
   display: flex;
   flex-direction: column;
@@ -1657,5 +1908,90 @@ onBeforeUnmount(() => {
 
 .converting .el-icon {
   font-size: 32px;
+}
+
+/* 版本对比 */
+.compare-header {
+  margin-bottom: 16px;
+}
+
+.compare-selectors {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.compare-arrow {
+  font-size: 20px;
+  color: #909399;
+  font-weight: bold;
+}
+
+.compare-result {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.diff-viewer {
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  border: 1px solid #e4e7ed;
+  overflow-x: auto;
+}
+
+.diff-content {
+  margin: 0;
+  padding: 12px;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.diff-content code {
+  font-family: inherit;
+}
+
+.diff-add {
+  background-color: #e6ffec;
+  color: #22863a;
+}
+
+.diff-remove {
+  background-color: #ffebe9;
+  color: #cb2431;
+}
+
+.diff-info {
+  color: #032f62;
+  font-weight: bold;
+}
+
+.diff-hunk {
+  color: #6f42c1;
+  font-weight: bold;
+}
+
+.diff-context {
+  color: #24292e;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .document-detail-page .el-col-16,
+  .document-detail-page .el-col-8 {
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
+
+  .action-section {
+    flex-direction: column;
+  }
+
+  .preview-frame,
+  .preview-image {
+    height: 300px;
+    max-height: 300px;
+  }
 }
 </style>

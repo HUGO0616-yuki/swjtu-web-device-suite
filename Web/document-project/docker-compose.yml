@@ -102,7 +102,8 @@ services:
       - REDIS_URL=redis://redis:6379/0
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}
       - SECRET_KEY=${SECRET_KEY}
-      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3002,http://localhost}
+      # CORS_ORIGINS: 生产环境必须设置为实际公网地址，例如 http://84.54.2.240:64399
+      - CORS_ORIGINS=${CORS_ORIGINS:?CORS_ORIGINS must be set for production}
       - ALLOW_DEV_VERIFICATION_CODE_EXPOSURE=${ALLOW_DEV_VERIFICATION_CODE_EXPOSURE:-false}
       - ALLOW_IN_MEMORY_CACHE_FALLBACK=${ALLOW_IN_MEMORY_CACHE_FALLBACK:-false}
       - LOGIN_MAX_FAILURES=${LOGIN_MAX_FAILURES:-5}
@@ -172,7 +173,8 @@ services:
       - SHARED_SERVICE_URL=http://shared-service:8001
       - INTERNAL_API_KEY=${INTERNAL_API_KEY:-}
       - SECRET_KEY=${SECRET_KEY}
-      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3002,http://localhost}
+      # CORS_ORIGINS: 生产环境必须设置为实际公网地址，例如 http://84.54.2.240:64399
+      - CORS_ORIGINS=${CORS_ORIGINS:?CORS_ORIGINS must be set for production}
       - ALLOW_IN_MEMORY_CACHE_FALLBACK=${ALLOW_IN_MEMORY_CACHE_FALLBACK:-false}
       - MAX_UPLOAD_SIZE_MB=${MAX_UPLOAD_SIZE_MB:-0}
       - ALLOWED_FILE_TYPES=${ALLOWED_FILE_TYPES:-pdf,doc,docx,xls,xlsx,ppt,pptx,txt,rtf,odt,png,jpg,jpeg,gif,bmp,svg,webp,tiff,zip,rar,7z,tar,gz,mp4,mov,avi,mkv,webm,flv,wmv,mp3,wav,flac,aac,dwg,dxf,step,stp,igs,iges,json,xml,csv,md}

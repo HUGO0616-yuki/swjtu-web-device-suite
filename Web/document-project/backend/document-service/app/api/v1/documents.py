@@ -2,8 +2,12 @@
 文档CRUD API
 """
 import logging
+import io
+import zipfile
+from datetime import datetime
 
 from fastapi import APIRouter, Depends, Query, HTTPException, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
 from typing import Optional, List
@@ -121,6 +125,35 @@ def _can_view_document(document: Document, current_user: dict, db: Session) -> b
     return document.status == "approved"
 
 
+@router.get("/my")
+async def get_my_documents(
+    project_id: Optional[int] = Query(None, description="项目ID过滤"),
+    status_filter: Optional[str] = Query(None, alias="status", description="状态过滤"),
+    keyword: Optional[str] = Query(None, description="关键词搜索"),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=100),
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """获取当前用户上传的文档"""
+    user_id = current_user["user_id"]
+    query = db.query(Document).filter(Document.created_by == user_id)
+
+    if project_id:
+        query = query.filter(Document.project_id == project_id)
+    if status_filter:
+        query = query.filter(Document.status == status_filter)
+    if keyword:
+        query = query.filter(
+            or_(Document.title.contains(keyword), Document.description.contains(keyword))
+        )
+
+    total = query.count()
+    docs = query.order_by(Document.created_at.desc()).offset((page - 1) * page_size).limit(page_size).all()
+    items = [_serialize_document(d, db) for d in docs]
+    return paginated(items, total, page, page_size)
+
+
 @router.get("")
 async def get_documents(
     project_id: Optional[int] = Query(None, description="项目ID过滤"),
@@ -128,6 +161,12 @@ async def get_documents(
     category_id: Optional[int] = Query(None, description="分类ID过滤"),
     status_filter: Optional[str] = Query(None, alias="status", description="状态过滤 (draft/pending_approval/approved/rejected)"),
     keyword: Optional[str] = Query(None, description="关键词搜索"),
+    file_type: Optional[str] = Query(None, description="文件类型过滤 (pdf/doc/xls/img/zip/other)"),
+    uploader: Optional[str] = Query(None, description="上传者用户名"),
+    date_from: Optional[str] = Query(None, description="起始日期 (YYYY-MM-DD)"),
+    date_to: Optional[str] = Query(None, description="截止日期 (YYYY-MM-DD)"),
+    sort_by: Optional[str] = Query("created_at", description="排序字段 (created_at/title/file_size/download_count)"),
+    sort_order: Optional[str] = Query("desc", description="排序方向 (asc/desc)"),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
     current_user: dict = Depends(get_current_user),
@@ -197,13 +236,69 @@ async def get_documents(
 
     # 关键词搜索
     if keyword:
-        query = query.filter(Document.title.contains(keyword))
+        query = query.filter(
+            or_(
+                Document.title.contains(keyword),
+                Document.description.contains(keyword),
+            )
+        )
+
+    # 文件类型过滤
+    if file_type:
+        type_map = {
+            "pdf": [".pdf"],
+            "doc": [".doc", ".docx"],
+            "xls": [".xls", ".xlsx"],
+            "ppt": [".ppt", ".pptx"],
+            "img": [".png", ".jpg", ".jpeg", ".gif", ".bmp", ".svg", ".webp"],
+            "zip": [".zip", ".rar", ".7z", ".tar", ".gz"],
+            "video": [".mp4", ".mov", ".avi", ".mkv", ".webm"],
+            "cad": [".dwg", ".dxf", ".step", ".stp"],
+        }
+        exts = type_map.get(file_type, [f".{file_type}"])
+        conditions = [Document.file_name.endswith(ext) for ext in exts]
+        query = query.filter(or_(*conditions))
+
+    # 上传者过滤（通过 created_by 用户ID匹配）
+    if uploader:
+        try:
+            uploader_id = int(uploader)
+            query = query.filter(Document.created_by == uploader_id)
+        except (ValueError, TypeError):
+            pass
+
+    # 日期范围过滤
+    if date_from:
+        try:
+            from_dt = datetime.strptime(date_from, "%Y-%m-%d")
+            query = query.filter(Document.created_at >= from_dt)
+        except ValueError:
+            pass
+    if date_to:
+        try:
+            to_dt = datetime.strptime(date_to, "%Y-%m-%d").replace(hour=23, minute=59, second=59)
+            query = query.filter(Document.created_at <= to_dt)
+        except ValueError:
+            pass
 
     # 统计总数
     total = query.count()
 
+    # 排序
+    sort_field_map = {
+        "created_at": Document.created_at,
+        "title": Document.title,
+        "file_size": Document.file_size,
+        "download_count": Document.download_count,
+    }
+    sort_field = sort_field_map.get(sort_by, Document.created_at)
+    if sort_order == "asc":
+        query = query.order_by(sort_field.asc())
+    else:
+        query = query.order_by(sort_field.desc())
+
     # 分页
-    documents = query.order_by(Document.created_at.desc()).offset(
+    documents = query.offset(
         (page - 1) * page_size
     ).limit(page_size).all()
 
@@ -211,7 +306,88 @@ async def get_documents(
     return paginated(items, total, page, page_size)
 
 
-@router.get("/my")
+class BatchDownloadRequest(BaseModel):
+    document_ids: List[int]
+
+
+@router.post("/batch-download")
+async def batch_download_documents(
+    payload: BatchDownloadRequest,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """
+    批量下载文档（ZIP打包）
+
+    需要：超级管理员或项目成员权限
+    """
+    user_id = current_user["user_id"]
+    document_ids = payload.document_ids
+
+    if not document_ids:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="请选择至少一个文档"
+        )
+
+    if len(document_ids) > 100:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="单次最多下载100个文档"
+        )
+
+    documents = db.query(Document).filter(Document.id.in_(document_ids)).all()
+    if not documents:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="未找到指定文档"
+        )
+
+    # 权限检查：验证每个文档的访问权限
+    for doc in documents:
+        if doc.project_id:
+            require_project_access(user_id, doc.project_id, db, current_user)
+        elif not is_super_admin(current_user) and doc.created_by != user_id:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"无权下载文档: {doc.title}"
+            )
+
+    # 创建 ZIP 文件
+    memory_buffer = io.BytesIO()
+    with zipfile.ZipFile(memory_buffer, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for doc in documents:
+            if doc.file_path and os.path.exists(doc.file_path):
+                safe_name = os.path.basename(doc.file_name or doc.file_path)
+                # 处理重名文件
+                arcname = safe_name
+                counter = 1
+                while arcname in zf.namelist():
+                    name, ext = os.path.splitext(safe_name)
+                    arcname = f"{name}_{counter}{ext}"
+                    counter += 1
+                zf.write(doc.file_path, arcname)
+
+    memory_buffer.seek(0)
+
+    write_operation_log(
+        db,
+        operation="document_batch_download",
+        current_user=current_user,
+        resource_type="document",
+        resource_id=0,
+        resource_name=f"批量下载{len(documents)}个文档",
+        details={"document_ids": document_ids, "count": len(documents)},
+        status_code=status.HTTP_200_OK,
+    )
+
+    return StreamingResponse(
+        memory_buffer,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": "attachment; filename=documents_batch.zip"
+        }
+    )
 async def get_my_documents(
     status_filter: Optional[str] = Query(None, alias="status", description="状态过滤"),
     project_id: Optional[int] = Query(None, description="项目ID过滤"),
@@ -450,6 +626,8 @@ async def update_document(
         document.description = payload.description
     if payload.category_id is not None:
         document.category_id = payload.category_id
+    if payload.cloud_url is not None:
+        document.cloud_url = payload.cloud_url
 
     db.commit()
     db.refresh(document)

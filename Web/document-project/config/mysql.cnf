@@ -1,0 +1,69 @@
+# MySQL 优化配置 - 针对 2核4G 云服务器
+# 适用于 50+ 并发用户
+
+[mysqld]
+# ==================== 字符集 ====================
+character-set-server=utf8mb4
+collation-server=utf8mb4_unicode_ci
+
+# ==================== 连接配置 ====================
+max_connections=150                    # 最大连接数（50+ 并发用户）
+max_connect_errors=1000                # 最大连接错误数
+wait_timeout=600                       # 空闲连接超时（秒）
+interactive_timeout=600                # 交互式连接超时
+
+# ==================== InnoDB 缓冲池（关键优化）====================
+# 2核4G 服务器，MySQL 分配 800MB 内存
+innodb_buffer_pool_size=400M           # InnoDB 缓冲池大小（50% 给 MySQL）
+innodb_buffer_pool_instances=2         # 缓冲池实例数（匹配 CPU 核心数）
+innodb_log_file_size=64M               # 日志文件大小
+innodb_log_buffer_size=16M             # 日志缓冲区
+innodb_flush_log_at_trx_commit=2       # 性能优化：每秒刷写（非事务安全）
+innodb_flush_method=O_DIRECT           # 避免双重缓冲
+
+# ==================== InnoDB 其他优化 ====================
+innodb_file_per_table=1                # 每表一个文件
+innodb_io_capacity=200                 # IO 容量（SSD 可提高到 1000-2000）
+innodb_io_capacity_max=400             # 最大 IO 容量
+innodb_read_io_threads=2               # 读 IO 线程数
+innodb_write_io_threads=2              # 写 IO 线程数
+innodb_thread_concurrency=0            # 线程并发（0 = 不限制）
+innodb_lock_wait_timeout=50            # 锁等待超时
+
+# ==================== 查询缓存 ====================
+# MySQL 8.0 已移除查询缓存，使用 Redis 代替
+
+# ==================== 临时表 ====================
+tmp_table_size=32M                     # 内存临时表大小
+max_heap_table_size=32M                # 最大堆表大小
+
+# ==================== 排序缓冲区 ====================
+sort_buffer_size=2M                    # 排序缓冲区
+read_buffer_size=1M                    # 读缓冲区
+read_rnd_buffer_size=2M                # 随机读缓冲区
+join_buffer_size=2M                    # 连接缓冲区
+
+# ==================== 网络配置 ====================
+max_allowed_packet=64M                 # 最大数据包大小（支持大文件上传）
+
+# ==================== 慢查询日志 ====================
+slow_query_log=1                       # 启用慢查询日志
+slow_query_log_file=/var/log/mysql/slow.log
+long_query_time=2                      # 慢查询阈值（秒）
+log_queries_not_using_indexes=1        # 记录未使用索引的查询
+
+# ==================== 二进制日志 ====================
+# 生产环境建议开启，用于数据恢复和主从复制
+log_bin=mysql-bin
+binlog_format=ROW
+expire_logs_days=7                     # 二进制日志保留天数
+max_binlog_size=100M
+
+# ==================== 错误日志 ====================
+log_error=/var/log/mysql/error.log
+
+[mysql]
+default-character-set=utf8mb4
+
+[client]
+default-character-set=utf8mb4

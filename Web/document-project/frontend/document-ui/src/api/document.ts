@@ -39,6 +39,14 @@ export const getDocumentList = (params: {
   keyword?: string
   project_id?: number
   template_id?: number
+  file_type?: string
+  uploader?: string
+  date_from?: string
+  date_to?: string
+  sort_by?: string
+  sort_order?: string
+  status?: string
+  folder_id?: number
 }) => {
   return request.get('/v1/documents', { params }).then((response: any) => ({
     ...response,
@@ -383,4 +391,57 @@ export const completeChunkUpload = async (uploadId: string): Promise<any> => {
     const formData = new FormData()
     formData.append('upload_id', uploadId)
     return request.post('/v1/uploads/chunk/complete', formData)
+}
+
+/**
+ * 批量下载文档（ZIP打包）
+ */
+export const batchDownloadDocuments = (documentIds: number[]) => {
+  return request.post('/v1/documents/batch-download', {
+    document_ids: documentIds
+  }, {
+    responseType: 'blob'
+  })
+}
+
+/**
+ * 恢复文档版本
+ */
+export const restoreDocumentVersion = (documentId: number, versionId: number) => {
+  return request.post(`/v1/documents/${documentId}/versions/${versionId}/restore`)
+}
+
+/**
+ * 版本对比
+ */
+export const compareVersions = (documentId: number, sourceVersionId: number, targetVersionId: number) => {
+  return request.get(`/v1/documents/${documentId}/versions/compare`, {
+    params: {
+      source_version_id: sourceVersionId,
+      target_version_id: targetVersionId
+    }
+  })
+}
+
+/**
+ * 标签相关 API
+ */
+export const getTags = (keyword?: string) => {
+  return request.get('/v1/tags', { params: { keyword } })
+}
+
+export const createTag = (name: string, color?: string) => {
+  return request.post('/v1/tags', null, { params: { name, color: color || '#409EFF' } })
+}
+
+export const deleteTag = (tagId: number) => {
+  return request.delete(`/v1/tags/${tagId}`)
+}
+
+export const getDocumentTags = (documentId: number) => {
+  return request.get(`/v1/tags/${documentId}/tags`)
+}
+
+export const setDocumentTags = (documentId: number, tagIds: number[]) => {
+  return request.post(`/v1/tags/${documentId}/tags`, tagIds)
 }

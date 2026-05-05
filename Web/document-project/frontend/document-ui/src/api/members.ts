@@ -89,6 +89,11 @@ export const membersApi = {
     return request.post(`/v1/members/member-requests/${id}/reject`, { reason })
   },
 
+  // 撤回申请（申请人本人）
+  cancelRequest(id: number) {
+    return request.post(`/v1/members/member-requests/${id}/cancel`)
+  },
+
   // 批量审批（仅超级管理员）
   batchApprove(data: BatchApproveRequest) {
     return request.post('/v1/members/member-requests/batch-approve', data)

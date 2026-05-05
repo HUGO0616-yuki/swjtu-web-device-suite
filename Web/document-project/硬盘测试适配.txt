@@ -1,0 +1,78 @@
+  第一步：物理安装与系统挂载
+
+  Linux 服务器（假设新增硬盘为 /dev/sdb）：
+  # 1. 确认新硬盘已被识别
+  lsblk / fdisk -l
+
+  # 2. 创建分区（可选，如果硬盘未分区）
+  sudo fdisk /dev/sdb
+  # 按 n -> p -> 1 -> 回车 -> 回车 -> w
+
+  # 3. 格式化为 ext4
+  sudo mkfs.ext4 /dev/sdb1
+
+  # 4. 创建挂载点
+  sudo mkdir -p /disk7
+
+  # 5. 临时挂载（测试）
+  sudo mount /dev/sdb1 /disk7
+
+  # 6. 验证挂载
+  df -h | grep disk7
+
+  # 7. 设置永久挂载
+  echo "/dev/sdb1 /disk7 ext4 defaults 0 2" | sudo tee -a /etc/fstab
+
+  # 8. 设置权限（重要！）
+  # 假设服务运行用户是 document 或使用 systemd 服务
+  sudo chown -R $USER:$USER /disk7
+  sudo chmod -R 755 /disk7
+
+  ---
+  第二步：验证服务权限
+
+  # 确认运行 document-service 的用户
+  ps aux | grep document-service
+
+  # 切换到服务运行用户（如果不是当前用户）
+  # 测试写入权限
+  touch /disk7/test.txt && rm /disk7/test.txt && echo "权限正常" || echo
+   "权限异常"
+
+  ---
+  第三步：在系统中注册硬盘
+
+  方式 A：通过 Web UI（推荐）
+
+  1. 登录系统（需要超级管理员权限）
+  2. 访问硬盘管理页面
+  3. 点击"扫描可用路径"获取新硬盘信息
+  4. 添加硬盘配置：
+    - 名称：disk7
+    - 挂载路径：/disk7
+    - 总容量：输入实际容量（字节）
+
+  第四步：（可选）将新项目关联到新硬盘
+
+  curl -X POST http://localhost:8003/api/v1/projects \
+    -H "Authorization: Bearer $TOKEN" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "name": "新项目",
+      "description": "使用新硬盘存储",
+      "storage_disk_id": 7
+    }'
+
+  ---
+  第五步：验证适配成功
+
+  # 1. 检查硬盘列表
+  curl http://localhost:8003/api/v1/disks | jq
+
+  # 2. 检查挂载点目录结构
+  ls -la /disk7/
+
+  # 3. 上传测试文件验证
+  # 通过 Web UI 或 API 上传一个文件，然后检查：
+  ls -la /disk7/projects/
+

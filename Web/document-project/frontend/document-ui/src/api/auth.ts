@@ -19,6 +19,7 @@ export interface UserInfo {
   id: number
   username: string
   email: string
+  phone?: string
   nickname: string
   avatar?: string
   status: number
@@ -120,7 +121,12 @@ export const authApi = {
 
   // 修改密码（已登录用户）
   changePassword(data: ChangePasswordRequest) {
-    return sharedRequest.post<any, { message: string; user_id: number }>('/v1/auth/change-password', data)
+    return sharedRequest.put<any, { message: string }>('/v1/users/me/password', data)
+  },
+
+  // 更新个人信息
+  updateProfile(data: { email?: string; phone?: string; nickname?: string }) {
+    return sharedRequest.put<any, { message: string }>('/v1/users/me', data)
   }
 }
 

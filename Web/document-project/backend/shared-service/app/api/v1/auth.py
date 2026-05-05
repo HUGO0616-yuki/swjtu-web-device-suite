@@ -3,7 +3,7 @@
 """
 from datetime import datetime, timedelta, timezone
 import logging
-from fastapi import APIRouter, Body, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Body, Depends, HTTPException, Request, Response, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -90,6 +90,7 @@ def build_login_lock_message(user: User, *, now: datetime | None = None) -> str:
 async def login(
     login_data: LoginRequest,
     request: Request,
+    response: Response,
     db: Session = Depends(get_db)
 ):
     """
@@ -229,6 +230,7 @@ async def login(
 async def register(
     register_data: RegisterRequest,
     request: Request,
+    response: Response,
     db: Session = Depends(get_db)
 ):
     """

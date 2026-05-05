@@ -25,7 +25,13 @@ class PreviewService:
         'application/pdf',
         # Markdown
         'text/markdown', 'text/x-markdown',
+        # 纯文本
+        'text/plain', 'text/csv', 'text/xml',
+        'application/json', 'application/xml',
     }
+
+    # 纯文本扩展名（用于 MIME 类型缺失时的回退判断）
+    TEXT_EXTENSIONS = {'.txt', '.csv', '.json', '.xml', '.log', '.ini', '.cfg', '.yaml', '.yml', '.toml'}
 
     # Word 文档 MIME 类型
     WORD_MIME_TYPES = {
@@ -44,6 +50,13 @@ class PreviewService:
         """检查是否可以直接预览"""
         return mime_type in self.DIRECT_PREVIEW_TYPES
 
+    def is_text_file(self, file_path: str, mime_type: Optional[str] = None) -> bool:
+        """检查是否是纯文本文件"""
+        if mime_type and (mime_type.startswith('text/') or mime_type in ('application/json', 'application/xml')):
+            return True
+        ext = Path(file_path).suffix.lower()
+        return ext in self.TEXT_EXTENSIONS
+
     def is_word_document(self, mime_type: str) -> bool:
         """检查是否是 Word 文档"""
         return mime_type in self.WORD_MIME_TYPES
@@ -57,6 +70,8 @@ class PreviewService:
         """获取预览类型"""
         if self.can_preview_direct(mime_type):
             return 'direct'
+        elif self.is_text_file(file_path, mime_type):
+            return 'text'
         elif self.is_word_document(mime_type):
             return 'word'
         elif self.is_cad_file(file_path):

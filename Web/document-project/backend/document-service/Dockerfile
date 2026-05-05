@@ -4,12 +4,15 @@ FROM python:3.10-slim
 
 WORKDIR /app
 
-# 安装系统依赖
+# 安装系统依赖 + LibreOffice（用于 Word/PPT 转 PDF 预览）
 RUN apt-get update && apt-get install -y \
     gcc \
     default-libmysqlclient-dev \
     pkg-config \
     libmagic1 \
+    libreoffice-writer-nogui \
+    libreoffice-impress-nogui \
+    --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # 复制依赖

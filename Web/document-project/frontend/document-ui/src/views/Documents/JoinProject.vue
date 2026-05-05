@@ -243,6 +243,24 @@
             {{ formatDate(row.created_at) }}
           </template>
         </el-table-column>
+        <el-table-column
+          label="操作"
+          width="100"
+          align="center"
+        >
+          <template #default="{ row }">
+            <el-button
+              v-if="row.status === 'pending'"
+              type="danger"
+              link
+              size="small"
+              @click="handleCancelRequest(row)"
+            >
+              撤回
+            </el-button>
+            <span v-else style="color: #909399; font-size: 13px">-</span>
+          </template>
+        </el-table-column>
       </el-table>
     </el-card>
   </div>
@@ -250,7 +268,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Search,
   Folder,
@@ -352,6 +370,21 @@ const submitApply = async () => {
     ElMessage.error(error.message || error.response?.data?.detail || '提交申请失败')
   } finally {
     submitting.value = false
+  }
+}
+
+// 撤回申请
+const handleCancelRequest = async (row: MemberRequest) => {
+  try {
+    await ElMessageBox.confirm('确定要撤回该申请吗？', '提示', { type: 'warning' })
+    await membersApi.cancelRequest(row.id)
+    ElMessage.success('申请已撤回')
+    loadProjects()
+    loadMyRequests()
+  } catch (error: any) {
+    if (error !== 'cancel') {
+      ElMessage.error(error?.response?.data?.detail || '撤回失败')
+    }
   }
 }
 

@@ -1,0 +1,293 @@
+# 云服务器部署配置 - 针对 2核4G + 50+并发优化
+# 使用方法: docker-compose -f docker-compose-cloud.yml up -d
+
+services:
+  # ==================== MySQL 数据库 ====================
+  mysql:
+    image: mysql:8.0
+    container_name: document-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: document_shared_db
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - document_mysql_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./sql/migrations:/docker-entrypoint-initdb.d/migrations
+      - ./config/mysql.cnf:/etc/mysql/conf.d/custom.cnf:ro
+    ports:
+      - "127.0.0.1:3308:3306"
+    networks:
+      - document-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    deploy:
+      resources:
+        limits:
+          cpus: '0.8'
+          memory: 800M
+        reservations:
+          cpus: '0.3'
+          memory: 400M
+
+  # ==================== Redis 缓存 ====================
+  redis:
+    image: redis:7-alpine
+    container_name: document-redis
+    restart: unless-stopped
+    volumes:
+      - document_redis_data:/data
+    ports:
+      - "127.0.0.1:6381:6379"
+    networks:
+      - document-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: >
+      sh -c '
+      if [ -n "${REDIS_PASSWORD}" ]; then
+        redis-server --appendonly yes --requirepass ${REDIS_PASSWORD} --maxmemory 200mb --maxmemory-policy allkeys-lru
+      else
+        echo "警告: Redis未设置密码，生产环境请设置REDIS_PASSWORD环境变量"
+        redis-server --appendonly yes --maxmemory 200mb --maxmemory-policy allkeys-lru
+      fi
+      '
+    deploy:
+      resources:
+        limits:
+          cpus: '0.3'
+          memory: 250M
+        reservations:
+          cpus: '0.1'
+          memory: 100M
+
+  # ==================== 数据库迁移服务 ====================
+  migrate:
+    build:
+      context: ./backend/shared-service
+      dockerfile: Dockerfile.cloud
+    container_name: document-migrate
+    restart: "no"
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - DATABASE_URL=mysql+pymysql://document_shared_user:${MYSQL_PASSWORD}@mysql:3306/document_shared_db
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - document-network
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ./sql/migrations:/app/sql/migrations:ro
+    command: python /app/scripts/migrate.py up
+
+  # ==================== Shared Backend (认证服务) ====================
+  # 使用 Gunicorn + Uvicorn Workers 提升并发性能
+  shared-service:
+    build:
+      context: ./backend/shared-service
+      dockerfile: Dockerfile.cloud
+    container_name: document-shared-service
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8011:8001"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 350M
+        reservations:
+          cpus: '0.2'
+          memory: 150M
+    environment:
+      - SERVICE_NAME=shared
+      - SERVICE_PORT=8001
+      - APP_ENV=${APP_ENV:-production}
+      - DEBUG=${DEBUG:-false}
+      - ENABLE_STARTUP_COMPAT_REPAIR=${ENABLE_STARTUP_COMPAT_REPAIR:-false}
+      - DATABASE_URL=mysql+pymysql://document_shared_user:${MYSQL_PASSWORD}@mysql:3306/document_shared_db
+      - REDIS_URL=redis://redis:6379/0
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - SECRET_KEY=${SECRET_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3002,http://localhost}
+      - ALLOW_DEV_VERIFICATION_CODE_EXPOSURE=${ALLOW_DEV_VERIFICATION_CODE_EXPOSURE:-false}
+      - ALLOW_IN_MEMORY_CACHE_FALLBACK=${ALLOW_IN_MEMORY_CACHE_FALLBACK:-false}
+      - LOGIN_MAX_FAILURES=${LOGIN_MAX_FAILURES:-5}
+      - LOGIN_LOCK_MINUTES=${LOGIN_LOCK_MINUTES:-15}
+      - SMS_ENABLED=${SMS_ENABLED:-false}
+      - SMS_ACCESS_KEY_ID=${SMS_ACCESS_KEY_ID:-}
+      - SMS_ACCESS_KEY_SECRET=${SMS_ACCESS_KEY_SECRET:-}
+      - SMS_SIGN_NAME=${SMS_SIGN_NAME:-}
+      - SMS_TEMPLATE_CODE=${SMS_TEMPLATE_CODE:-}
+      - SMS_REGION_ID=${SMS_REGION_ID:-cn-hangzhou}
+      - BOOTSTRAP_ADMIN_USERNAME=${BOOTSTRAP_ADMIN_USERNAME:-}
+      - BOOTSTRAP_ADMIN_PASSWORD=${BOOTSTRAP_ADMIN_PASSWORD:-}
+      - BOOTSTRAP_ADMIN_EMAIL=${BOOTSTRAP_ADMIN_EMAIL:-}
+      - BOOTSTRAP_ADMIN_NICKNAME=${BOOTSTRAP_ADMIN_NICKNAME:-}
+      - BOOTSTRAP_ROOT_USERNAME=${BOOTSTRAP_ROOT_USERNAME:-}
+      - BOOTSTRAP_ROOT_PASSWORD=${BOOTSTRAP_ROOT_PASSWORD:-}
+      - BOOTSTRAP_ROOT_EMAIL=${BOOTSTRAP_ROOT_EMAIL:-}
+      - BOOTSTRAP_ROOT_NICKNAME=${BOOTSTRAP_ROOT_NICKNAME:-}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-}
+      # Gunicorn 配置
+      - WORKERS=${SHARED_WORKERS:-1}
+      - WORKER_CLASS=${WORKER_CLASS:-uvicorn.workers.UvicornWorker}
+      - MAX_REQUESTS=${MAX_REQUESTS:-1000}
+      - MAX_REQUESTS_JITTER=${MAX_REQUESTS_JITTER:-100}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - document-network
+    volumes:
+      - document_shared_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    command: >
+      sh -c '
+      if [ "$WORKERS" = "1" ]; then
+        exec uvicorn app.main:app --host 0.0.0.0 --port 8001 --workers 1
+      else
+        exec gunicorn app.main:app --bind 0.0.0.0:8001 --workers $$WORKERS --worker-class $$WORKER_CLASS --max-requests $$MAX_REQUESTS --max-requests-jitter $$MAX_REQUESTS_JITTER --timeout 120 --keepalive 30
+      fi
+      '
+
+  # ==================== Document Backend ====================
+  document-service:
+    build:
+      context: ./backend/document-service
+      dockerfile: Dockerfile.cloud
+    container_name: document-service
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8003:8003"
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 900M
+        reservations:
+          cpus: '0.5'
+          memory: 400M
+    environment:
+      - SERVICE_NAME=document
+      - SERVICE_PORT=8003
+      - APP_ENV=${APP_ENV:-production}
+      - DEBUG=${DEBUG:-false}
+      - ENABLE_STARTUP_COMPAT_REPAIR=${ENABLE_STARTUP_COMPAT_REPAIR:-false}
+      - DATABASE_URL=mysql+pymysql://document_user:${DOCUMENT_DB_PASSWORD}@mysql:3306/document_db
+      - REDIS_URL=redis://redis:6379/2
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - DOCUMENT_DB_PASSWORD=${DOCUMENT_DB_PASSWORD}
+      - SHARED_SERVICE_URL=http://shared-service:8001
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-}
+      - SECRET_KEY=${SECRET_KEY}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3002,http://localhost}
+      - ALLOW_IN_MEMORY_CACHE_FALLBACK=${ALLOW_IN_MEMORY_CACHE_FALLBACK:-false}
+      - MAX_UPLOAD_SIZE_MB=${MAX_UPLOAD_SIZE_MB:-0}
+      - ALLOWED_FILE_TYPES=${ALLOWED_FILE_TYPES:-pdf,doc,docx,xls,xlsx,ppt,pptx,txt,rtf,odt,png,jpg,jpeg,gif,bmp,svg,webp,tiff,zip,rar,7z,tar,gz,mp4,mov,avi,mkv,webm,flv,wmv,mp3,wav,flac,aac,dwg,dxf,step,stp,igs,iges,json,xml,csv,md}
+      # 数据库连接池优化
+      - DB_POOL_SIZE=${DB_POOL_SIZE:-5}
+      - DB_MAX_OVERFLOW=${DB_MAX_OVERFLOW:-5}
+      - DB_POOL_TIMEOUT=${DB_POOL_TIMEOUT:-30}
+      - DB_POOL_RECYCLE=${DB_POOL_RECYCLE:-3600}
+      # Gunicorn 配置
+      - WORKERS=${DOCUMENT_WORKERS:-2}
+      - WORKER_CLASS=${WORKER_CLASS:-uvicorn.workers.UvicornWorker}
+      - MAX_REQUESTS=${MAX_REQUESTS:-1000}
+      - MAX_REQUESTS_JITTER=${MAX_REQUESTS_JITTER:-100}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      shared-service:
+        condition: service_healthy
+    networks:
+      - document-network
+    volumes:
+      - document_logs:/app/logs
+      - document_uploads:/app/uploads
+      - document_backups:/app/backups
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    command: >
+      sh -c '
+      if [ "$WORKERS" = "1" ]; then
+        exec uvicorn app.main:app --host 0.0.0.0 --port 8003 --workers 1
+      else
+        exec gunicorn app.main:app --bind 0.0.0.0:8003 --workers $$WORKERS --worker-class $$WORKER_CLASS --max-requests $$MAX_REQUESTS --max-requests-jitter $$MAX_REQUESTS_JITTER --timeout 300 --keepalive 30
+      fi
+      '
+
+  # ==================== Nginx 反向代理 ====================
+  nginx:
+    image: nginx:alpine
+    container_name: document-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./config/nginx-cloud.conf:/etc/nginx/nginx.conf:ro
+      - ./config/ssl:/etc/nginx/ssl:ro
+      - ./frontend/document-ui/dist:/var/www/document-ui:ro
+      - document_nginx_cache:/var/cache/nginx
+      - document_nginx_logs:/var/log/nginx
+    networks:
+      - document-network
+    depends_on:
+      - document-service
+      - shared-service
+    deploy:
+      resources:
+        limits:
+          cpus: '0.3'
+          memory: 200M
+        reservations:
+          cpus: '0.1'
+          memory: 50M
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  document-network:
+    driver: bridge
+
+volumes:
+  document_mysql_data:
+  document_redis_data:
+  document_shared_logs:
+  document_logs:
+  document_uploads:
+  document_backups:
+  document_nginx_cache:
+  document_nginx_logs:

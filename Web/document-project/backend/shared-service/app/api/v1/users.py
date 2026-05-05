@@ -189,6 +189,7 @@ async def get_my_info(
         "id": current_user.id,
         "username": current_user.username,
         "email": current_user.email,
+        "phone": current_user.phone,
         "nickname": current_user.nickname,
         "avatar": current_user.avatar,
         "status": current_user.status,
@@ -196,6 +197,60 @@ async def get_my_info(
         "created_at": current_user.created_at,
         "updated_at": current_user.updated_at,
         "last_login_at": current_user.last_login_at,
+    })
+
+
+class ProfileUpdateRequest(BaseModel):
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    nickname: Optional[str] = None
+
+
+@router.put("/me")
+async def update_my_profile(
+    data: ProfileUpdateRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """更新当前用户的个人信息"""
+    if data.email is not None:
+        # 检查邮箱唯一性
+        existing = db.query(User).filter(
+            User.email == data.email.lower(),
+            User.id != current_user.id
+        ).first()
+        if existing:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="该邮箱已被其他用户使用",
+            )
+        current_user.email = data.email.lower()
+
+    if data.phone is not None:
+        existing = db.query(User).filter(
+            User.phone == data.phone,
+            User.id != current_user.id
+        ).first()
+        if existing:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="该手机号已被其他用户使用",
+            )
+        current_user.phone = data.phone
+
+    if data.nickname is not None:
+        current_user.nickname = data.nickname
+
+    db.commit()
+    db.refresh(current_user)
+
+    return success({
+        "id": current_user.id,
+        "username": current_user.username,
+        "email": current_user.email,
+        "phone": current_user.phone,
+        "nickname": current_user.nickname,
+        "avatar": current_user.avatar,
     })
 
 
