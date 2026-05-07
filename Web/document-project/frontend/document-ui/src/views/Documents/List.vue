@@ -365,7 +365,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Refresh,
@@ -392,6 +392,7 @@ import { useAuthStore } from '@/stores/auth'
 import { getFileIcon } from '@/utils/fileIcons'
 
 const router = useRouter()
+const route = useRoute()
 const authStore = useAuthStore()
 
 // 项目树数据
@@ -715,8 +716,24 @@ const formatDate = (dateStr: string) => {
 }
 
 // 初始化
-onMounted(() => {
-  loadAccessibleProjects()
+onMounted(async () => {
+  await loadAccessibleProjects()
+  // Support project_id query parameter for direct navigation from admin
+  const queryProjectId = route.query.project_id
+  if (queryProjectId) {
+    const pid = Number(queryProjectId)
+    if (!isNaN(pid)) {
+      selectedProjectId.value = pid
+      const project = projectTree.value.find((p: Project) => p.id === pid)
+      if (project) {
+        selectedProject.value = project
+        // Highlight the project in tree
+        setTimeout(() => {
+          projectTreeRef.value?.setCurrentKey(pid)
+        }, 100)
+      }
+    }
+  }
   loadDocuments()
   if (canManualBackup.value) {
     loadBackupDisks()

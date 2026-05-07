@@ -33,7 +33,15 @@
           </template>
         </el-menu-item>
 
-        <!-- 3. 上传文档 -->
+        <!-- 3. 文档列表 -->
+        <el-menu-item index="/documents/list">
+          <el-icon><Document /></el-icon>
+          <template #title>
+            文档列表
+          </template>
+        </el-menu-item>
+
+        <!-- 4. 上传文档 -->
         <el-menu-item index="/documents/upload">
           <el-icon><Upload /></el-icon>
           <template #title>
@@ -299,6 +307,7 @@ import {
   Fold,
   Expand,
   ArrowDown,
+  Document,
   Plus,
   Setting,
   UserFilled,

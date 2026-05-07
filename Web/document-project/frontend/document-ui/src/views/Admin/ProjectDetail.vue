@@ -122,13 +122,14 @@
       <el-col :span="6">
         <el-card
           shadow="hover"
-          class="stat-card"
+          class="stat-card stat-card-clickable"
+          @click="viewProjectDocuments"
         >
           <div class="stat-value">
             {{ project?.document_count || 0 }}
           </div>
           <div class="stat-label">
-            文档数
+            文档数（点击查看）
           </div>
         </el-card>
       </el-col>
@@ -427,6 +428,14 @@ const removeMember = async (member: any) => {
   }
 }
 
+// 查看项目文档
+const viewProjectDocuments = () => {
+  router.push({
+    path: '/documents/list',
+    query: { project_id: String(projectId.value) }
+  })
+}
+
 // 工具函数
 const formatDate = (dateStr?: string): string => {
   if (!dateStr) return '-'
@@ -470,6 +479,20 @@ onMounted(() => {
 .stat-card {
   text-align: center;
   padding: 20px 0;
+}
+
+.stat-card-clickable {
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.stat-card-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(64, 158, 255, 0.3);
+}
+
+.stat-card-clickable .stat-label {
+  color: #409eff;
 }
 
 .stat-value {

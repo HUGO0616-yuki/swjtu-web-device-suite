@@ -76,7 +76,7 @@
           <el-input
             v-model="form.password"
             type="password"
-            placeholder="请输入密码（至少8位）"
+            placeholder="至少8位，需含大写、小写字母和数字"
             size="large"
             :prefix-icon="Lock"
             show-password
@@ -154,6 +154,18 @@ const validateConfirmPassword = (rule: any, value: string, callback: any) => {
   }
 }
 
+const validatePasswordComplexity = (rule: any, value: string, callback: any) => {
+  if (!/[A-Z]/.test(value)) {
+    callback(new Error('密码必须包含至少一个大写字母'))
+  } else if (!/[a-z]/.test(value)) {
+    callback(new Error('密码必须包含至少一个小写字母'))
+  } else if (!/\d/.test(value)) {
+    callback(new Error('密码必须包含至少一个数字'))
+  } else {
+    callback()
+  }
+}
+
 const rules: FormRules = {
   username: [
     { required: true, message: '请输入用户名', trigger: 'blur' },
@@ -166,7 +178,8 @@ const rules: FormRules = {
   ],
   password: [
     { required: true, message: '请输入密码', trigger: 'blur' },
-    { min: 8, max: 50, message: '密码长度为8-50个字符', trigger: 'blur' }
+    { min: 8, max: 50, message: '密码长度为8-50个字符', trigger: 'blur' },
+    { validator: validatePasswordComplexity, trigger: 'blur' }
   ],
   confirmPassword: [
     { required: true, message: '请确认密码', trigger: 'blur' },
@@ -191,7 +204,14 @@ const handleRegister = async () => {
       ElMessage.success('注册成功，请登录')
       router.push('/login')
     } catch (error: any) {
-      const message = error.response?.data?.detail || error.message || '注册失败'
+      let message = '注册失败'
+      const detail = error.response?.data?.detail
+      if (typeof detail === 'string') {
+        message = detail
+      } else if (Array.isArray(detail)) {
+        // FastAPI 422 validation errors: extract first error message
+        message = detail.map((e: any) => e.msg).filter(Boolean).join('；') || '注册信息格式有误'
+      }
       ElMessage.error(message)
     } finally {
       loading.value = false

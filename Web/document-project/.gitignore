@@ -31,6 +31,9 @@ token.json
 credentials.json
 secrets/
 
+# Docker override (local dev only - Windows paths)
+docker-compose.override.yml
+
 # OS/editor artifacts
 .DS_Store
 Thumbs.db

@@ -23,7 +23,7 @@ class Document(Base):
     file_name = Column(String(255), nullable=False, comment="文件名")
     file_path = Column(String(500), nullable=False, comment="文件路径")
     file_size = Column(BigInteger, nullable=False, comment="文件大小")
-    file_type = Column(String(50), nullable=False, comment="文件类型")
+    file_type = Column(String(255), nullable=False, comment="文件类型")
     version = Column(String(20), nullable=False, default="1.0", comment="当前版本")
     status = Column(
         SQLEnum("draft", "pending_approval", "approved", "rejected", name="document_status"),

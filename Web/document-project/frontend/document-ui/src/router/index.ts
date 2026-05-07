@@ -17,7 +17,7 @@ declare module 'vue-router' {
 const routes = [
   {
     path: '/',
-    redirect: '/documents/list'
+    redirect: '/documents/my-team'
   },
   {
     path: '/login',
@@ -56,6 +56,12 @@ const routes = [
     redirect: '/documents/my-team',
     meta: { requiresAuth: true },
     children: [
+      {
+        path: 'list',
+        name: 'DocumentList',
+        component: () => import('@/views/Documents/List.vue'),
+        meta: { title: '文档列表', requiresAuth: true }
+      },
       {
         path: 'my-team',
         name: 'MyTeam',
