@@ -137,6 +137,8 @@ def cache_delete_pattern(pattern: str) -> int:
     """
     批量删除缓存（支持通配符）
 
+    使用SCAN迭代代替KEYS命令，避免阻塞Redis单线程。
+
     Args:
         pattern: 匹配模式（如 "user:info:*"）
 
@@ -145,13 +147,20 @@ def cache_delete_pattern(pattern: str) -> int:
     """
     try:
         full_pattern = get_cache_key(pattern)
-        keys = redis_client.keys(full_pattern)
+        keys = []
+        cursor = 0
+        while True:
+            cursor, batch = redis_client.scan(cursor, match=full_pattern, count=100)
+            keys.extend(batch)
+            if cursor == 0:
+                break
         if keys:
             return redis_client.delete(*keys)
         return 0
     except Exception as e:
         _handle_cache_error("delete_pattern", e)
-        matched = [key for key in list(_fallback_cache.keys()) if full_pattern.replace("*", "") in key]
+        prefix = full_pattern.replace("*", "")
+        matched = [key for key in list(_fallback_cache.keys()) if prefix in key]
         for key in matched:
             _fallback_cache.pop(key, None)
         return len(matched)

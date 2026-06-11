@@ -357,7 +357,8 @@ async def refresh_token(
 async def logout(
     logout_data: LogoutRequest | None = Body(default=None),
     credentials: HTTPAuthorizationCredentials = Depends(security),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
 ):
     """
     用户登出

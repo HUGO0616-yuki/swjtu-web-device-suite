@@ -245,6 +245,193 @@
       </el-table>
     </el-card>
 
+    <!-- 项目文档列表 -->
+    <el-card
+      shadow="never"
+      class="documents-card"
+    >
+      <template #header>
+        <div class="card-header">
+          <span>项目文档 ({{ project?.document_count || 0 }})</span>
+          <el-button
+            type="primary"
+            size="small"
+            @click="viewProjectDocuments"
+          >
+            查看全部
+          </el-button>
+        </div>
+      </template>
+
+      <el-table
+        v-loading="loadingDocuments"
+        :data="projectDocuments"
+        stripe
+        style="width: 100%"
+      >
+        <el-table-column
+          prop="title"
+          label="文档标题"
+          min-width="200"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="file_name"
+          label="文件名"
+          min-width="180"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          label="状态"
+          width="100"
+        >
+          <template #default="{ row }">
+            <el-tag
+              v-if="row.status === 'approved'"
+              type="success"
+              size="small"
+            >
+              已审批
+            </el-tag>
+            <el-tag
+              v-else-if="row.status === 'pending_approval'"
+              type="warning"
+              size="small"
+            >
+              待审批
+            </el-tag>
+            <el-tag
+              v-else-if="row.status === 'rejected'"
+              type="danger"
+              size="small"
+            >
+              已驳回
+            </el-tag>
+            <el-tag
+              v-else
+              type="info"
+              size="small"
+            >
+              草稿
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="文件大小"
+          width="100"
+        >
+          <template #default="{ row }">
+            {{ formatSize(row.file_size || 0) }}
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="上传者"
+          width="100"
+        >
+          <template #default="{ row }">
+            {{ row.uploader_name || '-' }}
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="上传时间"
+          width="170"
+        >
+          <template #default="{ row }">
+            {{ formatDate(row.upload_time || row.created_at) }}
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="操作"
+          width="180"
+          fixed="right"
+        >
+          <template #default="{ row }">
+            <el-button
+              type="primary"
+              link
+              size="small"
+              @click="handlePreviewDocument(row)"
+            >
+              预览
+            </el-button>
+            <el-button
+              type="primary"
+              link
+              size="small"
+              @click="handleDownloadDocument(row)"
+            >
+              下载
+            </el-button>
+            <el-button
+              type="primary"
+              link
+              size="small"
+              @click="handleViewDocumentDetail(row)"
+            >
+              详情
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+
+      <div
+        v-if="projectDocumentsTotal > projectDocumentsPageSize"
+        class="pagination-wrapper"
+      >
+        <el-pagination
+          v-model:current-page="projectDocumentsPage"
+          :page-size="projectDocumentsPageSize"
+          :total="projectDocumentsTotal"
+          layout="total, prev, pager, next"
+          @current-change="loadProjectDocuments"
+        />
+      </div>
+    </el-card>
+
+    <!-- 文档预览对话框 -->
+    <el-dialog
+      v-model="previewDialogVisible"
+      :title="previewDocumentTitle"
+      width="80%"
+      fullscreen
+      destroy-on-close
+    >
+      <div
+        v-if="previewLoading"
+        class="preview-loading"
+      >
+        <el-icon class="is-loading"><Loading /></el-icon>
+        <span>正在加载预览...</span>
+      </div>
+      <div v-else-if="previewError">
+        <el-empty :description="previewError" />
+      </div>
+      <div v-else class="preview-content">
+        <iframe
+          v-if="previewFileType === 'pdf'"
+          :src="previewBlobUrl"
+          class="preview-frame-full"
+        />
+        <el-image
+          v-else-if="previewFileType === 'image'"
+          :src="previewBlobUrl"
+          fit="contain"
+          class="preview-image-full"
+        />
+        <div
+          v-else-if="previewFileType === 'text'"
+          class="text-preview"
+        >
+          <pre class="text-content">{{ previewTextContent }}</pre>
+        </div>
+        <el-empty
+          v-else
+          description="此文件类型暂不支持在线预览，请下载后查看"
+          :image-size="120"
+        />
+      </div>
+    </el-dialog>
+
     <!-- 添加成员对话框 -->
     <el-dialog
       v-model="addMemberDialogVisible"
@@ -296,7 +483,10 @@
 import { ref, reactive, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
+import { Loading } from '@element-plus/icons-vue'
 import projectsApi, { type ProjectDetail, type ProjectUpdate } from '@/api/projects'
+import { getDocumentList, downloadDocument } from '@/api/document'
+import { getPreviewInfo, getPreviewContent, getConvertedPreview } from '@/api/preview'
 
 const route = useRoute()
 const router = useRouter()
@@ -436,6 +626,124 @@ const viewProjectDocuments = () => {
   })
 }
 
+// 项目文档列表
+const projectDocuments = ref<any[]>([])
+const loadingDocuments = ref(false)
+const projectDocumentsPage = ref(1)
+const projectDocumentsPageSize = 10
+const projectDocumentsTotal = ref(0)
+
+// 文档预览
+const previewDialogVisible = ref(false)
+const previewDocumentTitle = ref('')
+const previewLoading = ref(false)
+const previewError = ref('')
+const previewBlobUrl = ref('')
+const previewFileType = ref('')
+const previewTextContent = ref('')
+
+const loadProjectDocuments = async () => {
+  loadingDocuments.value = true
+  try {
+    const response = await getDocumentList({
+      project_id: projectId.value,
+      page: projectDocumentsPage.value,
+      page_size: projectDocumentsPageSize,
+      sort_by: 'created_at',
+      sort_order: 'desc'
+    }) as { items: any[], total: number }
+    projectDocuments.value = response.items
+    projectDocumentsTotal.value = response.total
+  } catch (error) {
+    console.error('加载项目文档失败:', error)
+    ElMessage.error('加载项目文档失败')
+  } finally {
+    loadingDocuments.value = false
+  }
+}
+
+const resolvePreviewDisplayType = (fileType?: string, fileName?: string): string => {
+  if (!fileType && !fileName) return 'unknown'
+  const ext = fileName ? fileName.split('.').pop()?.toLowerCase() : ''
+  const mime = fileType?.toLowerCase() || ''
+  if (mime === 'application/pdf' || ext === 'pdf') return 'pdf'
+  if (mime.startsWith('image/') || ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp', 'svg'].includes(ext || '')) return 'image'
+  if (mime.startsWith('text/') || ['txt', 'csv', 'json', 'xml', 'md', 'log'].includes(ext || '')) return 'text'
+  if (mime.includes('word') || ['doc', 'docx'].includes(ext || '')) return 'word'
+  if (['xls', 'xlsx'].includes(ext || '')) return 'unknown'
+  return 'unknown'
+}
+
+const handlePreviewDocument = async (doc: any) => {
+  previewDocumentTitle.value = doc.title || doc.file_name
+  previewDialogVisible.value = true
+  previewLoading.value = true
+  previewError.value = ''
+  previewBlobUrl.value = ''
+  previewTextContent.value = ''
+
+  try {
+    const info = await getPreviewInfo(doc.id) as any
+    if (!info?.can_preview) {
+      previewError.value = '此文件类型不支持在线预览，请下载后查看'
+      previewLoading.value = false
+      return
+    }
+
+    const displayType = resolvePreviewDisplayType(
+      info.file_type || doc.file_type,
+      info.file_name || doc.file_name
+    )
+
+    if (info.preview_type === 'word' || displayType === 'word') {
+      try {
+        const blob = await getConvertedPreview(doc.id) as Blob
+        if (previewBlobUrl.value) window.URL.revokeObjectURL(previewBlobUrl.value)
+        previewBlobUrl.value = window.URL.createObjectURL(blob)
+        previewFileType.value = 'pdf'
+      } catch {
+        previewError.value = 'Word文档预览需要服务器安装LibreOffice，请下载后查看'
+      }
+    } else if (displayType === 'text') {
+      const blob = await getPreviewContent(doc.id) as Blob
+      previewTextContent.value = await blob.text()
+      previewFileType.value = 'text'
+    } else if (displayType === 'pdf' || displayType === 'image') {
+      const blob = await getPreviewContent(doc.id) as Blob
+      if (previewBlobUrl.value) window.URL.revokeObjectURL(previewBlobUrl.value)
+      previewBlobUrl.value = window.URL.createObjectURL(blob)
+      previewFileType.value = displayType
+    } else {
+      previewError.value = '此文件类型暂不支持在线预览，请下载后查看'
+    }
+  } catch (error) {
+    console.error('预览失败:', error)
+    previewError.value = '预览加载失败'
+  } finally {
+    previewLoading.value = false
+  }
+}
+
+const handleDownloadDocument = async (doc: any) => {
+  try {
+    const blob = await downloadDocument(doc.id)
+    const url = window.URL.createObjectURL(blob as Blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = doc.file_name || doc.title
+    link.click()
+    window.URL.revokeObjectURL(url)
+    ElMessage.success('下载成功')
+  } catch (error) {
+    console.error('下载失败:', error)
+    ElMessage.error('下载失败')
+  }
+}
+
+const handleViewDocumentDetail = (doc: any) => {
+  router.push({ name: 'DocumentDetail', params: { id: doc.id } })
+}
+
 // 工具函数
 const formatDate = (dateStr?: string): string => {
   if (!dateStr) return '-'
@@ -454,6 +762,7 @@ const formatSize = (bytes: number): string => {
 onMounted(() => {
   loadProject()
   loadMembers()
+  loadProjectDocuments()
 })
 </script>
 
@@ -509,5 +818,55 @@ onMounted(() => {
 
 .members-card {
   margin-bottom: 20px;
+}
+
+.documents-card {
+  margin-bottom: 20px;
+}
+
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.preview-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 12px;
+  color: #409eff;
+  font-size: 16px;
+}
+
+.preview-frame-full {
+  width: 100%;
+  height: calc(100vh - 120px);
+  border: none;
+}
+
+.preview-image-full {
+  width: 100%;
+  max-height: calc(100vh - 120px);
+}
+
+.text-preview {
+  background-color: #f5f7fa;
+  border-radius: 4px;
+  padding: 16px;
+  max-height: calc(100vh - 160px);
+  overflow: auto;
+}
+
+.text-content {
+  margin: 0;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #303133;
 }
 </style>

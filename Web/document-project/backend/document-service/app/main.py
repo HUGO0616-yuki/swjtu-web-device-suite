@@ -41,6 +41,8 @@ async def lifespan(app: FastAPI):
     print(f"[SUCCESS] {settings.SERVICE_NAME} started successfully")
     print(f"[INFO] Service URL: http://localhost:{settings.SERVICE_PORT}")
     yield
+    from app.api.internal.auth_client import close_shared_client
+    await close_shared_client()
     print(f"[INFO] {settings.SERVICE_NAME} shutting down...")
 
 
@@ -168,7 +170,7 @@ async def health_check(response: Response):
     checks = {
         "database": check_db_connection(),
         "redis": check_redis_connection(),
-        "shared_service": check_shared_service_connection(),
+        "shared_service": await check_shared_service_connection(),
     }
     healthy = all(checks.values())
     if not healthy:
@@ -219,16 +221,14 @@ async def metrics():
     }
 
 
-def check_shared_service_connection() -> bool:
-    """检查共享服务连接"""
-    import httpx
+async def check_shared_service_connection() -> bool:
+    """检查共享服务连接（异步，复用连接池）"""
+    from app.api.internal.auth_client import _get_shared_client
     try:
-        response = httpx.get(
-            f"{settings.SHARED_SERVICE_URL}/health",
-            timeout=2.0
-        )
+        client = _get_shared_client()
+        response = await client.get(f"{settings.SHARED_SERVICE_URL}/health", timeout=2.0)
         return response.status_code == 200
-    except:
+    except Exception:
         return False
 
 

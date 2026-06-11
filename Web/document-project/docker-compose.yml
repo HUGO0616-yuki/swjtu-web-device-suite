@@ -4,6 +4,11 @@ services:
     image: mysql:8.0
     container_name: document-mysql
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: document_shared_db
@@ -14,7 +19,7 @@ services:
       - ./sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql
       - ./sql/migrations:/docker-entrypoint-initdb.d/migrations
     ports:
-      - "3308:3306"  # 避免与Monitor项目冲突
+      - "127.0.0.1:3308:3306"
     networks:
       - document-network
     healthcheck:
@@ -29,10 +34,15 @@ services:
     image: redis:7-alpine
     container_name: document-redis
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
     volumes:
       - document_redis_data:/data
     ports:
-      - "6381:6379"  # 避免与Monitor项目冲突
+      - "127.0.0.1:6381:6379"
     networks:
       - document-network
     healthcheck:
@@ -81,8 +91,13 @@ services:
       dockerfile: Dockerfile
     container_name: document-shared-service
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
     ports:
-      - "8011:8001"  # 避免与Monitor项目冲突
+      - "127.0.0.1:8011:8001"
     # 资源限制
     deploy:
       resources:
@@ -149,8 +164,13 @@ services:
       dockerfile: Dockerfile
     container_name: document-service
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
     ports:
-      - "8003:8003"
+      - "127.0.0.1:8003:8003"
     # 资源限制
     deploy:
       resources:
@@ -191,6 +211,11 @@ services:
       - document_logs:/app/logs
       - document_uploads:/app/uploads
       - document_backups:/app/backups
+      - /disk1:/disk1
+      - /disk2:/disk2
+      - /disk3:/disk3
+      - /disk4:/disk4
+      - /data/backups:/data/backups
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
       interval: 30s
@@ -205,6 +230,11 @@ services:
       dockerfile: Dockerfile
     container_name: document-ui
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
     ports:
       - "3002:80"
     # 资源限制

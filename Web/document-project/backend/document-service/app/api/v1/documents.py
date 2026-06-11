@@ -60,29 +60,52 @@ class DocumentUpdatePayload(BaseModel):
     description: Optional[str] = None
     category_id: Optional[int] = None
     project_id: Optional[int] = None
+    cloud_url: Optional[str] = None
 
 
 def _normalize_status_filter(status_filter: Optional[str]) -> Optional[str]:
     return status_filter
 
 
-def _serialize_document(document: Document, db: Session) -> dict:
+def _prefetch_lookups(documents: list[Document], db: Session) -> dict:
+    """Batch-prefetch related entities to avoid N+1 queries."""
+    project_ids = {d.project_id for d in documents if d.project_id}
+    template_ids = {d.template_id for d in documents if d.template_id}
+    disk_ids = {d.backup_disk_id for d in documents if d.backup_disk_id}
+
+    projects = db.query(Project.id, Project.name).filter(Project.id.in_(project_ids)).all() if project_ids else []
+    templates = db.query(DocumentTemplate.id, DocumentTemplate.name).filter(DocumentTemplate.id.in_(template_ids)).all() if template_ids else []
+    disks = db.query(StorageDisk.id, StorageDisk.name).filter(StorageDisk.id.in_(disk_ids)).all() if disk_ids else []
+
+    return {
+        "projects": {r[0]: r[1] for r in projects},
+        "templates": {r[0]: r[1] for r in templates},
+        "disks": {r[0]: r[1] for r in disks},
+    }
+
+
+def _serialize_document(document: Document, db: Session, lookups: dict | None = None) -> dict:
     payload = DocumentResponse.model_validate(document).model_dump()
 
-    project_name = None
-    if document.project_id:
-        project = db.query(Project).filter(Project.id == document.project_id).first()
-        project_name = project.name if project else None
+    if lookups is not None:
+        project_name = lookups["projects"].get(document.project_id) if document.project_id else None
+        template_name = lookups["templates"].get(document.template_id) if document.template_id else None
+        backup_disk_name = lookups["disks"].get(document.backup_disk_id) if document.backup_disk_id else None
+    else:
+        project_name = None
+        if document.project_id:
+            project = db.query(Project).filter(Project.id == document.project_id).first()
+            project_name = project.name if project else None
 
-    template_name = None
-    if document.template_id:
-        template = db.query(DocumentTemplate).filter(DocumentTemplate.id == document.template_id).first()
-        template_name = template.name if template else None
+        template_name = None
+        if document.template_id:
+            template = db.query(DocumentTemplate).filter(DocumentTemplate.id == document.template_id).first()
+            template_name = template.name if template else None
 
-    backup_disk_name = None
-    if document.backup_disk_id:
-        backup_disk = db.query(StorageDisk).filter(StorageDisk.id == document.backup_disk_id).first()
-        backup_disk_name = backup_disk.name if backup_disk else None
+        backup_disk_name = None
+        if document.backup_disk_id:
+            backup_disk = db.query(StorageDisk).filter(StorageDisk.id == document.backup_disk_id).first()
+            backup_disk_name = backup_disk.name if backup_disk else None
 
     payload.update({
         "project_name": project_name,
@@ -150,7 +173,8 @@ async def get_my_documents(
 
     total = query.count()
     docs = query.order_by(Document.created_at.desc()).offset((page - 1) * page_size).limit(page_size).all()
-    items = [_serialize_document(d, db) for d in docs]
+    lookups = _prefetch_lookups(docs, db)
+    items = [_serialize_document(d, db, lookups) for d in docs]
     return paginated(items, total, page, page_size)
 
 
@@ -301,8 +325,9 @@ async def get_documents(
     documents = query.offset(
         (page - 1) * page_size
     ).limit(page_size).all()
+    lookups = _prefetch_lookups(documents, db)
 
-    items = [_serialize_document(document, db) for document in documents]
+    items = [_serialize_document(document, db, lookups) for document in documents]
     return paginated(items, total, page, page_size)
 
 
@@ -388,40 +413,6 @@ async def batch_download_documents(
             "Content-Disposition": "attachment; filename=documents_batch.zip"
         }
     )
-async def get_my_documents(
-    status_filter: Optional[str] = Query(None, alias="status", description="状态过滤"),
-    project_id: Optional[int] = Query(None, description="项目ID过滤"),
-    keyword: Optional[str] = Query(None, description="关键词搜索"),
-    page: int = Query(1, ge=1),
-    page_size: int = Query(20, ge=1, le=100),
-    current_user: dict = Depends(get_current_user),
-    db: Session = Depends(get_db)
-):
-    """
-    获取当前用户创建的文档列表
-    """
-    user_id = current_user["user_id"]
-    status_filter = _normalize_status_filter(status_filter)
-
-    query = db.query(Document).filter(Document.created_by == user_id)
-
-    if status_filter:
-        query = query.filter(Document.status == status_filter)
-
-    if project_id:
-        require_project_access(user_id, project_id, db, current_user)
-        query = query.filter(Document.project_id == project_id)
-
-    if keyword:
-        query = query.filter(Document.title.contains(keyword))
-
-    total = query.count()
-    documents = query.order_by(Document.created_at.desc()).offset(
-        (page - 1) * page_size
-    ).limit(page_size).all()
-
-    items = [_serialize_document(document, db) for document in documents]
-    return paginated(items, total, page, page_size)
 
 
 @router.get("/{document_id:int}")
@@ -466,14 +457,18 @@ async def get_document(
             DocumentFieldValue.document_id == document_id
         ).all()
 
-        # 丰富字段信息
-        for fv in field_values:
-            field = db.query(TemplateField).filter(
-                TemplateField.id == fv.field_id
-            ).first()
-            if field:
-                fv.field_name = field.field_name
-                fv.field_type = field.field_type
+        # Batch-load template fields to avoid N+1
+        if field_values:
+            field_ids = [fv.field_id for fv in field_values]
+            fields = db.query(TemplateField).filter(
+                TemplateField.id.in_(field_ids)
+            ).all()
+            field_map = {f.id: f for f in fields}
+            for fv in field_values:
+                field = field_map.get(fv.field_id)
+                if field:
+                    fv.field_name = field.field_name
+                    fv.field_type = field.field_type
 
     uploader_name = None
     uploader_info = await auth_client.get_user(document.created_by)
