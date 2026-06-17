@@ -5,12 +5,13 @@ from datetime import datetime, timezone
 import logging
 import secrets
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, EmailStr
 from sqlalchemy.orm import Session, object_session
 
 from app.config import settings
 from app.core.deps import get_current_user
+from app.core.rate_limit import limiter, password_reset_limit
 from app.core.response import ErrorCode, success
 from app.core.security import get_password_hash, verify_password
 from app.database import get_db
@@ -123,6 +124,21 @@ async def forgot_password(
         is_admin_user(user),
     )
 
+    # 尝试通过邮件发送验证码
+    email_sent = False
+    smtp_failure: str | None = None
+    if user.email and settings.SMTP_ENABLED:
+        from app.services.email import email_service
+
+        ttl_minutes = (ADMIN_CODE_TTL if is_admin_user(user) else VERIFICATION_CODE_TTL) // 60
+        email_result = await email_service.send_verification_code(
+            user.email, code, ttl_minutes=max(ttl_minutes, 1)
+        )
+        email_sent = email_result.get("success", False)
+        if not email_sent:
+            smtp_failure = email_result.get("message", "邮件发送失败")
+
+    # 管理员用户额外尝试短信
     sms_sent = False
     sms_code = None
     if is_admin_user(user) and user.phone and settings.SMS_ENABLED:
@@ -131,6 +147,25 @@ async def forgot_password(
         sms_result = await sms_service.send_verification_code(user.phone, code)
         sms_sent = sms_result.get("success", False)
         sms_code = sms_result.get("_dev_code")
+
+    # SMTP 配置已启用但发送失败 → 明确告知用户，否则用户会一直等永远不会到的邮件。
+    # 短信发送成功（管理员路径）不在此限。
+    if smtp_failure and not sms_sent:
+        # 失败也要消费一次 attempts，避免被用来探测 SMTP 故障状态。
+        write_operation_log(
+            db,
+            operation="password_reset_smtp_failed",
+            current_user=user,
+            resource_type="user",
+            resource_id=user.id,
+            resource_name=user.username,
+            details={"smtp_failure": smtp_failure},
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        )
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"邮件发送失败，请联系管理员或稍后重试（{smtp_failure}）"
+        )
 
     response_data = {
         "message": "如果邮箱存在，验证码已发送",
@@ -150,6 +185,7 @@ async def forgot_password(
         resource_name=user.username,
         details={
             "admin_user": is_admin_user(user),
+            "email_sent": email_sent,
             "sms_sent": sms_sent,
         },
         status_code=status.HTTP_200_OK,
@@ -159,20 +195,23 @@ async def forgot_password(
 
 
 @router.post("/verify-code")
+@limiter.limit(password_reset_limit)
 async def verify_code(
-    request: VerifyCodeRequest,
+    request: Request,
+    body: VerifyCodeRequest,
     db: Session = Depends(get_db)
 ):
     del db
 
-    cached_code = cache_get(get_code_cache_key(request.email))
+    cached_code = cache_get(get_code_cache_key(body.email))
     if not cached_code:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="验证码已过期或不存在"
         )
 
-    if cached_code != request.code:
+    # 常量时间比较，防侧信道计时攻击
+    if not secrets.compare_digest(str(cached_code), str(body.code)):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="验证码错误"
@@ -180,24 +219,27 @@ async def verify_code(
 
     return success({
         "message": "验证码验证成功",
-        "email": request.email,
+        "email": body.email,
         "verified": True
     })
 
 
 @router.post("/reset-password")
+@limiter.limit(password_reset_limit)
 async def reset_password(
-    request: ResetPasswordRequest,
+    request: Request,
+    body: ResetPasswordRequest,
     db: Session = Depends(get_db)
 ):
-    cached_code = cache_get(get_code_cache_key(request.email))
+    cached_code = cache_get(get_code_cache_key(body.email))
     if not cached_code:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="验证码已过期或不存在"
         )
 
-    if cached_code != request.code:
+    # 常量时间比较，防侧信道计时攻击
+    if not secrets.compare_digest(str(cached_code), str(body.code)):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="验证码错误"

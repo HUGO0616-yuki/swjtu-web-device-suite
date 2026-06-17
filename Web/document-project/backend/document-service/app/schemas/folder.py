@@ -22,7 +22,7 @@ class FolderCreate(BaseModel):
     parent_id: Optional[int] = Field(None, description="父文件夹ID，None表示根文件夹")
     name: str = Field(..., min_length=1, max_length=255, description="文件夹名称")
     target_count: int = Field(0, ge=0, description="目标文件数")
-    cap_count: int = Field(..., gt=0, description="最大文件容量")
+    cap_count: int = Field(100, gt=0, description="最大文件容量（默认 100）")
     sort_order: int = Field(0, ge=0, description="排序")
 
     model_config = ConfigDict(

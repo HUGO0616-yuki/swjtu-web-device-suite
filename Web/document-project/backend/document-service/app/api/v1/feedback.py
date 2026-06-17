@@ -2,7 +2,7 @@
 用户反馈API
 """
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from typing import Optional
 from datetime import datetime
@@ -17,8 +17,8 @@ router = APIRouter()
 
 class FeedbackCreateRequest(BaseModel):
     type: str = "question"  # question / suggestion / other
-    content: str
-    contact: Optional[str] = None
+    content: str = Field(..., min_length=5, max_length=5000, description="反馈内容（5-5000 字符）")
+    contact: Optional[str] = Field(None, max_length=200, description="联系方式")
 
 
 class FeedbackReplyRequest(BaseModel):

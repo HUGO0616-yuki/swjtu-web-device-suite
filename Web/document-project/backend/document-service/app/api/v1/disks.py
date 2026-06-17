@@ -141,11 +141,11 @@ async def create_disk(
 
 @router.get("")
 async def list_disks(
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_super_admin),
     db: Session = Depends(get_db)
 ):
     """
-    获取硬盘列表
+    获取硬盘列表（仅超级管理员）
     """
     disks = db.query(StorageDisk).order_by(StorageDisk.id).all()
     items = [_enrich_disk_response(d, db) for d in disks]
@@ -232,11 +232,11 @@ async def scan_available_paths(
 @router.get("/{disk_id}")
 async def get_disk(
     disk_id: int,
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_super_admin),
     db: Session = Depends(get_db)
 ):
     """
-    获取硬盘详情
+    获取硬盘详情（仅超级管理员）
     """
     disk = db.query(StorageDisk).filter(StorageDisk.id == disk_id).first()
     if not disk:

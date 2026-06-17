@@ -57,7 +57,9 @@ app = FastAPI(
     docs_url=None if _is_prod else "/docs",
     redoc_url=None if _is_prod else "/redoc",
     openapi_url=None if _is_prod else "/openapi.json",
-    redirect_slashes=False  # Disable trailing slash redirect to avoid CORS issues
+    # 启用尾斜杠重定向（/documents/ -> /documents）。
+    # CORS 中间件会自动给 307 重定向响应附加跨域头，前端无副作用。
+    redirect_slashes=True
 )
 
 # Configure CORS

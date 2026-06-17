@@ -102,7 +102,7 @@ async def toggle_favorite(
         db.delete(favorite)
         db.commit()
         return success({
-            "message": "Favorite removed",
+            "message": "已取消收藏",
             "is_favorite": False
         })
     else:
@@ -114,6 +114,6 @@ async def toggle_favorite(
         db.add(new_favorite)
         db.commit()
         return success({
-            "message": "Favorite added",
+            "message": "已收藏",
             "is_favorite": True
         })

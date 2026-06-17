@@ -45,6 +45,14 @@ class RegisterRequest(BaseModel):
     password: str = Field(..., min_length=8, max_length=100, description="密码")
     email: Optional[EmailStr] = Field(None, description="邮箱")
 
+    @field_validator("username")
+    @classmethod
+    def validate_username_safe(cls, v: str) -> str:
+        """用户名只允许字母、数字、下划线、连字符和中文，防存储型 XSS。"""
+        if not re.fullmatch(r"[\w\u4e00-\u9fa5\-]+", v):
+            raise ValueError("用户名只能包含字母、数字、下划线、连字符和中文")
+        return v
+
     @field_validator("password")
     @classmethod
     def validate_password_complexity(cls, v: str) -> str:

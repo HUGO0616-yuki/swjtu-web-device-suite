@@ -2,6 +2,7 @@
 成员管理 API
 支持角色申请（普通成员/项目管理员）和分层审批
 """
+import asyncio
 from fastapi import APIRouter, Body, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 from datetime import datetime, timezone
@@ -17,7 +18,9 @@ from app.core.deps import (
     is_super_admin,
     is_super_admin_or_higher,
     is_project_admin_or_higher,
-    is_project_member
+    is_project_admin,
+    is_project_member,
+    auth_client,
 )
 from app.models import Project, ProjectMember, MemberRequest
 from app.schemas.project import (
@@ -178,7 +181,8 @@ async def create_member_request(
         status_code=status.HTTP_201_CREATED,
     )
 
-    return success(_enrich_member_request_response(member_request, db))
+    member_user_info = await auth_client.get_user(member_request.user_id)
+    return success(_enrich_member_request_response(member_request, db, member_user_info))
 
 
 @router.get("/member-requests/pending")
@@ -201,7 +205,8 @@ async def list_pending_requests(
         (page - 1) * page_size
     ).limit(page_size).all()
 
-    items = [_enrich_member_request_response(r, db) for r in requests]
+    users_map = await _fetch_users_map([r.user_id for r in requests])
+    items = [_enrich_member_request_response(r, db, users_map.get(r.user_id)) for r in requests]
 
     return paginated(items, total, page, page_size)
 
@@ -261,7 +266,8 @@ async def list_member_requests(
         (page - 1) * page_size
     ).limit(page_size).all()
 
-    items = [_enrich_member_request_response(r, db) for r in requests]
+    users_map = await _fetch_users_map([r.user_id for r in requests])
+    items = [_enrich_member_request_response(r, db, users_map.get(r.user_id)) for r in requests]
 
     return paginated(items, total, page, page_size)
 
@@ -290,7 +296,8 @@ async def list_my_requests(
         (page - 1) * page_size
     ).limit(page_size).all()
 
-    items = [_enrich_member_request_response(r, db) for r in requests]
+    users_map = await _fetch_users_map([r.user_id for r in requests])
+    items = [_enrich_member_request_response(r, db, users_map.get(r.user_id)) for r in requests]
 
     return paginated(items, total, page, page_size)
 
@@ -653,7 +660,8 @@ async def list_project_members(
         ProjectMember.project_id == project_id
     ).order_by(ProjectMember.joined_at.desc()).all()
 
-    items = [_enrich_member_response(m, db) for m in members]
+    users_map = await _fetch_users_map([m.user_id for m in members])
+    items = [_enrich_member_response(m, db, users_map.get(m.user_id)) for m in members]
 
     return paginated(items, len(items), 1, len(items))
 
@@ -662,11 +670,15 @@ async def list_project_members(
 async def add_project_member(
     project_id: int,
     member_data: ProjectMemberCreate,
-    current_user: dict = Depends(require_super_admin),
+    current_user: dict = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """
-    直接添加项目成员（仅超级管理员）
+    直接添加项目成员
+
+    权限规则：
+    - 超级管理员及以上：可向任意项目添加成员
+    - 项目管理员：仅可向自己管理的项目添加成员
     """
     # 检查项目是否存在
     project = db.query(Project).filter(Project.id == project_id).first()
@@ -674,6 +686,14 @@ async def add_project_member(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=ErrorCode.NOT_FOUND.value
+        )
+
+    # 权限检查：超级管理员或本项目管理员
+    operator_id = current_user["user_id"]
+    if not is_super_admin_or_higher(current_user) and not is_project_admin(operator_id, project_id, db):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="需要项目管理员或超级管理员权限"
         )
 
     # 检查是否已经是成员
@@ -872,11 +892,15 @@ async def update_member_role(
     project_id: int,
     user_id: int,
     role: str = Query(..., description="新角色：member 或 admin"),
-    current_user: dict = Depends(require_super_admin),
+    current_user: dict = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """
-    更新成员角色（仅超级管理员）
+    更新成员角色
+
+    权限规则：
+    - 超级管理员及以上：可更新任意成员角色
+    - 项目管理员：仅可更新自己管理项目下普通成员的角色；不能影响其他项目管理员
     """
     if role not in ["member", "admin"]:
         raise HTTPException(
@@ -894,6 +918,20 @@ async def update_member_role(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=ErrorCode.NOT_FOUND.value
         )
+
+    # 权限检查：超级管理员或本项目管理员；项目管理员不能改其他管理员的角色
+    operator_id = current_user["user_id"]
+    if not is_super_admin_or_higher(current_user):
+        if not is_project_admin(operator_id, project_id, db):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="需要项目管理员或超级管理员权限"
+            )
+        if member.role == "admin":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="不能修改其他项目管理员的角色，如需调整请联系超级管理员"
+            )
 
     member.role = role
     db.commit()
@@ -918,13 +956,29 @@ async def update_member_role(
 # 辅助函数
 # =====================================================
 
-def _enrich_member_request_response(req: MemberRequest, db: Session) -> MemberRequestResponse:
+async def _fetch_users_map(user_ids):
+    """并发获取用户信息，返回 {user_id: user_info}，避免 N+1 串行请求"""
+    unique_ids = list({uid for uid in user_ids if uid})
+    if not unique_ids:
+        return {}
+    results = await asyncio.gather(
+        *(auth_client.get_user(uid) for uid in unique_ids),
+        return_exceptions=True,
+    )
+    return {
+        uid: info for uid, info in zip(unique_ids, results)
+        if isinstance(info, dict)
+    }
+
+
+def _enrich_member_request_response(req: MemberRequest, db: Session, user_info=None) -> MemberRequestResponse:
     """丰富成员申请响应数据"""
     project = db.query(Project).filter(Project.id == req.project_id).first()
 
     # 获取申请角色
     requested_role = getattr(req, 'requested_role', 'member')
 
+    info = user_info or {}
     return MemberRequestResponse(
         id=req.id,
         user_id=req.user_id,
@@ -936,19 +990,20 @@ def _enrich_member_request_response(req: MemberRequest, db: Session) -> MemberRe
         created_at=req.created_at,
         reviewed_at=req.reviewed_at,
         reviewed_by=req.reviewed_by,
-        username=None,  # 需要从 shared-service 获取
-        nickname=None
+        username=info.get("username"),
+        nickname=info.get("nickname"),
     )
 
 
-def _enrich_member_response(member: ProjectMember, db: Session) -> ProjectMemberResponse:
+def _enrich_member_response(member: ProjectMember, db: Session, user_info=None) -> ProjectMemberResponse:
     """丰富成员响应数据"""
+    info = user_info or {}
     return ProjectMemberResponse(
         id=member.id,
         project_id=member.project_id,
         user_id=member.user_id,
         role=member.role,
         joined_at=member.joined_at,
-        username=None,  # 需要从 shared-service 获取
-        nickname=None
+        username=info.get("username"),
+        nickname=info.get("nickname"),
     )
